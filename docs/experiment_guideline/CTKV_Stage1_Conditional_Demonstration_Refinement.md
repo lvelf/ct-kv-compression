@@ -1,3 +1,4 @@
+<!-- 学习时间戳：2026-11-28 09:20:23 EST（打戳前 sha256 da6be11b24b19d91d3f465661ecd9d10d5ff072c174975406afaea2c1a3136b0） -->
 # Stage 1 实验指南：在固定示例组中按模型反馈替换 demonstration
 
 **交付目标**　对给定任务选出一组固定、有序的 demonstrations，构建一个 CT-KV cache，供这个任务的所有测试题复用。主指标是未见题准确率，目标是 NLP-LR 的 21 个任务等权平均相对原始 CT-KV 提升 7 个百分点。另测跨 seed 稳定性、标注量和选例成本。本轮只改变 Stage 1，沿用 dense attention、原始 CT-KV loss 和已有优化器。

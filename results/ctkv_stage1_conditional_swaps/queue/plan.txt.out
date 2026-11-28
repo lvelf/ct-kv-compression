@@ -1,0 +1,20 @@
+[11-28 09:25:38] queue start pid=456074
+[11-28 09:25:38] START sw_smoke (attempt 1): cd /home/nuo/projects/ct-kv-compression/context-tuning && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_nlplr.py /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps/jobs_smoke.jsonl && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_nlplr.py /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps/jobs_smoke_hist.jsonl && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_check.py /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps
+[11-28 09:26:29] DONE sw_smoke (0.8 min)
+[11-28 09:26:29] START sw_pilot (attempt 1): cd /home/nuo/projects/ct-kv-compression/context-tuning && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_check.py /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps > /dev/null && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_nlplr.py /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps/jobs_pilot.jsonl && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_nlplr.py /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps/jobs_pilot_extra.jsonl
+[11-28 09:43:46] DONE sw_pilot (17.3 min)
+[11-28 09:43:46] START sw_bbh_pilot (attempt 1): cd /home/nuo/projects/ctkv-accuracy && HF_HUB_OFFLINE=1 /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python -m ctkv_study.runner /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps/bbh/jobs_bbh_pilot.jsonl
+[11-28 09:47:22] DONE sw_bbh_pilot (3.6 min)
+[11-28 09:47:22] START sw_screen (attempt 1): cd /home/nuo/projects/ct-kv-compression/context-tuning && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_nlplr.py /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps/jobs_screen.jsonl
+[11-28 12:28:21] DONE sw_screen (161.0 min)
+[11-28 12:28:21] START sw_lock (attempt 1): cd /home/nuo/projects/ct-kv-compression/context-tuning && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_select.py --out /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps --lock
+[11-28 12:28:34] DONE sw_lock (0.2 min)
+[11-28 12:28:34] START sw_test (attempt 1): cd /home/nuo/projects/ct-kv-compression/context-tuning && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_nlplr.py /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps/jobs_test.jsonl
+[11-28 14:15:10] DONE sw_test (106.6 min)
+[11-28 14:15:10] START sw_bbh_screen (attempt 1): cd /home/nuo/projects/ctkv-accuracy && HF_HUB_OFFLINE=1 /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python -m ctkv_study.runner /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps/bbh/jobs_bbh_screen.jsonl
+[11-28 14:33:09] DONE sw_bbh_screen (18.0 min)
+[11-28 14:33:09] START sw_bbh_lock (attempt 1): cd /home/nuo/projects/ct-kv-compression/context-tuning && /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python swap_bbh.py --kit /home/nuo/projects/ctkv-accuracy/results/bbh_llama3_8b/shot_count_followup_2026-11-24/source --out /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps --lock
+[11-28 14:33:11] DONE sw_bbh_lock (0.0 min)
+[11-28 14:33:11] START sw_bbh_test (attempt 1): cd /home/nuo/projects/ctkv-accuracy && HF_HUB_OFFLINE=1 /home/nuo/projects/ct-kv-compression/context-tuning/.venv/bin/python -m ctkv_study.runner /home/nuo/projects/ct-kv-compression/results/ctkv_stage1_conditional_swaps/bbh/jobs_bbh_test.jsonl
+[11-28 14:42:35] DONE sw_bbh_test (9.4 min)
+[11-28 14:42:35] IDLE: nothing left; waiting for new steps

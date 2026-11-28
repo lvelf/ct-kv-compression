@@ -1,0 +1,86 @@
+
+===== attempt 1 Sat Nov 28 09:25:38 2026 =====
+8 jobs, 8 to run
+[1/8] sw_financial_phrasebank_s1000_D_f1d2cfbe5573 nq=24 dropped=0 acc={'0': {'Q': 33.3, 'V': 33.3}, '10': {'Q': 58.3, 'V': 58.3}, '50': {'Q': 58.3, 'V': 58.3}} adapt=3.1s wall=4s
+[2/8] sw_financial_phrasebank_s1000_p12_n18_4635559b8add nq=24 dropped=0 acc={'0': {'Q': 33.3, 'V': 33.3}, '10': {'Q': 58.3, 'V': 58.3}, '50': {'Q': 58.3, 'V': 58.3}} adapt=3.0s wall=3s
+[3/8] sw_financial_phrasebank_s1000_p12_n16_48fcea943f03 nq=24 dropped=0 acc={'0': {'Q': 41.7, 'V': 41.7}, '10': {'Q': 58.3, 'V': 58.3}, '50': {'Q': 58.3, 'V': 58.3}} adapt=3.0s wall=3s
+[4/8] sw_financial_phrasebank_s1000_D_rep1_5aff1f96c7a8 nq=24 dropped=0 acc={'0': {'Q': 33.3, 'V': 33.3}, '10': {'Q': 58.3, 'V': 58.3}, '50': {'Q': 58.3, 'V': 58.3}} adapt=3.0s wall=3s
+[5/8] sw_openbookqa_s1000_D_974cacc59cc3 nq=24 dropped=0 acc={'0': {'Q': 41.7, 'V': 33.3}, '10': {'Q': 33.3, 'V': 33.3}, '50': {'Q': 58.3, 'V': 50.0}} adapt=2.2s wall=3s
+[6/8] sw_openbookqa_s1000_p1_n12_67b4fbf39302 nq=24 dropped=0 acc={'0': {'Q': 41.7, 'V': 33.3}, '10': {'Q': 41.7, 'V': 33.3}, '50': {'Q': 58.3, 'V': 50.0}} adapt=2.3s wall=3s
+[7/8] sw_openbookqa_s1000_p1_n26_36c2289243fe nq=24 dropped=0 acc={'0': {'Q': 41.7, 'V': 33.3}, '10': {'Q': 41.7, 'V': 33.3}, '50': {'Q': 58.3, 'V': 50.0}} adapt=2.2s wall=3s
+[8/8] sw_openbookqa_s1000_D_rep1_081542d32577 nq=24 dropped=0 acc={'0': {'Q': 41.7, 'V': 33.3}, '10': {'Q': 33.3, 'V': 33.3}, '50': {'Q': 58.3, 'V': 50.0}} adapt=2.2s wall=3s
+2 jobs, 2 to run
+[1/2] swhist_financial_phrasebank_D_s1000 nq=970 dropped=0 acc={'0': {'T': 32.7}, '50': {'T': 63.7}} adapt=2.3s wall=13s
+[2/2] swhist_openbookqa_D_s1000 nq=500 dropped=0 acc={'0': {'T': 26.0}, '50': {'T': 30.0}} adapt=2.3s wall=8s
+{
+ "financial_phrasebank": {
+  "repeat_max_abs_loss_diff@0": 0.0,
+  "repeat_prediction_flips@0": 0,
+  "repeat_max_abs_loss_diff@10": 0.0546875,
+  "repeat_prediction_flips@10": 0,
+  "repeat_max_abs_loss_diff@50": 0.1171875,
+  "repeat_prediction_flips@50": 0,
+  "identical_input_zero_difference@0": true,
+  "swaps_change_one_position": true,
+  "swap_changes_step0_scores": true,
+  "n_questions": 24,
+  "dropped": [],
+  "history_max_abs_loss_diff@0": 0.0,
+  "history_prediction_flips@0": [
+   0,
+   970
+  ],
+  "history_accuracy@0": [
+   0.3268041237113402,
+   0.3268041237113402
+  ],
+  "history_max_abs_loss_diff@50": 0.8876953125,
+  "history_prediction_flips@50": [
+   32,
+   970
+  ],
+  "history_accuracy@50": [
+   0.6371134020618556,
+   0.6288659793814433
+  ],
+  "history_step0_identical": true
+ },
+ "openbookqa": {
+  "repeat_max_abs_loss_diff@0": 0.0,
+  "repeat_prediction_flips@0": 0,
+  "repeat_max_abs_loss_diff@10": 0.0859375,
+  "repeat_prediction_flips@10": 0,
+  "repeat_max_abs_loss_diff@50": 0.119140625,
+  "repeat_prediction_flips@50": 0,
+  "identical_input_zero_difference@0": true,
+  "swaps_change_one_position": true,
+  "swap_changes_step0_scores": true,
+  "n_questions": 24,
+  "dropped": [],
+  "history_max_abs_loss_diff@0": 0.0,
+  "history_prediction_flips@0": [
+   0,
+   500
+  ],
+  "history_accuracy@0": [
+   0.26,
+   0.26
+  ],
+  "history_max_abs_loss_diff@50": 0.2041015625,
+  "history_prediction_flips@50": [
+   0,
+   500
+  ],
+  "history_accuracy@50": [
+   0.3,
+   0.3
+  ],
+  "history_step0_identical": true
+ },
+ "dev_outputs_roles": [
+  "Q",
+  "V"
+ ],
+ "no_test_record_in_dev_outputs": true,
+ "pass": true
+}
