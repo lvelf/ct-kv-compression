@@ -79,3 +79,9 @@ Written 2026-11-28, after the smoke gate and while the first pilot jobs were run
 - Locked for the formal queue: screening step 0; 4 shortlisted plans; tie-breaks as above; T = the MetaICL test file restricted to the questions that fit behind every locked group; model `openai-community/gpt2-large`, endpoint step 50 of the 200-step schedule.
 - Observed on development data: qasc scores 4–6% on Q and V at step 50 (15% and 8% at step 0), below its 8-option chance level and far below its historical test accuracy (about 29%). The same code gives ordinary values on the other three pilot tasks. Pool questions of qasc may not behave like its test questions; V-based selection on qasc is near the floor.
 - Queue: `sw_bbh_pilot`, `sw_screen` (3,546 development trajectories), `sw_lock` (`swap_select.py --lock`), `sw_test` (`swap_nlplr.py jobs_test.jsonl`).
+
+## BBH pilot decision (2026-11-28 09:48 EST; `bbh/PILOT_results.md`)
+
+- Gate (3 seeds, V = 10 rows, accuracy at step 16): screening at step 0 **+2.92** points, at step 4 +0.42. By the same rule BBH screens at step 0 and is extended to its 20 seeds (1000–1019), reported separately.
+- Endpoint noise: a repeated adaptation of D flips 0–1 of 20 development answers. The first-token True/False argmax equals the decoded answer on 100% of scored rows.
+- Formal BBH: the same rules as NLP-LR (4 positions × 4 same-label plans from P; R / M / G shortlists of 4; final pick on V at step 16; ties to D). The equal-time R is not added (screening at step 0). T = the manifest's 200 test rows, scored only for locked groups (`bbh/locked_selections.jsonl`). Queue: `sw_bbh_screen`, `sw_bbh_lock`, `sw_bbh_test`, after the NLP-LR test step.

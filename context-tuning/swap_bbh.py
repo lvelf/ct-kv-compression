@@ -33,7 +33,8 @@ def load(kit):
     return cfg, ex
 
 
-def plan(kit, out):
+def plan(kit, out, full=False):
+    seeds, sfx = (list(range(1000, 1020)), "_full") if full else (SEEDS, "")
     cfg, ex = load(kit)
     test_norm = {S.norm(ex[i]["input"]) for i in cfg["test_ids"]}
     pool = [dict(pool_id=i, input=ex[i]["input"], output=ex[i]["target"]) for i in cfg["support_pool_ids"]
@@ -70,14 +71,14 @@ def plan(kit, out):
                     checkpoints=[0, EARLY, TSTAR], eval_ids=eval_ids, optimizer_seed=0, microbatch=2,
                     meta=dict(seed=seed, name=name, ids=ids, **meta))
 
-    for seed in SEEDS:
+    for seed in seeds:
         r = sel.select(SHOTS, seed)
         for arm in ("A", "D"):
             groups.append(dict(task=TASK, seed=seed, arm=arm, ids=[int(i) for i in r["arms"][arm]["ids"]],
                                label_counts=r["arms"][arm]["label_counts"]))
         ids = [int(i) for i in r["arms"]["D"]["ids"]]
         jobs.append(job(seed, "D", ids, arm="D"))
-        for rep in (1, 2):
+        for rep in (() if full else (1, 2)):
             jobs.append(job(seed, "D", ids, tag=f"_rep{rep}", arm="D", repeat=rep))
         for pos in sorted(range(SHOTS), key=lambda p: h("swap-pos", TASK, seed, p))[:S.N_POS]:
             old = by_id[ids[pos]]
@@ -91,10 +92,112 @@ def plan(kit, out):
                 jobs.append(job(seed, name, new_ids, arm="cand", position=pos, old_id=old["pool_id"], new_id=d["pool_id"]))
     b.mkdir(parents=True, exist_ok=True)
     S.dump(b / "splits.json", json.dumps(splits, indent=1, sort_keys=True))
-    S.dump(b / "groups.jsonl", "".join(json.dumps(g, sort_keys=True) + "\n" for g in groups))
-    S.dump(b / "candidates.jsonl", "".join(json.dumps(c, sort_keys=True) + "\n" for c in cands))
-    S.dump(b / "jobs_bbh_pilot.jsonl", "".join(json.dumps(j, sort_keys=True) + "\n" for j in jobs))
+    S.dump(b / f"groups{sfx}.jsonl", "".join(json.dumps(g, sort_keys=True) + "\n" for g in groups))
+    S.dump(b / f"candidates{sfx}.jsonl", "".join(json.dumps(c, sort_keys=True) + "\n" for c in cands))
+    S.dump(b / ("jobs_bbh_screen.jsonl" if full else "jobs_bbh_pilot.jsonl"), "".join(json.dumps(j, sort_keys=True) + "\n" for j in jobs))
     print(splits["labels_P"], splits["labels_Q"], splits["labels_V"], len(cands), "plans", len(jobs), "jobs")
+    return cfg, by_id, groups, cands
+
+
+def lock(kit, out):
+    """Formal BBH: shortlists from Q at the pilot's screening step, final group on V at step 16, then test jobs."""
+    b = out / "bbh"
+    step = json.load(open(b / "pilot.json"))["decision"]["screen_step"]
+    assert step is not None
+    cfg, by_id, groups, cands = plan(kit, out, full=True)
+    sp = json.load(open(b / "splits.json"))
+    roles = {**{i: "Q" for i in sp["Q"]}, **{i: "V" for i in sp["V"]}}
+    units = defaultdict(dict)
+    for j in map(json.loads, open(b / "jobs_bbh_screen.jsonl")):
+        units[j["meta"]["seed"]][j["meta"]["name"]] = convert(json.load(open(j["out"])), roles)
+    grp = {(g["seed"], g["arm"]): g["ids"] for g in groups}
+    cid = {(c["seed"], c["cand"]): c["ids"] for c in cands}
+    locked, jobs = [], {}
+    for seed, res in sorted(units.items()):
+        u = X.analyse_unit(TASK, seed, res, EARLY, TSTAR)
+        rows = [("A", "A", grp[(seed, "A")], None), ("D", "D", grp[(seed, "D")], None)]
+        for arm, short in (("R", u["shortlist"]["R"]), ("M", u["shortlist"][f"M{step}"]), ("G", u["shortlist"][f"G{step}"])):
+            pick = u["final_fn"](short)
+            rows.append((arm, pick, grp[(seed, "D")] if pick == "D" else cid[(seed, pick)], short))
+        for arm, pick, ids, short in rows:
+            jid = f"swbbhT_s{seed}_{h(json.dumps(ids), TSTAR)[:10]}"
+            jobs.setdefault(jid, dict(id=jid, out=str(b / "raw_test" / (jid + ".json")), task=TASK,
+                                      demos=[dict(id=i, input=by_id[i]["input"], target=by_id[i]["output"]) for i in ids],
+                                      loss="raw", steps=TSTAR, checkpoints=[0, TSTAR], eval_ids=list(cfg["test_ids"]),
+                                      optimizer_seed=0, microbatch=2, meta=dict(seed=seed, ids=ids)))
+            locked.append(dict(task=TASK, seed=seed, arm=arm, pick=pick, ids=ids, shortlist=short, picked_D=pick == "D",
+                               V_acc_pick=None if arm == "A" else u["accV"][pick], V_acc_D=u["accV"]["D"], screen_step=step,
+                               out=jobs[jid]["out"]))
+    S.dump(b / "locked_selections.jsonl", "".join(json.dumps(r, sort_keys=True) + "\n" for r in locked))
+    S.dump(b / "jobs_bbh_test.jsonl", "".join(json.dumps(j, sort_keys=True) + "\n" for j in jobs.values()))
+    print(len(locked), "locked rows,", len(jobs), "test trajectories; picked D:",
+          {a: float(np.mean([r["picked_D"] for r in locked if r["arm"] == a])) for a in ("R", "M", "G")})
+
+
+def analyze(out):
+    import round2_analyze as A
+    b = out / "bbh"
+    locked = [json.loads(l) for l in open(b / "locked_selections.jsonl")]
+    seeds = sorted({r["seed"] for r in locked})
+    arms = ["A", "D", "R", "M", "G"]
+    conds = [f"{a}{s}" for a in arms for s in (0, TSTAR)]
+    k = {c: i for i, c in enumerate(conds)}
+    by = {(r["seed"], r["arm"]): r for r in locked}
+    M, stat = None, defaultdict(list)
+    for si, seed in enumerate(seeds):
+        for a in arms:
+            res = json.load(open(by[(seed, a)]["out"]))
+            for s in (0, TSTAR):
+                rows = res["checkpoints"][str(s)]["predictions"]
+                if M is None:
+                    M, qid = np.zeros((len(conds), len(seeds), len(rows))), [x["row_id"] for x in rows]
+                assert [x["row_id"] for x in rows] == qid
+                M[k[f"{a}{s}"], si] = [bool(x["exact_match"]) for x in rows]
+                gold = [str(x["gold"]) == "True" for x in rows]
+                pred = [str(x["prediction"]) == "True" for x in rows]
+                ok = [bool(x["exact_match"]) for x in rows]
+                stat[f"{a}{s}"].append((np.mean(pred), np.mean([o for o, g in zip(ok, gold) if g]),
+                                        np.mean([o for o, g in zip(ok, gold) if not g]), np.mean(gold),
+                                        res["checkpoints"][str(s)]["n_invalid"]))
+    rng = np.random.default_rng(0)
+    _, Sn, Q = M.shape
+    ws, wq = A.boot_weights(Sn, rng), A.boot_weights(Q, rng)
+    draws = (np.einsum("csq,bq->cbs", M, wq) / Q * 100 * ws[None]).sum(-1) / Sn
+    seed_acc = M.mean(2) * 100
+    point = seed_acc.mean(1)
+    worst = int(np.ceil(Sn / 4))
+    L = ["# BBH Boolean, formal run — generated (Llama-3-8B-Instruct, 10-shot, 16 steps; 200 test rows; exploratory panel)", "",
+         f"Seeds: {Sn}. Screening step {locked[0]['screen_step']}. Picked D: " +
+         ", ".join(f"{a} {100 * np.mean([by[(s, a)]['picked_D'] for s in seeds]):.0f}%" for a in ("R", "M", "G")) + ".", "",
+         "| condition | accuracy [95% CI] | seed SD | worst quarter of seeds | predicted True | True recall | False recall | invalid |", "|---|---|---|---|---|---|---|---|"]
+    rows = []
+    for c in conds:
+        lo, hi = A.ci(draws[k[c]])
+        st = np.mean(stat[c], 0)
+        rows.append(dict(condition=c, accuracy=point[k[c]], ci_lo=lo, ci_hi=hi, seed_sd=float(np.std(seed_acc[k[c]], ddof=1)),
+                         worst_quarter=float(np.sort(seed_acc[k[c]])[:worst].mean()), pred_true=st[0], recall_true=st[1], recall_false=st[2]))
+        L.append(f"| {c} | {point[k[c]]:.2f} [{lo:.2f}, {hi:.2f}] | {rows[-1]['seed_sd']:.2f} | {rows[-1]['worst_quarter']:.2f} | "
+                 f"{st[0]:.3f} | {st[1]:.3f} | {st[2]:.3f} | {st[4]:.1f} |")
+    L += ["", f"Gold True share {np.mean(stat[conds[0]], 0)[3]:.3f}.", "",
+          "| contrast | diff [95% CI] | fixed / broken | seeds + / − |", "|---|---|---|---|"]
+    con = []
+    e = TSTAR
+    for a_, b_ in ((f"G{e}", f"R{e}"), (f"G{e}", f"D{e}"), (f"G{e}", f"A{e}"), (f"M{e}", f"R{e}"), (f"G{e}", f"M{e}"), (f"R{e}", f"D{e}"),
+                   (f"M{e}", f"D{e}"), (f"D{e}", f"A{e}"), (f"D{e}", "D0"), (f"A{e}", "A0"), (f"G{e}", "G0"), ("G0", "D0"), ("R0", "D0"), ("M0", "D0")):
+        d = draws[k[a_]] - draws[k[b_]]
+        con.append(dict(a=a_, b=b_, diff=point[k[a_]] - point[k[b_]], ci_lo=A.ci(d)[0], ci_hi=A.ci(d)[1],
+                        fixed=int(((M[k[a_]] == 1) & (M[k[b_]] == 0)).sum()), broken=int(((M[k[a_]] == 0) & (M[k[b_]] == 1)).sum()),
+                        seeds_better=int((seed_acc[k[a_]] > seed_acc[k[b_]]).sum()), seeds_worse=int((seed_acc[k[a_]] < seed_acc[k[b_]]).sum())))
+        c = con[-1]
+        L.append(f"| {a_} − {b_} | {c['diff']:+.2f} [{c['ci_lo']:+.2f}, {c['ci_hi']:+.2f}] | {c['fixed']} / {c['broken']} | {c['seeds_better']} / {c['seeds_worse']} |")
+    for a_ in ("G", "M", "R"):
+        d = (draws[k[f"{a_}{e}"]] - draws[k[f"D{e}"]]) - (draws[k[f"{a_}0"]] - draws[k["D0"]])
+        p_ = (point[k[f"{a_}{e}"]] - point[k[f"D{e}"]]) - (point[k[f"{a_}0"]] - point[k["D0"]])
+        L.append(f"| ({a_}{e} − D{e}) − ({a_}0 − D0) | {p_:+.2f} [{A.ci(d)[0]:+.2f}, {A.ci(d)[1]:+.2f}] | | |")
+    A.wcsv(b / "conditions.csv", rows)
+    A.wcsv(b / "contrasts.csv", con)
+    open(b / "REPORT_results.md", "w").write("\n".join(L) + "\n")
+    print("\n".join(L))
 
 
 def convert(r, roles):
@@ -186,5 +289,16 @@ if __name__ == "__main__":
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--plan", action="store_true")
     g.add_argument("--pilot", action="store_true")
+    g.add_argument("--plan-full", action="store_true")
+    g.add_argument("--lock", action="store_true")
+    g.add_argument("--analyze", action="store_true")
     a = ap.parse_args()
-    plan(a.kit.expanduser(), a.out.resolve()) if a.plan else pilot(a.out.resolve())
+    o = a.out.resolve()
+    if a.plan or a.plan_full:
+        plan(a.kit.expanduser(), o, full=a.plan_full)
+    elif a.lock:
+        lock(a.kit.expanduser(), o)
+    elif a.analyze:
+        analyze(o)
+    else:
+        pilot(o)
