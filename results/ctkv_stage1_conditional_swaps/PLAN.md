@@ -70,3 +70,12 @@ Written 2026-11-28, after the smoke gate and while the first pilot jobs were run
 ## Queue
 
 `results/ctkv_stage1_conditional_swaps/queue/plan.txt`, run by `context-tuning/scripts/study_queue.py` (serial, GPU alone, retries, restart skips finished jobs). Runner: `swap_nlplr.py`. Selection and gate: `swap_select.py`. Analysis: `swap_analyze.py`.
+
+## Pilot decision (2026-11-28 09:44 EST; `PILOT_results.md`, `pilot.json`, `pilot_decision.json`)
+
+- Gate values (V accuracy at step 50, G's 4 shortlisted plans minus all legal plans, 12 units): screening at step 0 **+0.35** points (seed bootstrap [−0.69, +1.30]); at step 10 +1.04 [+0.22, +1.91].
+- By the pre-registered rule the step-0 value is above 0, so **the formal queue screens at step 0**. The signal is weak: the interval covers 0 and the mean Spearman correlation between the Q ranking and the V endpoint change is −0.01 (step 0) and +0.00 (step 10).
+- Equal-GPU-time R: at step 0 the screening costs 0.52 of one plan (median), which floors to **0 extra random plans**. The equal-time R is therefore R itself, and no separate arm is run.
+- Locked for the formal queue: screening step 0; 4 shortlisted plans; tie-breaks as above; T = the MetaICL test file restricted to the questions that fit behind every locked group; model `openai-community/gpt2-large`, endpoint step 50 of the 200-step schedule.
+- Observed on development data: qasc scores 4–6% on Q and V at step 50 (15% and 8% at step 0), below its 8-option chance level and far below its historical test accuracy (about 29%). The same code gives ordinary values on the other three pilot tasks. Pool questions of qasc may not behave like its test questions; V-based selection on qasc is near the floor.
+- Queue: `sw_bbh_pilot`, `sw_screen` (3,546 development trajectories), `sw_lock` (`swap_select.py --lock`), `sw_test` (`swap_nlplr.py jobs_test.jsonl`).
