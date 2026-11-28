@@ -1,0 +1,24 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 11.69it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.83it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.64it/s]
+A_k_1000 {'zero': 0.775, 'full': 0.79, 'half': 0.78}
+D_k_1000 {'zero': 0.815, 'full': 0.82, 'half': 0.815}
+A_k_1001 {'zero': 0.75, 'full': 0.755, 'half': 0.75}
+D_k_1001 {'zero': 0.775, 'full': 0.78, 'half': 0.77}
+A_k_1002 {'zero': 0.77, 'full': 0.77, 'half': 0.775}
+D_k_1002 {'zero': 0.81, 'full': 0.79, 'half': 0.805}
+R 0 k zero/full/half: 86.50% / 86.50% / 88.00% historical K-only full=87.0%
+R 1 k zero/full/half: 85.00% / 86.00% / 85.50% historical K-only full=86.0%
+R 2 k zero/full/half: 84.00% / 85.00% / 84.50% historical K-only full=85.0%
+A 1000 k zero/full/half: 77.50% / 79.00% / 78.00% 
+D 1000 k zero/full/half: 81.50% / 82.00% / 81.50% 
+A 1001 k zero/full/half: 75.00% / 75.50% / 75.00% 
+D 1001 k zero/full/half: 77.50% / 78.00% / 77.00% 
+A 1002 k zero/full/half: 77.00% / 77.00% / 77.50% 
+D 1002 k zero/full/half: 81.00% / 79.00% / 80.50% 
+('R', 'k', 'half') minus ('R', 'k', 'full') +0.17 pp; fixed/broken=4/3; seed deltas={0: 1.5, 1: -0.5, 2: -0.5}
+('R', 'k', 'half') minus ('R', 'k', 'zero') +0.83 pp; fixed/broken=8/3; seed deltas={0: 1.5, 1: 0.5, 2: 0.5}
+('A', 'k', 'half') minus ('A', 'k', 'full') -0.33 pp; fixed/broken=2/4; seed deltas={1000: -1.0, 1001: -0.5, 1002: 0.5}
+('D', 'k', 'half') minus ('D', 'k', 'full') +0.00 pp; fixed/broken=4/4; seed deltas={1000: -0.5, 1001: -1.0, 1002: 1.5}
+('D', 'k', 'full') minus ('A', 'k', 'full') +2.50 pp; fixed/broken=40/25; seed deltas={1000: 3.0, 1001: 2.5, 1002: 2.0}
+('D', 'k', 'half') minus ('A', 'k', 'half') +2.83 pp; fixed/broken=43/26; seed deltas={1000: 3.5, 1001: 2.0, 1002: 3.0}
+('D', 'k', 'half') minus ('A', 'k', 'full') +2.50 pp; fixed/broken=41/26; seed deltas={1000: 2.5, 1001: 1.5, 1002: 3.5}
+('D', 'k', 'half') minus ('D', 'k', 'zero') -0.33 pp; fixed/broken=2/4; seed deltas={1000: 0.0, 1001: -0.5, 1002: -0.5}
