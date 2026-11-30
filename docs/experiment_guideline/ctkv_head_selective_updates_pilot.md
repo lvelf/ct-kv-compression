@@ -1,3 +1,4 @@
+<!-- 学习时间戳：2026-11-30 03:38:05 EST（打戳前 sha256 28e62b424f21d7163d2a2fd567cd3959c166dcfa4426c6b2990a865a8b377e6f；origin/main a92623b 的 P2D 版本，取代 03:15:25 学过的旧版 3c636991…） -->
 # Applying P2D to CT-KV
 
 **Research question.** Can the same task-sensitive attention heads identify useful demonstrations and identify which parts of their prefix cache to update? The primary outcome is held-out accuracy against ordinary CT-KV. Boolean Expressions tests whether this reduces label bias. Date Understanding tests whether selective updates preserve useful learning.
