@@ -2,9 +2,16 @@
 
 **After test-time training, how much accuracy does CT-KV add, and how much adaptation time does it cost? Can early stopping or updating only the values preserve accuracy?**
 
-On Date Understanding, adding eight CT-KV updates improved mean accuracy in all nine settings. With 20 demonstrations, the gain fell from **13.50 to 0.50 percentage points** as the TTT budget increased from 4 to 16 steps. On Boolean Expressions, five of nine settings improved, but standard in-context learning (ICL) scored higher than every stacked method at the same shot count.
+**November 30, 2026 · 5 BBH tasks · 234 original configurations · 36 TTT pairs rerun with a shared adapter**
 
-We evaluated Llama 3 8B Instruct with a full demonstration cache on one A100-SXM4-80GB. Each task used 200 fixed test questions. Reported means weight three demonstration seeds equally. Test-time training (TTT) updates a LoRA adapter using the demonstrations. CT-KV freezes the model and adapter and updates the demonstration keys and values. Adaptation time includes preparing or updating the cache and excludes answering the test questions.
+We evaluated Llama 3 8B Instruct on one A100-SXM4-80GB. Each task used a full demonstration cache, three demonstration seeds and the same 200 held-out questions. Test-time training (TTT) updates a LoRA adapter. CT-KV updates the keys and values in the demonstration cache while the model and adapter stay frozen. Adaptation time includes cache preparation and updates. Test decoding was timed separately.
+
+## Main insights
+
+1. **Date Understanding gained from adding CT-KV in all nine settings.** With 20 demonstrations, eight extra CT-KV updates added **13.50, 8.17 and 0.50 percentage points** after 4, 8 and 16 TTT steps, respectively. The extra updates cost about **11 seconds** at each budget.
+2. **On Boolean Expressions, standard in-context learning (ICL) outscored every TTT + CT-KV setting at the same shot count.** Adding CT-KV improved five of nine TTT results. The largest gain came at 20 shots and eight TTT steps, where accuracy rose from **71.00% to 79.67%**. ICL scored **82.33%** on the same prompts.
+3. **Early stopping saved time on both tasks, with different accuracy outcomes.** Compared with 16 fixed CT-KV updates, Boolean gained **6.50 points** and saved **1.79 seconds** on average. Most of the gain came from one seed that selected the untuned cache. Date saved **1.74 seconds** and lost **1.17 points**, exceeding the one-point tolerance set before the experiment.
+4. **Updating only V lowered held-out answer loss on all three comparison tasks, with mixed effects on test accuracy.** Compared with updating both K and V, V-only scored **2.83 points lower** on Hyperbaton, **0.83 points higher** on Navigate and **the same 48.17%** on Object Counting.
 
 ## What do eight CT-KV updates add after TTT?
 
