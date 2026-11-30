@@ -1,4 +1,4 @@
-# P2D applied to CT-KV: BBH pilot (Llama-3-8B-Instruct)
+# P2D applied to CT-KV: BBH pilot (Llama-3-8B-Instruct) and NLP-LR transfer (GPT-2 Large)
 
 Run 2026-11-30 on one RTX 5090. Protocol: `protocol.md` (guideline at upstream a92623b). All tables: `REPORT_results.md`. Step 16 is the endpoint; accuracy is on the fixed 200 test questions per task; three demo seeds.
 
@@ -67,10 +67,35 @@ Fixed before any test answer was seen.
 - **Selective updating was not retuned.** Same learning rate and 16 steps as full updates, as the protocol requires; a restricted update with more steps might recover Date gains.
 - **Checks that passed.** Text-level separation of candidates, queries and test; frozen heads bitwise unchanged in every masked fit; arms sharing a prefix have identical step-0 cache and predictions; base weights fingerprint unchanged after all runs.
 
-## Not done
+## Transfer to NLP-LR (GPT-2 Large), protocol step 3
 
-Step 3 of the protocol (transfer to NLP-LR with GPT-2) is reported separately in `transfer/` if present; otherwise it has not been run.
+Selector settings frozen from the BBH pilot (10% of heads, same proxy recipe, signature, W1 metric, probing rule). 21 tasks (12 classification, 9 multiple choice), demo seeds 1000–1002, 16 shots, production CT-KV update (200 full-batch AdamW steps, 5% token dropout), 10,096 common test questions. Full tables: `transfer/REPORT_results.md`.
+
+| step-200 accuracy, tasks equal weight | classification | multiple choice | all 21 |
+|---|---|---|---|
+| A: standard CT-KV | 62.90 | 45.05 | 55.25 |
+| B: P2D demos, all heads | 62.57 | 44.99 | 55.04 |
+| C: random demos, P2D heads | 61.33 | 42.89 | 53.42 |
+| D: P2D demos, P2D heads | 61.78 | 42.74 | 53.62 |
+| E: P2D demos, random heads (2 masks) | 61.52 | 42.56 | 53.40 |
+| G: accuracy-only demos, all heads | 64.13 | 44.66 | 55.79 |
+| R: archived refined demos + 50-step ranking loss, calibrated (round 2) | 61.58 | 45.20 | 54.56 |
+
+The BBH conclusions carry over.
+
+- **Combined method (D − A): −1.63 pp [−3.58, +0.53] overall; −2.32 [−3.79, −0.83] on multiple choice.** D beats A on 9 of 21 tasks.
+- **Head identity (D − E): +0.22 pp [+0.01, +0.51].** Consistent in sign but a fifth of a point, against a −1.4 to −1.8 pp cost of restricting updates at all (D − B −1.42 [−2.35, −0.41]; C − A −1.83 [−3.17, −0.41]). CT-KV helps on NLP-LR, so the brake costs accuracy, as on Date.
+- **Demonstration selection (B − A): −0.22 pp [−2.27, +1.89].** No gain. Accuracy-only ranking G is at least as good (B − G −0.75; on classification −1.56 [−3.48, −0.08]). Per-task effects are large in both directions (climate_fever +10.5, ethos-national_origin −8.0, financial_phrasebank −7.0).
+- **Against the existing refined method R:** D − R = −0.94 pp [−2.82, +1.07] overall and −2.46 [−3.78, −1.22] on multiple choice. R is taken from the round-2 archive on the same seeds and questions; its demonstrations were chosen from the whole pool, so it is a practical comparator, not a matched arm.
+- **The head ranking is nearly task-independent.** Two tasks' masks share 54 of 72 heads on average (chance 7); 54% of selected heads are in layers 0–2. Here the proxies train well (median loss 10.35 → 0.02, no overshoot), so this is not an artefact of a broken proxy: the weight-shift score mainly marks early-layer heads, whatever the task.
+- **Cost on GPT-2 Large is small:** proxy 6.7 s per task, probing 7.4 s per seed, adaptation 5–8 s. Cost is not the objection here; the lack of benefit is.
+
+Transfer design notes: 10 probing queries per task drawn (seed 4705) from pool examples outside the archived arm-A prefixes of the three seeds; 59–70 candidates remain; about 136 probing rounds per seed. Arm A reuses the archived Stage-1 arm-A demonstrations and reproduces the archived round-2 standard run to −0.07 pp on average. E uses two random masks, which overlap H in 30 of 72 heads on average because H fills most of layers 0–1. No stress test or arm F on NLP-LR. P2D selection applies no label quota, as in the paper; on some classification tasks it picks fewer classes than a random draw (financial_phrasebank 2 of 3).
+
+## Overall
+
+On two models and 23 tasks, P2D's head set never separates from random heads by more than a few tenths of a point, P2D's demonstration ranking never beats ranking by probe accuracy alone, and the combined method is below standard CT-KV wherever CT-KV already helps. The one large gain (Boolean) is reproduced by freezing a random 90% of heads.
 
 ## Files
 
-`p2d_proxy.py` (stage 1), `p2d_run.py` (stages 2–3), `p2d_analyze.py`, `p2d_lib.py`; `proxy/<task>/heads.json` (config, loss curve, fingerprints, all head scores, mask); `probe/<task>/s<seed>.json` (rounds and rankings); `runs/<variant>/<task>/s<seed>/` (per-arm fits with answers at steps 0/4/8/16, masks, prefixes); `predictions.jsonl.gz`, `per_seed.csv`, `contrasts.csv`; `data_manifest.json`; `kit/` (pinned evaluation code and data from 6c630fe); `logs/`.
+`p2d_proxy.py` (stage 1), `p2d_run.py` (stages 2–3), `p2d_analyze.py`, `p2d_lib.py`; `proxy/<task>/heads.json` (config, loss curve, fingerprints, all head scores, mask); `probe/<task>/s<seed>.json` (rounds and rankings); `runs/<variant>/<task>/s<seed>/` (per-arm fits with answers at steps 0/4/8/16, masks, prefixes); `predictions.jsonl.gz`, `per_seed.csv`, `contrasts.csv`; `data_manifest.json`; `kit/` (pinned evaluation code and data from 6c630fe); `logs/`; `transfer/` (NLP-LR runner `p2d_nlplr.py`, analysis, per-task proxies, probes, runs, predictions).
