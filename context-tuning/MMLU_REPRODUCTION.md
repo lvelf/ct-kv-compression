@@ -148,3 +148,14 @@ Production에는 Zero-shot, Direct ICL, Full CT-KV만 저장합니다. Initial K
 중단 후 같은 인수로 재실행하면 종료된 작업의 원자적 JSON을 확인하고 건너뜁니다. 실패한 FP32 artifact는 조사를 위해 남으며 재실행으로 자동 통과시키지 않습니다. 기존 pilot은 4-baseline 실행이라 이 모드의 완료 작업으로 재사용하지 않습니다. 동일 구현·환경에서 얻은 calibration은 재사용할 수 있고, pilot scope의 correctness 통과 파일은 전체 scope 검증 파일을 대체할 수 없습니다.
 
 `summary.json`은 90개 결과가 모두 있어야 생성됩니다. 각 과목의 문항 accuracy를 계산해 seed마다 과목을 동일 가중치로 평균하고, seed 평균과 표본 표준편차를 보고합니다. 논문 Table 1은 5개 seed의 평균·표준편차를 명시합니다. 과목 간 가중치와 표준편차 분모는 현재 논문 텍스트에서 확인되지 않아 위 집계 규칙을 부분 재현의 선택으로 명시합니다.
+
+### 추가 FP32 검증을 생략하는 실행
+
+기존 pilot 검증을 근거로 이번 Table 1 실행의 추가 FP32 검증을 생략할 경우 아래처럼 명시적으로 실행합니다. 기존 검증 경로는 기본값입니다.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 bash context-tuning/scripts/run_mmlu_reproduction.sh \
+  --skip-fp32-validation results/mmlu_reproduction/table1_bf16_skip_fp32
+```
+
+`run.json`과 `summary.json`에는 `fp32_validation.status: skipped`, 배치 수 0 및 artifact 해시 `null`이 기록됩니다. 고정 manifest와 BF16 결과 무결성 검사는 그대로 적용합니다. 재개하려면 같은 출력 경로와 옵션을 사용합니다. 검증 여부가 다른 실행 또는 이전 실행기 해시의 출력은 별도 경로에 둡니다.

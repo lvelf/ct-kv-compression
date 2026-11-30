@@ -16,7 +16,7 @@ def aggregate(output):
     if run.get("mode") != MODE:
         raise ValueError("Expected a Table 1-style MMLU reproduction run")
     tasks, seeds = run["settings"]["tasks"], run["settings"]["seeds"]
-    scope = {(job["task"], job["seed"]): job["manifest_sha256"] for job in run["validation_scope"]}
+    scope = {(job["task"], job["seed"]): job["manifest_sha256"] for job in run.get("job_scope", run.get("validation_scope", []))}
     if set(scope) != {(task, seed) for task in tasks for seed in seeds}:
         raise ValueError("Run scope does not cover the configured tasks and seeds")
     by_task = {name: {} for name in BASELINES}
@@ -68,7 +68,7 @@ def aggregate(output):
                                       for task, cell in table.items()})
     return dict(run_sha256=run_sha, task_count=len(tasks), seed_count=len(seeds), jobs=len(costs),
                 aggregation="equal task weight per seed, then equal seed weight and sample SD (ddof=1)",
-                baselines=baselines,
+                fp32_validation=run.get("fp32_validation", {"status": "passed"}), baselines=baselines,
                 cost={field: dict(mean=mean(row[field] for row in costs),
                                   maximum=max(row[field] for row in costs)) for field in cost_fields})
 

@@ -1,6 +1,7 @@
 import importlib.util
 import json
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stderr
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -10,10 +11,23 @@ from unittest.mock import patch
 from aggregate_mmlu_reproduction import aggregate
 from mmlu_data import digest
 from run_mmlu import baseline
-from run_mmlu_reproduction import BASELINES, MODE, run_reproduction_job
+from run_mmlu_reproduction import BASELINES, MODE, fp32_metadata, parse_args, run_reproduction_job
 
 
 class ReproductionTests(TestCase):
+    def test_fp32_skip_is_explicit_and_does_not_call_gate(self):
+        common = ["--output-dir", "out", "--model-revision", "a" * 40]
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            parse_args(common)
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            parse_args(common + ["--skip-fp32-validation", "--fp32-policy", "policy.json"])
+        options = parse_args(common + ["--skip-fp32-validation"])
+        with patch("run_mmlu_reproduction.require_correctness") as gate:
+            metadata = fp32_metadata(options, None, None, None, None, None, None)
+        gate.assert_not_called()
+        self.assertEqual(dict(status="skipped", batches=0, correctness_artifact_sha256=None), metadata)
+
+
     @skipUnless(importlib.util.find_spec("torch") and importlib.util.find_spec("transformers"),
                 "requires local torch and transformers")
     def test_scores_only_three_baselines_and_passes_initial_cache_to_adam(self):
@@ -45,14 +59,15 @@ class ReproductionTests(TestCase):
         with TemporaryDirectory() as directory:
             folder = Path(directory)
             tasks, seeds = ["short", "long"], [0, 1]
-            run = dict(mode=MODE, settings=dict(tasks=tasks, seeds=seeds), validation_scope=[])
+            run = dict(mode=MODE, settings=dict(tasks=tasks, seeds=seeds), job_scope=[],
+                       fp32_validation={"status": "skipped", "batches": 0, "correctness_artifact_sha256": None})
             results = {}
             for task, count in zip(tasks, (1, 3)):
                 ids = [f"{task}/{i}" for i in range(count)]
                 rows = [dict(id=item, answer=0) for item in ids]
                 for seed in seeds:
                     manifest = dict(task=task, seed=seed, eval_ids=ids, eval_sha256=digest(rows))
-                    run["validation_scope"].append(dict(task=task, seed=seed, manifest_sha256=digest(manifest)))
+                    run["job_scope"].append(dict(task=task, seed=seed, manifest_sha256=digest(manifest)))
                     job = folder / task / str(seed)
                     job.mkdir(parents=True)
                     (job / "manifest.json").write_text(json.dumps(manifest))
@@ -70,7 +85,9 @@ class ReproductionTests(TestCase):
                               "adaptation_peak_gpu_allocated_bytes", "adaptation_peak_gpu_reserved_bytes"):
                     result[field] = 1
                 (job / "result.json").write_text(json.dumps(dict(result, run_sha256=digest(run))))
-            summary = aggregate(folder)["baselines"]["direct_icl"]
+            report = aggregate(folder)
+            self.assertEqual(run["fp32_validation"], report["fp32_validation"])
+            summary = report["baselines"]["direct_icl"]
             self.assertEqual({"0": 50, "1": 100}, summary["seed_accuracy_percent"])
             self.assertEqual(75, summary["mean_accuracy_percent"])
             self.assertAlmostEqual(35.3553390593, summary["sample_sd_percentage_points"])

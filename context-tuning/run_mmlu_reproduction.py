@@ -63,18 +63,45 @@ def validation_contract(settings, model_sha, data_sha, jobs, plan, environment, 
     return contract
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--model-revision", required=True)
     parser.add_argument("--fp32-batch-size", type=int, default=1)
-    parser.add_argument("--fp32-calibration-artifact", type=Path, required=True)
-    parser.add_argument("--fp32-policy", type=Path, required=True)
-    parser.add_argument("--correctness-artifact", type=Path, required=True)
-    args = parser.parse_args()
+    parser.add_argument("--fp32-calibration-artifact", type=Path)
+    parser.add_argument("--fp32-policy", type=Path)
+    parser.add_argument("--correctness-artifact", type=Path)
+    parser.add_argument("--skip-fp32-validation", action="store_true",
+                        help="Explicitly skip the extra FP32 gate and record the omission")
+    args = parser.parse_args(argv)
     if args.fp32_batch_size < 1:
         parser.error("--fp32-batch-size must be positive")
+    artifacts = (args.fp32_calibration_artifact, args.fp32_policy, args.correctness_artifact)
+    if args.skip_fp32_validation:
+        if any(artifacts):
+            parser.error("--skip-fp32-validation cannot be combined with FP32 artifact or policy options")
+    elif not all(artifacts):
+        parser.error("FP32 validation requires --fp32-calibration-artifact, --fp32-policy and --correctness-artifact")
+    return args
 
+
+def fp32_metadata(args, settings, model_sha, data_sha, jobs, tokenizer, environment):
+    if args.skip_fp32_validation:
+        return dict(status="skipped", batches=0, correctness_artifact_sha256=None)
+    policy = validate_policy(json.loads(args.fp32_policy.read_text(encoding="utf-8")))
+    if policy["atol"] >= settings["parity_atol"] or policy["rtol"] >= settings["parity_rtol"]:
+        raise ValueError("FP32 thresholds must be stricter than the BF16 reporting thresholds")
+    calibration = json.loads(args.fp32_calibration_artifact.read_text(encoding="utf-8"))
+    artifact = json.loads(args.correctness_artifact.read_text(encoding="utf-8"))
+    size = args.fp32_batch_size
+    plan = correctness_plan([shape_profile(job, tokenizer, size) for job in jobs], size)
+    contract = validation_contract(settings, model_sha, data_sha, jobs, plan, environment, policy, calibration)
+    require_correctness(artifact, contract)
+    return dict(status="passed", batches=len(plan["cases"]), correctness_artifact_sha256=digest(artifact))
+
+
+def main():
+    args = parse_args()
     import torch
     import transformers
     from transformers import AutoTokenizer
@@ -87,11 +114,6 @@ def main():
         raise RuntimeError("This cache implementation requires Transformers 4.47.1")
     model_sha = revision(settings["model"], args.model_revision, "model")
     data_sha = revision(settings["dataset"], settings["dataset_revision"], "dataset")
-    policy = validate_policy(json.loads(args.fp32_policy.read_text(encoding="utf-8")))
-    if policy["atol"] >= settings["parity_atol"] or policy["rtol"] >= settings["parity_rtol"]:
-        raise ValueError("FP32 thresholds must be stricter than the BF16 reporting thresholds")
-    calibration = json.loads(args.fp32_calibration_artifact.read_text(encoding="utf-8"))
-    artifact = json.loads(args.correctness_artifact.read_text(encoding="utf-8"))
     jobs = collect_jobs(args, settings, sorted(settings["tasks"]), sorted(settings["seeds"]), data_sha)
     locked = DEFAULT_CONFIG.parents[2] / "results/mmlu_reproduction/manifests"
     for job in jobs:
@@ -99,15 +121,12 @@ def main():
         if digest(json.loads(path.read_text(encoding="utf-8"))) != job["manifest_sha256"]:
             raise ValueError(f"Dataset inputs differ from the checked-in manifest: {path}")
     tokenizer = AutoTokenizer.from_pretrained(settings["model"], revision=model_sha)
-    size = args.fp32_batch_size
-    plan = correctness_plan([shape_profile(job, tokenizer, size) for job in jobs], size)
     environment = dict(torch=torch.__version__, transformers=transformers.__version__, cuda=torch.version.cuda,
                        gpu=torch.cuda.get_device_name(), gpu_total_bytes=torch.cuda.get_device_properties(0).total_memory)
-    contract = validation_contract(settings, model_sha, data_sha, jobs, plan, environment, policy, calibration)
-    require_correctness(artifact, contract)
+    validation = fp32_metadata(args, settings, model_sha, data_sha, jobs, tokenizer, environment)
     run = dict(mode=MODE, settings=settings, model_revision=model_sha, dataset_revision=data_sha,
-               correctness_artifact_sha256=digest(artifact), validation_scope=contract["scope"],
-               fp32_batches=len(plan["cases"]), implementation_sha256=contract["implementation_sha256"],
+               job_scope=[{k: job[k] for k in ("task", "seed", "manifest_sha256")} for job in jobs],
+               fp32_validation=validation, implementation_sha256=implementation_hash(),
                reproduction_sha256=digest(Path(__file__).read_text(encoding="utf-8")),
                attention="sdpa_auto", **environment)
     lock_output(args.output_dir / "run.json", run)
