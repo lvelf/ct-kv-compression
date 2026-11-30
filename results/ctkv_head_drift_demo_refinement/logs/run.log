@@ -1,0 +1,50 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 11.60it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.69it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.50it/s]
+historical check boolean_expressions s0: {"same_ordered_prompt": true, "step0": {"new_accuracy": 0.865, "archived_accuracy": 0.865, "predictions_differing": 0}, "step16": {"new_accuracy": 0.83, "archived_accuracy": 0.83, "predictions_differing": 0}, "step0_cache_sha_equal": true}
+LlamaModel is using LlamaSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+probe boolean_expressions s1: 8.6s  mean round accuracy 0.892  reference gap 2.07e-16
+final boolean_expressions s1 H: {'0': 83.0, '16': 82.5}  ids [132, 133, 10, 56, 147, 114, 59, 17, 48, 141]
+final boolean_expressions s1 R_m11: {'0': 80.5, '16': 80.5}  ids [40, 132, 133, 10, 56, 147, 114, 59, 202, 141]
+final boolean_expressions s1 R_m23: {'0': 80.5, '16': 80.5}  ids [40, 132, 133, 10, 56, 147, 114, 59, 202, 141]  (reused R_m11)
+final boolean_expressions s1 R_m47: {'0': 80.5, '16': 80.5}  ids [40, 132, 133, 10, 56, 147, 114, 59, 202, 141]  (reused R_m11)
+final boolean_expressions s1 G: {'0': 79.0, '16': 81.0}  ids [88, 132, 10, 41, 82, 59, 17, 141, 73, 106]
+final boolean_expressions s1 U: {'0': 86.5, '16': 84.0}  ids [62, 124, 132, 29, 56, 147, 234, 137, 75, 63]
+final boolean_expressions s1 A: {'0': 85.0, '16': 68.0}  ids [26, 37, 38, 63, 102, 112, 124, 132, 142, 171]
+historical check boolean_expressions s1: {"same_ordered_prompt": true, "step0": {"new_accuracy": 0.85, "archived_accuracy": 0.85, "predictions_differing": 0}, "step16": {"new_accuracy": 0.68, "archived_accuracy": 0.68, "predictions_differing": 0}, "step0_cache_sha_equal": true}
+probe boolean_expressions s2: 8.4s  mean round accuracy 0.842  reference gap 3.62e-16
+final boolean_expressions s2 H: {'0': 79.0, '16': 81.5}  ids [202, 10, 41, 82, 147, 38, 156, 114, 171, 73]
+final boolean_expressions s2 R_m11: {'0': 79.0, '16': 81.5}  ids [202, 10, 41, 82, 147, 38, 156, 114, 171, 73]  (reused H)
+final boolean_expressions s2 R_m23: {'0': 78.0, '16': 81.0}  ids [202, 10, 41, 147, 38, 156, 114, 75, 171, 73]
+final boolean_expressions s2 R_m47: {'0': 79.0, '16': 80.5}  ids [202, 10, 41, 82, 147, 38, 156, 114, 75, 171]
+final boolean_expressions s2 G: {'0': 84.0, '16': 76.5}  ids [10, 41, 82, 38, 62, 59, 114, 171, 73, 102]
+final boolean_expressions s2 U: {'0': 78.5, '16': 68.5}  ids [124, 48, 165, 106, 156, 26, 86, 67, 88, 75]
+final boolean_expressions s2 A: {'0': 84.0, '16': 64.0}  ids [17, 29, 41, 56, 63, 73, 88, 147, 202, 236]
+historical check boolean_expressions s2: {"same_ordered_prompt": true, "step0": {"new_accuracy": 0.84, "archived_accuracy": 0.84, "predictions_differing": 0}, "step16": {"new_accuracy": 0.64, "archived_accuracy": 0.64, "predictions_differing": 0}, "step0_cache_sha_equal": true}
+discovery date_understanding: 43.2s  layer counts fold0 [8, 5, 3, 2, 2, 1, 2, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 5, 3, 2, 2, 2, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 25/26  repeats [25, 23]
+probe date_understanding s0: 20.0s  mean round accuracy 0.321  reference gap 1.63e-16
+final date_understanding s0 H: {'0': 47.0, '16': 48.0}  ids [106, 82, 132, 88, 17, 67, 147, 111, 156, 124]
+final date_understanding s0 R_m11: {'0': 47.0, '16': 48.0}  ids [106, 82, 132, 88, 17, 67, 147, 111, 156, 124]  (reused H)
+final date_understanding s0 R_m23: {'0': 47.0, '16': 48.0}  ids [106, 82, 132, 88, 17, 67, 147, 111, 156, 124]  (reused H)
+final date_understanding s0 R_m47: {'0': 47.0, '16': 48.0}  ids [106, 82, 132, 88, 17, 67, 147, 111, 156, 124]  (reused H)
+final date_understanding s0 G: {'0': 47.0, '16': 55.5}  ids [106, 132, 137, 88, 67, 29, 59, 111, 124, 63]
+final date_understanding s0 U: {'0': 47.0, '16': 51.5}  ids [10, 82, 137, 29, 102, 73, 141, 111, 165, 133]
+final date_understanding s0 A: {'0': 48.0, '16': 58.0}  ids [10, 63, 73, 102, 106, 110, 124, 132, 133, 236]
+historical check date_understanding s0: {"same_ordered_prompt": true, "step0": {"new_accuracy": 0.48, "archived_accuracy": 0.48, "predictions_differing": 0}, "step16": {"new_accuracy": 0.58, "archived_accuracy": 0.575, "predictions_differing": 6}, "step0_cache_sha_equal": true}
+probe date_understanding s1: 20.2s  mean round accuracy 0.350  reference gap 1.97e-16
+final date_understanding s1 H: {'0': 51.0, '16': 55.0}  ids [227, 156, 132, 56, 86, 234, 236, 26, 38, 137]
+final date_understanding s1 R_m11: {'0': 51.0, '16': 55.0}  ids [227, 156, 132, 56, 86, 234, 236, 26, 38, 137]  (reused H)
+final date_understanding s1 R_m23: {'0': 51.0, '16': 55.0}  ids [227, 156, 132, 56, 86, 234, 236, 26, 38, 137]  (reused H)
+final date_understanding s1 R_m47: {'0': 52.0, '16': 58.5}  ids [156, 132, 133, 56, 86, 234, 236, 26, 38, 137]
+final date_understanding s1 G: {'0': 50.0, '16': 60.0}  ids [62, 132, 171, 10, 56, 236, 111, 26, 48, 137]
+final date_understanding s1 U: {'0': 51.0, '16': 54.5}  ids [227, 40, 133, 29, 56, 114, 202, 37, 48, 73]
+final date_understanding s1 A: {'0': 48.5, '16': 57.0}  ids [26, 37, 38, 63, 102, 112, 124, 132, 142, 171]
+historical check date_understanding s1: {"same_ordered_prompt": true, "step0": {"new_accuracy": 0.485, "archived_accuracy": 0.485, "predictions_differing": 0}, "step16": {"new_accuracy": 0.57, "archived_accuracy": 0.56, "predictions_differing": 2}, "step0_cache_sha_equal": true}
+probe date_understanding s2: 20.1s  mean round accuracy 0.329  reference gap 3.81e-16
+final date_understanding s2 H: {'0': 50.0, '16': 62.5}  ids [236, 17, 133, 26, 137, 63, 114, 40, 75, 234]
+final date_understanding s2 R_m11: {'0': 50.0, '16': 62.5}  ids [236, 17, 133, 26, 137, 63, 114, 40, 75, 234]  (reused H)
+final date_understanding s2 R_m23: {'0': 50.0, '16': 62.5}  ids [236, 17, 133, 26, 137, 63, 114, 40, 75, 234]  (reused H)
+final date_understanding s2 R_m47: {'0': 51.5, '16': 62.5}  ids [236, 10, 133, 26, 137, 63, 114, 40, 75, 234]
+final date_understanding s2 G: {'0': 48.5, '16': 63.0}  ids [124, 10, 110, 17, 29, 133, 26, 63, 40, 75]
+final date_understanding s2 U: {'0': 50.5, '16': 53.0}  ids [124, 10, 110, 56, 82, 38, 29, 63, 88, 203]
+final date_understanding s2 A: {'0': 48.5, '16': 54.0}  ids [17, 29, 41, 56, 63, 73, 88, 147, 202, 236]
+historical check date_understanding s2: {"same_ordered_prompt": true, "step0": {"new_accuracy": 0.485, "archived_accuracy": 0.485, "predictions_differing": 0}, "step16": {"new_accuracy": 0.54, "archived_accuracy": 0.53, "predictions_differing": 7}, "step0_cache_sha_equal": true}
+ALL DONE
