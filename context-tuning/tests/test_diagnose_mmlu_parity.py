@@ -141,3 +141,58 @@ class CorrectnessGateTests(unittest.TestCase):
                                  0, False, path)
             self.assertEqual({"zero_shot", "direct_icl", "cached_icl", "full_ctkv"}, set(result["baselines"]))
             self.assertEqual(100, result["paired_comparisons"]["cached_icl"]["accuracy_improvement_percentage_points"])
+
+    def test_calibration_and_correctness_must_use_same_batch(self):
+        from mmlu_parity import require_calibration
+
+        contract = dict(version=2, model="m", model_revision="m-sha", dataset="d",
+                        dataset_revision="d-sha", implementation_sha256="code",
+                        environment={}, precision="fp32", backend="sdpa_math",
+                        tf32_matmul=False, tf32_cudnn=False,
+                        validation_plan={"question_batch_size": 1, "cases": [{"id": "calibration"}]})
+        artifact = dict(contract=contract, status="calibration", results=[{"case": {"id": "calibration"}}])
+        require_calibration(artifact, contract)
+        with self.assertRaisesRegex(ValueError, "differs from calibration"):
+            require_calibration(artifact, dict(contract, validation_plan={"question_batch_size": 4}))
+        with self.assertRaisesRegex(ValueError, "did not complete"):
+            require_calibration(dict(artifact, status="failed"), contract)
+
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "requires local torch")
+    def test_fp32_scores_at_override_and_oom_artifact_is_rejected(self):
+        from contextlib import nullcontext
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import torch
+        from mmlu_data import digest
+        from mmlu_parity import require_correctness
+        from run_mmlu import validate_fp32
+
+        test = [{"id": "q", "answer": 0}]
+        candidates = [[([1, 2], 1, 2)] * 4]
+        case = dict(task="t", seed=0, begin=0, question_ids=["q"],
+                    tokens_sha256=digest([[1], candidates]))
+        contract = dict(model_revision="m-sha", validation_plan={"question_batch_size": 1, "cases": [case]},
+                        policy={"atol": 0.001, "rtol": 0})
+        job = dict(task="t", seed=0, demos=[], test=test)
+        production = {"eval_question_batch_size": 4, "microbatch_size": 8}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "failed.json"
+            with patch("run_mmlu.load_model"), patch("run_mmlu.checked_prefix"), \
+                    patch("run_mmlu.encode_job", return_value=([1], [], [1], [-1], candidates)), \
+                    patch("torch.nn.attention.sdpa_kernel", return_value=nullcontext()), \
+                    patch("run_mmlu.score", side_effect=[
+                        ([[0, 1, 2, 3]], {}), torch.cuda.OutOfMemoryError("test OOM"),
+                    ]) as score:
+                with self.assertRaisesRegex(torch.cuda.OutOfMemoryError, "test OOM"):
+                    validate_fp32(path, contract, [job], production, None, calibration_only=False)
+            self.assertEqual([1, 1], [call.args[3]["eval_question_batch_size"] for call in score.call_args_list])
+            self.assertEqual(4, production["eval_question_batch_size"])
+            self.assertEqual(8, production["microbatch_size"])
+            report = json.loads(path.read_text())
+            self.assertEqual("failed", report["status"])
+            self.assertEqual("direct_icl", report["failure"]["stage"])
+            self.assertEqual(case, report["failure"]["case"])
+            with self.assertRaisesRegex(ValueError, "did not pass"):
+                require_correctness(report, contract)

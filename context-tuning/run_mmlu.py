@@ -7,7 +7,7 @@ import re
 from tempfile import NamedTemporaryFile
 
 from mmlu_data import digest, encode_candidates, encode_demos, make_manifest
-from mmlu_parity import correctness_plan, paired_changes, require_correctness, summarize, validate_policy, winner
+from mmlu_parity import correctness_plan, paired_changes, require_calibration, require_correctness, summarize, validate_policy, winner
 
 
 DEFAULT_CONFIG = Path(__file__).with_name("config") / "mmlu_reproduction.json"
@@ -33,15 +33,23 @@ def parse_args():
     parser.add_argument("--calibration-only", action="store_true",
                         help="Collect raw FP32 differences without issuing a usable gate artifact")
     parser.add_argument("--correctness-artifact", type=Path, help="FP32 report to write or require")
+    parser.add_argument("--fp32-batch-size", type=int,
+                        help="Questions per FP32 batch; default: configured evaluation batch size")
+    parser.add_argument("--fp32-calibration-artifact", type=Path,
+                        help="Completed calibration report used for FP32 policy and batch provenance")
     parser.add_argument("--fp32-policy", type=Path, help="Predeclared JSON with atol, rtol and basis")
     args = parser.parse_args()
+    if args.fp32_batch_size is not None and args.fp32_batch_size < 1:
+        parser.error("--fp32-batch-size must be positive")
     if args.manifest_only and args.validate_fp32:
         parser.error("--manifest-only and --validate-fp32 are mutually exclusive")
-    if args.calibration_only and (not args.validate_fp32 or args.fp32_policy is not None):
-        parser.error("--calibration-only requires --validate-fp32 without --fp32-policy")
+    if args.calibration_only and (not args.validate_fp32 or (args.fp32_policy is not None or args.fp32_calibration_artifact is not None)):
+        parser.error("--calibration-only requires --validate-fp32 without policy or calibration inputs")
     if not args.manifest_only and (args.correctness_artifact is None
-                                  or args.fp32_policy is None and not args.calibration_only):
-        parser.error("Supply --correctness-artifact and, except in calibration, --fp32-policy")
+                                  or not args.calibration_only and
+                                  (args.fp32_policy is None or args.fp32_calibration_artifact is None)):
+        parser.error("Supply --correctness-artifact and, except in calibration, "
+                     "--fp32-policy and --fp32-calibration-artifact")
     return args
 
 
@@ -271,6 +279,8 @@ def validate_fp32(path, contract, jobs, settings, tokenizer, *, calibration_only
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     report = {"contract": contract, "status": "failed", "results": []}
+    scoring_settings = dict(settings, eval_question_batch_size=contract["validation_plan"]["question_batch_size"])
+    progress = {"stage": "model_load"}
     policy = contract["policy"] or {"atol": 0, "rtol": 0}
     thresholds = {"parity_atol": policy["atol"], "parity_rtol": policy["rtol"]}
     try:
@@ -280,6 +290,7 @@ def validate_fp32(path, contract, jobs, settings, tokenizer, *, calibration_only
         with sdpa_kernel(SDPBackend.MATH):
             for case in contract["validation_plan"]["cases"]:
                 key = case["task"], case["seed"]
+                progress = {"stage": "prefix_prefill" if key != current else "prepare_batch", "case": case}
                 if key != current:
                     job = by_key[key]
                     _, _, tokens, _, candidates = encode_job(tokenizer, job["demos"], job["test"])
@@ -290,15 +301,19 @@ def validate_fp32(path, contract, jobs, settings, tokenizer, *, calibration_only
                 group, rows = candidates[begin:end], job["test"][begin:end]
                 if digest([tokens, group]) != case["tokens_sha256"]:
                     raise ValueError("FP32 validation token inputs changed after planning")
-                cached, _ = score(model, prefix, group, settings)
-                direct, _ = score(model, None, group, settings, tokens)
+                progress["stage"] = "cached_icl"
+                cached, _ = score(model, prefix, group, scoring_settings)
+                progress["stage"] = "direct_icl"
+                direct, _ = score(model, None, group, scoring_settings, tokens)
                 summary, details = summarize(rows, group, direct, cached, thresholds)
                 report["results"].append(dict(case=case, summary=summary, rows=details))
         report["status"] = "calibration" if calibration_only else "passed"
         if not calibration_only:
             require_correctness(report, contract)
     except Exception as error:
-        report.update(status="failed", error=str(error))
+        report.update(status="failed", error=str(error),
+                      failure=dict(progress, type=type(error).__name__,
+                                   completed_batches=len(report["results"])))
         write_json(path, report)
         raise
     write_json(path, report)
@@ -336,16 +351,20 @@ def main():
         raise ValueError("FP32 tolerances must be stricter than the BF16 reporting thresholds")
     model_sha = revision(settings["model"], args.model_revision, "model")
     tokenizer = AutoTokenizer.from_pretrained(settings["model"], revision=model_sha)
-    batch_size = settings["eval_question_batch_size"]
+    batch_size = args.fp32_batch_size or settings["eval_question_batch_size"]
     plan = correctness_plan([shape_profile(job, tokenizer, batch_size) for job in jobs], batch_size)
     environment = dict(torch=torch.__version__, transformers=transformers.__version__, cuda=torch.version.cuda,
                        gpu=torch.cuda.get_device_name(), gpu_total_bytes=torch.cuda.get_device_properties(0).total_memory)
-    contract = dict(version=1, model=settings["model"], model_revision=model_sha,
+    contract = dict(version=2, model=settings["model"], model_revision=model_sha,
                     dataset=settings["dataset"], dataset_revision=data_sha,
                     scope=[{k: j[k] for k in ("task", "seed", "manifest_sha256")} for j in jobs],
                     environment=environment, implementation_sha256=implementation_hash(),
                     validation_plan=plan, policy=policy, precision="fp32", backend="sdpa_math",
                     tf32_matmul=False, tf32_cudnn=False)
+    if not args.calibration_only:
+        calibration = json.loads(args.fp32_calibration_artifact.read_text(encoding="utf-8"))
+        require_calibration(calibration, contract)
+        contract["calibration_artifact_sha256"] = digest(calibration)
     if args.validate_fp32:
         validate_fp32(args.correctness_artifact, contract, jobs, settings, tokenizer,
                       calibration_only=args.calibration_only)

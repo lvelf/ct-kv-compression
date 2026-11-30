@@ -90,6 +90,22 @@ def correctness_plan(jobs, batch_size):
             "question_batch_size": batch_size, "cases": list(selected.values())}
 
 
+def require_calibration(artifact, contract):
+    observed = artifact.get("contract", {})
+    if artifact.get("status") != "calibration":
+        raise ValueError("FP32 calibration artifact did not complete")
+    if observed.get("validation_plan", {}).get("question_batch_size") != contract["validation_plan"]["question_batch_size"]:
+        raise ValueError("FP32 batch size differs from calibration")
+    keys = ("version", "model", "model_revision", "dataset", "dataset_revision",
+            "implementation_sha256", "environment", "precision", "backend", "tf32_matmul", "tf32_cudnn")
+    if any(key not in observed or observed[key] != contract[key] for key in keys):
+        raise ValueError("FP32 calibration provenance differs from the requested validation")
+    cases = observed["validation_plan"].get("cases", [])
+    records = artifact.get("results", [])
+    if not cases or cases != [record.get("case") for record in records]:
+        raise ValueError("FP32 calibration artifact is incomplete")
+
+
 def require_correctness(artifact, contract):
     if artifact.get("contract") != contract:
         raise ValueError("FP32 correctness artifact scope, inputs, implementation, environment or policy differs")

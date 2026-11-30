@@ -67,7 +67,7 @@ python context-tuning/run_mmlu.py --all-tasks --all-seeds --manifest-only \
 
 ## FP32 correctness와 BF16 보고
 
-FP32 correctness는 별도 프로세스에서 Math SDPA 및 TF32 off로 수행합니다. 단일 과목·seed는 전체 평가 문항을 확인합니다. 여러 작업을 묶으면 seed마다 prefix 길이 최소·중앙·최대 과목을 고르고, 각 과목의 원래 배치 중 가장 짧은 배치, 가장 긴 배치, padding 토큰 수가 가장 많은 배치를 확인합니다. 동일 배치는 한 번만 확인합니다. 30×3 범위는 최대 27개 원래 배치, 최대 108문항입니다. 계획을 만들기 위해 전 범위의 데이터와 tokenizer를 사용하지만 FP32 forward는 이 배치들에만 수행합니다.
+FP32 correctness는 별도 프로세스에서 Math SDPA 및 TF32 off로 수행합니다. 단일 과목·seed는 전체 평가 문항을 확인합니다. 여러 작업을 묶으면 seed마다 prefix 길이 최소·중앙·최대 과목을 고르고, 각 과목의 원래 배치 중 가장 짧은 배치, 가장 긴 배치, padding 토큰 수가 가장 많은 배치를 확인합니다. 동일 배치는 한 번만 확인합니다. 30×3 범위는 최대 27개 FP32 배치입니다. 질문 배치 4에서는 최대 108문항, 배치 1에서는 최대 27문항입니다. 계획을 만들기 위해 전 범위의 데이터와 tokenizer를 사용하지만 FP32 forward는 이 배치들에만 수행합니다.
 
 FP32 후보 기준은 `abs(cached-direct) <= atol + rtol * abs(direct)`입니다. 후보 한계 초과 또는 한계 합으로 설명할 수 없는 1위 역전은 실패합니다. FP32 기준이 pilot 결과에 맞춰지는 일을 방지하기 위해 코드에 기본 숫자를 넣지 않았습니다. 독립 입력에서 아래 calibration을 수행하고 오차·순위와 근거를 검토한 후 실제 검증을 실행하기 전에 수치 `atol`, `rtol`, 설명 `basis`가 든 JSON을 별도로 고정합니다. calibration artifact는 baseline gate에 사용할 수 없습니다. 예시 calibration 입력은 pilot과 다른 `high_school_statistics/1`이며, 이 입력 하나만으로 전체 범위 정확성을 보장할 수 없습니다.
 
@@ -75,19 +75,27 @@ FP32 후보 기준은 `abs(cached-direct) <= atol + rtol * abs(direct)`입니다
 root=results/mmlu_reproduction/pilot_v2
 CUDA_VISIBLE_DEVICES=0 python context-tuning/run_mmlu.py \
   --task high_school_statistics --seed 1 --model-revision "${MODEL_SHA:?}" \
-  --output-dir "${root}_calibration" --validate-fp32 --calibration-only \
+  --output-dir "${root}_calibration" --validate-fp32 --calibration-only --fp32-batch-size 1 \
   --correctness-artifact "${root}_calibration/fp32-calibration.json"
 
 policy=/absolute/path/to/preregistered-fp32-policy.json
 artifact="$root/fp32-correctness.json"
 CUDA_VISIBLE_DEVICES=0 python context-tuning/run_mmlu.py \
   --task electrical_engineering --seed 0 --model-revision "${MODEL_SHA:?}" \
-  --output-dir "$root" --validate-fp32 --fp32-policy "$policy" --correctness-artifact "$artifact"
+  --output-dir "$root" --validate-fp32 --fp32-batch-size 1 \
+  --fp32-calibration-artifact "${root}_calibration/fp32-calibration.json" \
+  --fp32-policy "$policy" --correctness-artifact "$artifact"
 
 CUDA_VISIBLE_DEVICES=0 python context-tuning/run_mmlu.py \
   --task electrical_engineering --seed 0 --model-revision "${MODEL_SHA:?}" \
-  --output-dir "$root" --fp32-policy "$policy" --correctness-artifact "$artifact" --profile
+  --output-dir "$root" --fp32-batch-size 1 \
+  --fp32-calibration-artifact "${root}_calibration/fp32-calibration.json" \
+  --fp32-policy "$policy" --correctness-artifact "$artifact" --profile
 ```
+
+`--fp32-batch-size 1`은 FP32에서 질문 하나의 후보 네 개를 묶습니다. BF16 평가 배치 4와 CT-KV microbatch 8×2는 동일합니다. Production에서 이 옵션은 FP32 artifact의 범위를 재검증할 때만 쓰입니다. Calibration 보고서와 correctness 보고서의 FP32 배치 크기가 같아야 하며, 이전 형식의 보고서는 새 경로에서 재생성해야 합니다. OOM이 발생하면 실패 단계·배치와 완료 배치 수가 기록되고 실패 보고서는 사용할 수 없습니다.
+
+질문 배치 1에서도 같은 문항의 후보 길이가 다르면 padding이 남고, prefix 길이 및 개별 후보의 길이는 줄지 않습니다. 여러 질문을 묶어 생기는 padding과 더 긴 후보가 옆 질문에 주는 padding은 검증 범위에서 빠집니다. 이 경로는 짧고 긴 질문을 섞되 모델 메모리에 들어오는 사전 지정 소형 입력을 배치 2 또는 4로 구성하여, valid token의 Direct/Cached NLL과 배치 1 대 묶음 배치의 NLL을 별도 비교할 수 있습니다. 해당 결과는 배치 1 gate의 검증 범위와 분리해 기록합니다.
 
 전체 실행은 같은 정책과 모델 SHA로 `--all-tasks --all-seeds`를 사용하고 별도 출력 디렉터리와 별도 FP32 artifact를 만듭니다. 검증 artifact는 정확한 요청 범위, 모든 요청 작업의 manifest 해시, 선택된 배치·토큰 해시, 적용한 기준, 환경과 코드 해시에 묶입니다. pilot artifact를 90작업에 재사용할 수 없습니다.
 
