@@ -1,0 +1,159 @@
+{
+  "experiment": "ctkv_bbh27_head_selection",
+  "reference_commit": "3e4cf3935596ff2d139efd7db88b4386f8fd3b7d",
+  "model": {
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+    "dtype": "bfloat16",
+    "layers": 32,
+    "native_kv_heads_per_layer": 8,
+    "query_heads_per_layer": 32
+  },
+  "data": {
+    "manifest": "results/ctkv_p2d_pilot/kit/data/manifest.json",
+    "manifest_git_blob": "4affbaea60351fcc6851d4648789c76f088a06f1",
+    "dataset_revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+    "task_ids": [
+      "boolean_expressions",
+      "causal_judgement",
+      "date_understanding",
+      "disambiguation_qa",
+      "dyck_languages",
+      "formal_fallacies",
+      "geometric_shapes",
+      "hyperbaton",
+      "logical_deduction_five_objects",
+      "logical_deduction_seven_objects",
+      "logical_deduction_three_objects",
+      "movie_recommendation",
+      "multistep_arithmetic_two",
+      "navigate",
+      "object_counting",
+      "penguins_in_a_table",
+      "reasoning_about_colored_objects",
+      "ruin_names",
+      "salient_translation_error_detection",
+      "snarks",
+      "sports_understanding",
+      "temporal_sequences",
+      "tracking_shuffled_objects_five_objects",
+      "tracking_shuffled_objects_seven_objects",
+      "tracking_shuffled_objects_three_objects",
+      "web_of_lies",
+      "word_sorting"
+    ],
+    "pilot_task_ids": [
+      "boolean_expressions",
+      "date_understanding"
+    ],
+    "expected_total_test_items_per_seed": 5157,
+    "support_items_per_task": 50,
+    "candidates_per_task": 40,
+    "probe_items_per_task": 10,
+    "probe_split_seed": 4705,
+    "folds": 2,
+    "selector_seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "discovery": {
+    "measure": "relative_rms_change",
+    "positions": "demo_tokens",
+    "denominator_floor": 1e-8,
+    "prefixes_per_fold": 4,
+    "demos_per_prefix": 10,
+    "update_steps": 16,
+    "aggregation": "average_K_and_V_percentile_ranks_then_mean_across_prefixes",
+    "scoring_fold": "opposite_discovery_fold",
+    "selected_native_heads": 26
+  },
+  "probe": {
+    "permutations_per_fold": 10,
+    "demos_per_round": 5,
+    "questions_per_round": 3,
+    "rounds_per_task_seed": 80,
+    "selected_demos_per_fold": 5,
+    "candidate_tie_break": "ascending_dataset_row_id",
+    "ordered_prompt": "pilot_display_order_except_A"
+  },
+  "arms": {
+    "A": "original_random_ctkv",
+    "U": "quota_matched_random_demos",
+    "G": "mean_round_accuracy",
+    "H": "round_accuracy_times_high_drift_head_attention",
+    "R": "round_accuracy_times_layer_matched_random_head_attention",
+    "W": "round_accuracy_times_global_uniform_random_head_attention"
+  },
+  "random_masks": {
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "replacement": false,
+    "shared_across_selector_seeds": true,
+    "aggregate": "separate_selection_and_fit_per_mask_then_mean_paired_accuracy"
+  },
+  "adaptation": {
+    "trainable": "all_prefix_keys_and_values",
+    "attention": "dense",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "scheduler": "CosineAnnealingLR",
+    "gradient_clip_norm": 1,
+    "microbatch": 2,
+    "optimizer_seed": 0,
+    "steps": 16,
+    "evaluate_steps": [
+      0,
+      16
+    ],
+    "primary_step": 16
+  },
+  "analysis": {
+    "primary_metric": "strict_exact_match",
+    "secondary_metric": "antecedent_exact_match",
+    "macro_sets": [
+      "all_27",
+      "other_25_excluding_two_pilot_tasks"
+    ],
+    "contrasts": [
+      "H-A",
+      "H-U",
+      "H-G",
+      "H-R",
+      "R-W",
+      "H-W",
+      "G-A"
+    ],
+    "paired_bootstrap_draws": 10000,
+    "bootstrap_seed": 4705
+  },
+  "queue": {
+    "smoke": [
+      {
+        "task": "boolean_expressions",
+        "seed": 0
+      },
+      {
+        "task": "penguins_in_a_table",
+        "seed": 0
+      }
+    ],
+    "first_pass": [
+      "A",
+      "U",
+      "G",
+      "H"
+    ],
+    "second_pass": [
+      "R",
+      "W"
+    ],
+    "expected_task_seed_pairs": 81,
+    "expected_final_arm_slots": 810,
+    "output_dir": "results/ctkv_bbh27_head_selection"
+  }
+}
