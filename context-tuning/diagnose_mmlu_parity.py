@@ -2,12 +2,12 @@
 import argparse
 from contextlib import nullcontext
 import json
-import math
 from pathlib import Path
 import time
 
 from mmlu_data import digest, encode_candidates, encode_demos, make_manifest
-from run_mmlu import REVISION, score, winner, write_json
+from mmlu_parity import summarize
+from run_mmlu import REVISION, score, write_json
 
 
 CONDITIONS = ("bf16-auto", "bf16-math", "fp32-math")
@@ -26,52 +26,6 @@ def parse_args():
     if args.batch_size is not None and args.batch_size < 1:
         parser.error("--batch-size must be positive")
     return args
-
-
-def summarize(test, candidates, direct, cached, settings):
-    if not test or len({len(test), len(candidates), len(direct), len(cached)}) != 1:
-        raise ValueError("Expected paired scores and candidates for every question")
-    atol, rtol = settings["parity_atol"], settings["parity_rtol"]
-    rows = []
-    for question, parts, d, c in zip(test, candidates, direct, cached):
-        if len(d) != 4 or len(c) != 4 or len(parts) != 4 or not all(map(math.isfinite, d + c)):
-            raise ValueError(f"Expected four finite scores for {question['id']}")
-        errors = [abs(a - b) for a, b in zip(d, c)]
-        limits = [atol + rtol * abs(value) for value in d]
-        direct_pred, cached_pred = winner(d), winner(c)
-        ordered = sorted(d)
-        rows.append(dict(
-            id=question["id"], gold=question["answer"], direct_nll=d, cached_nll=c,
-            absolute_nll_difference=errors, tolerance=limits,
-            outside_tolerance=[i for i, (error, limit) in enumerate(zip(errors, limits)) if error > limit],
-            answer_token_counts=[end - start for _, start, end in parts],
-            direct_prediction=direct_pred, cached_prediction=cached_pred,
-            direct_margin=ordered[1] - ordered[0],
-            disagreement_exceeds_tie_tolerance=(
-                direct_pred != cached_pred
-                and d[cached_pred] - d[direct_pred] > limits[direct_pred] + limits[cached_pred]
-            ),
-        ))
-    errors = sorted(error for row in rows for error in row["absolute_nll_difference"])
-
-    def percentile(q):
-        index = q * (len(errors) - 1)
-        lower = math.floor(index)
-        return errors[lower] + (index - lower) * (errors[math.ceil(index)] - errors[lower])
-
-    mismatches = [r["id"] for r in rows if r["direct_prediction"] != r["cached_prediction"]]
-    stats = dict(
-        questions=len(rows), candidates=len(errors), atol=atol, rtol=rtol,
-        absolute_nll_difference=dict(mean=math.fsum(errors) / len(errors),
-                                     median=percentile(0.5), p90=percentile(0.90),
-                                     p95=percentile(0.95), p99=percentile(0.99), maximum=errors[-1]),
-        candidates_outside_tolerance=sum(len(row["outside_tolerance"]) for row in rows),
-        prediction_agreement=1 - len(mismatches) / len(rows),
-        prediction_mismatch_question_ids=mismatches,
-        direct_accuracy=sum(r["direct_prediction"] == r["gold"] for r in rows) / len(rows),
-        cached_accuracy=sum(r["cached_prediction"] == r["gold"] for r in rows) / len(rows),
-    )
-    return stats, rows
 
 
 def score_batches(model, prefix, candidates, test, settings, leading_tokens, progress, peaks):

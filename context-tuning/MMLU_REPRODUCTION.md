@@ -22,7 +22,7 @@
 
 `results/mmlu_reproduction/manifests/`에 공개 Dataset Viewer 데이터 행으로 생성한 manifest 90개와 과목별 평가 목록 30개가 있습니다. 원본 행 순서, 비복원 16-shot, 서로 다른 seed별 집합, demo/test 정규화 질문 비중복, seed 간 eval ID 및 해시 일치를 확인했습니다. 원격의 고정 revision을 datasets 라이브러리로 로딩했을 때의 일치는 아래 manifest-only 명령으로 확인할 수 있습니다. 기존 manifest와 값이 다르면 실행기는 해당 경로를 덮어쓰지 않고 실패합니다.
 
-각 작업은 동일한 prompt formatter와 FP32 후보 NLL 채점기를 세 baseline에서 공유합니다. Zero-shot은 BOS와 query를, ICL은 demo prefill 후 초기 KV를, Full CT-KV는 그 초기 KV를 20회 업데이트한 결과를 사용합니다. 각 후보의 answer token만 loss에 포함합니다. gold index는 정확도 집계와 demo 정답 인코딩에 사용합니다. Full CT-KV는 base model을 eval 및 frozen 상태로 두고 모든 레이어의 K/V를 최적화합니다. LOO는 현재 demo의 KV 구간 전체를 가립니다. dropout은 남은 demo 위치에 적용하며 BOS는 유지합니다. 두 microbatch의 answer-token loss를 16개 demo의 전체 answer-token 수로 나눠 누적한 뒤 Adam을 한 번 호출합니다. causal prefill에서 후속 demo의 KV에 앞선 demo 정보가 반영될 수 있으며 LOO는 직접 위치 접근을 막습니다.
+각 작업의 네 BF16 baseline은 동일한 prompt formatter와 FP32 후보 NLL 집계를 공유합니다. Zero-shot은 BOS와 query를, Direct ICL은 demo와 query를 이어 붙인 토큰을, Cached ICL은 demo prefill 후 초기 KV를, Full CT-KV는 그 초기 KV를 20회 업데이트한 결과를 사용합니다. 각 후보의 answer token만 loss에 포함합니다. gold index는 정확도 집계와 demo 정답 인코딩에 사용합니다. Full CT-KV는 base model을 eval 및 frozen 상태로 두고 모든 레이어의 K/V를 최적화합니다. LOO는 현재 demo의 KV 구간 전체를 가립니다. dropout은 남은 demo 위치에 적용하며 BOS는 유지합니다. 두 microbatch의 answer-token loss를 16개 demo의 전체 answer-token 수로 나눠 누적한 뒤 Adam을 한 번 호출합니다. causal prefill에서 후속 demo의 KV에 앞선 demo 정보가 반영될 수 있으며 LOO는 직접 위치 접근을 막습니다.
 
 ## Vast.ai A100
 
@@ -65,19 +65,35 @@ python context-tuning/run_mmlu.py --all-tasks --all-seeds --manifest-only \
   --output-dir results/mmlu_reproduction/manifests
 ```
 
-pilot과 전체 실행에는 같은 모델 SHA를 사용합니다.
+## FP32 correctness와 BF16 보고
+
+FP32 correctness는 별도 프로세스에서 Math SDPA 및 TF32 off로 수행합니다. 단일 과목·seed는 전체 평가 문항을 확인합니다. 여러 작업을 묶으면 seed마다 prefix 길이 최소·중앙·최대 과목을 고르고, 각 과목의 원래 배치 중 가장 짧은 배치, 가장 긴 배치, padding 토큰 수가 가장 많은 배치를 확인합니다. 동일 배치는 한 번만 확인합니다. 30×3 범위는 최대 27개 원래 배치, 최대 108문항입니다. 계획을 만들기 위해 전 범위의 데이터와 tokenizer를 사용하지만 FP32 forward는 이 배치들에만 수행합니다.
+
+FP32 후보 기준은 `abs(cached-direct) <= atol + rtol * abs(direct)`입니다. 후보 한계 초과 또는 한계 합으로 설명할 수 없는 1위 역전은 실패합니다. FP32 기준이 pilot 결과에 맞춰지는 일을 방지하기 위해 코드에 기본 숫자를 넣지 않았습니다. 독립 입력에서 아래 calibration을 수행하고 오차·순위와 근거를 검토한 후 실제 검증을 실행하기 전에 수치 `atol`, `rtol`, 설명 `basis`가 든 JSON을 별도로 고정합니다. calibration artifact는 baseline gate에 사용할 수 없습니다. 예시 calibration 입력은 pilot과 다른 `high_school_statistics/1`이며, 이 입력 하나만으로 전체 범위 정확성을 보장할 수 없습니다.
 
 ```bash
+root=results/mmlu_reproduction/pilot_v2
 CUDA_VISIBLE_DEVICES=0 python context-tuning/run_mmlu.py \
-  --task electrical_engineering --seed 0 --model-revision "${MODEL_SHA:?}" --profile \
-  --output-dir results/mmlu_reproduction/pilot
+  --task high_school_statistics --seed 1 --model-revision "${MODEL_SHA:?}" \
+  --output-dir "${root}_calibration" --validate-fp32 --calibration-only \
+  --correctness-artifact "${root}_calibration/fp32-calibration.json"
+
+policy=/absolute/path/to/preregistered-fp32-policy.json
+artifact="$root/fp32-correctness.json"
+CUDA_VISIBLE_DEVICES=0 python context-tuning/run_mmlu.py \
+  --task electrical_engineering --seed 0 --model-revision "${MODEL_SHA:?}" \
+  --output-dir "$root" --validate-fp32 --fp32-policy "$policy" --correctness-artifact "$artifact"
 
 CUDA_VISIBLE_DEVICES=0 python context-tuning/run_mmlu.py \
-  --all-tasks --all-seeds --model-revision "${MODEL_SHA:?}" \
-  --output-dir results/mmlu_reproduction/manifests
+  --task electrical_engineering --seed 0 --model-revision "${MODEL_SHA:?}" \
+  --output-dir "$root" --fp32-policy "$policy" --correctness-artifact "$artifact" --profile
 ```
 
-전체 실행은 검증된 manifest 디렉터리를 재사용합니다. 기본값은 각 test 문항에 직접 연결 ICL 확인을 수행합니다. pilot 성공 기준은 16개 demo, 145개 동일 순서 문항에 대한 baseline별 유한한 4개 NLL, 직접 연결 ICL 허용 오차 검사 통과, 20 updates 및 40 backward, 유한한 학습 loss와 KV, 세 accuracy 및 시간·메모리 필드 저장입니다. Tiny Llama 테스트로 가려진 구간의 gradient와 실제 K/V 업데이트를 별도로 확인합니다. 논문 accuracy는 단일 과목 pilot의 통과 기준으로 사용하지 않습니다.
+전체 실행은 같은 정책과 모델 SHA로 `--all-tasks --all-seeds`를 사용하고 별도 출력 디렉터리와 별도 FP32 artifact를 만듭니다. 검증 artifact는 정확한 요청 범위, 모든 요청 작업의 manifest 해시, 선택된 배치·토큰 해시, 적용한 기준, 환경과 코드 해시에 묶입니다. pilot artifact를 90작업에 재사용할 수 없습니다.
+
+BF16 production은 기존 Auto SDPA와 네 baseline을 사용합니다. 기존 BF16 tolerance는 보고 기준이며 FP32 실패·manifest 불일치·비유한 점수에서는 진행을 중단합니다. BF16 parity는 adaptation 전에 `bf16_parity.json`에 남깁니다. pilot에서는 145문항과 각 네 후보 NLL, 20 updates·40 backward, 네 accuracy, 두 paired 비교, 시간과 peak를 확인합니다. 주 비교는 Cached ICL 대비 Full CT-KV이며 Direct ICL 대비 개선도 따로 보고합니다.
+
+기존 manifest 형식은 유지했습니다. 이전 3-baseline `run.json`과 결과는 v2 실행에서 재사용하지 않으므로 새 출력 디렉터리를 사용합니다. v2 resume는 같은 설정·manifest·artifact와 완전한 baseline 및 parity 결과에서만 동작합니다. 변경된 키는 `icl`에서 `direct_icl`과 `cached_icl`로, `icl_parity`에서 `bf16_parity`로 바뀌었습니다.
 
 ## 결과와 비용 계측
 
