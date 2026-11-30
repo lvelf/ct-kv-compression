@@ -130,3 +130,21 @@ PYTHONPATH=context-tuning python3 -B -m unittest discover -s context-tuning/test
 ```
 
 표준 라이브러리 테스트는 split 중복, 샘플 순서, answer span, 점수 및 출력 설정 잠금을 확인합니다. Torch와 Transformers가 있으면 tiny Llama CPU에서 cache parity, LOO gradient, K/V update 및 accumulation도 확인합니다.
+
+## Table 1 부분 재현 모드
+
+Vast.ai에서 venv를 활성화하고, 같은 코드로 생성된 FP32 calibration JSON과 사전 확정한 정책 JSON을 준비합니다. 결과는 pilot 경로와 다른 새 경로에 저장합니다.
+
+```bash
+bash context-tuning/scripts/run_mmlu_reproduction.sh \
+  /path/to/completed-fp32-calibration.json /path/to/fp32-policy.json \
+  results/mmlu_reproduction/table1
+```
+
+스크립트는 전체 scope의 FP32 표본 gate를 먼저 생성하고, 통과한 경우에만 BF16 production을 실행합니다. Dtype, backend, 모델·데이터 revision, 고정 manifest, 환경, 배치, calibration, 정책, 코드와 검증 사례가 일치해야 합니다. 배치 1에서는 seed마다 prefix 길이가 최소·중앙·최대인 작업에서 짧은·긴·padding이 많은 원래 배치를 최대 27개 선택합니다. 이 표본은 90개 작업 전체에 대한 전수 검증과 다르며 질문 간 padding은 포함하지 않습니다. 비유한 점수, FP32 tolerance 위반, 허용 오차를 넘어선 예측 역전, 호환되지 않거나 미완성인 검증 artifact에서 중단합니다.
+
+Production에는 Zero-shot, Direct ICL, Full CT-KV만 저장합니다. Initial KV cache는 Full CT-KV를 위해 생성합니다. 주 실행에서 측정한 최적화 loop, prefill, 둘의 합, 전체·adaptation 구간의 peak allocated/reserved와 방법별 평가 시간을 작업별 JSON에 저장합니다. 상세 profiling을 포함한 4-baseline 진단은 원래 실행기에서 계속 사용할 수 있습니다.
+
+중단 후 같은 인수로 재실행하면 종료된 작업의 원자적 JSON을 확인하고 건너뜁니다. 실패한 FP32 artifact는 조사를 위해 남으며 재실행으로 자동 통과시키지 않습니다. 기존 pilot은 4-baseline 실행이라 이 모드의 완료 작업으로 재사용하지 않습니다. 동일 구현·환경에서 얻은 calibration은 재사용할 수 있고, pilot scope의 correctness 통과 파일은 전체 scope 검증 파일을 대체할 수 없습니다.
+
+`summary.json`은 90개 결과가 모두 있어야 생성됩니다. 각 과목의 문항 accuracy를 계산해 seed마다 과목을 동일 가중치로 평균하고, seed 평균과 표본 표준편차를 보고합니다. 논문 Table 1은 5개 seed의 평균·표준편차를 명시합니다. 과목 간 가중치와 표준편차 분모는 현재 논문 텍스트에서 확인되지 않아 위 집계 규칙을 부분 재현의 선택으로 명시합니다.
