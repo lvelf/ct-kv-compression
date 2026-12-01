@@ -1,0 +1,27 @@
+discovery boolean_expressions: 20.9s  layer counts fold0 [8, 4, 2, 2, 3, 2, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 4, 2, 2, 3, 2, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 26/26  repeats [24, 25]
+probe boolean_expressions s0: 8.5s  mean round accuracy 0.883  reference gap 2.50e-16
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": false, "G": true, "U": true, "A": true}, "masks_equal": false, "max_relative_score_gap": 0.18751544141302257}
+final boolean_expressions s0 A: {'0': 86.5, '16': 82.0}
+final boolean_expressions s0 U: {'0': 80.5, '16': 83.0}
+final boolean_expressions s0 G: {'0': 84.5, '16': 79.5}
+final boolean_expressions s0 H: {'0': 84.0, '16': 80.0}
+final boolean_expressions s0 R_m11: {'0': 83.0, '16': 82.0}
+final boolean_expressions s0 R_m23: {'0': 83.0, '16': 82.0}  (reused R_m11)
+final boolean_expressions s0 R_m47: {'0': 83.0, '16': 82.0}  (reused R_m11)
+final boolean_expressions s0 W_m11: {'0': 85.5, '16': 75.5}
+final boolean_expressions s0 W_m23: {'0': 84.0, '16': 80.5}
+final boolean_expressions s0 W_m47: {'0': 85.0, '16': 82.0}
+smoke Boolean s0 vs pilot: predictions differing {"A": {"0": 0, "16": 2}, "U": {"0": 0, "16": 1}, "G": {"0": 0, "16": 1}, "H": {"0": 0, "16": 0}}
+discovery penguins_in_a_table: 84.5s  layer counts fold0 [7, 5, 3, 2, 2, 2, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [7, 6, 3, 2, 2, 2, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 24/26  repeats [23, 24]
+probe penguins_in_a_table s0: 26.1s  mean round accuracy 0.500  reference gap 1.95e-16
+final penguins_in_a_table s0 A: {'0': 50.0, '16': 47.9}
+final penguins_in_a_table s0 U: {'0': 42.7, '16': 44.8}
+final penguins_in_a_table s0 G: {'0': 47.9, '16': 50.0}
+final penguins_in_a_table s0 H: {'0': 49.0, '16': 50.0}
+final penguins_in_a_table s0 R_m11: {'0': 49.0, '16': 50.0}  (reused H)
+final penguins_in_a_table s0 R_m23: {'0': 49.0, '16': 50.0}  (reused H)
+final penguins_in_a_table s0 R_m47: {'0': 49.0, '16': 50.0}  (reused H)
+final penguins_in_a_table s0 W_m11: {'0': 49.0, '16': 55.2}
+final penguins_in_a_table s0 W_m23: {'0': 43.8, '16': 45.8}
+final penguins_in_a_table s0 W_m47: {'0': 47.9, '16': 49.0}
+SMOKE DONE

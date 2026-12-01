@@ -1,0 +1,1213 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.23it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.52it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.47it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+TASK DONE pass 1 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+TASK DONE pass 1 disambiguation_qa 0s
+TASK DONE pass 1 dyck_languages 0s
+TASK DONE pass 1 formal_fallacies 0s
+discovery geometric_shapes: 58.1s  layer counts fold0 [8, 3, 3, 2, 1, 1, 0, 0, 1, 1, 1, 2, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 4, 3, 2, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 24/26  repeats [22, 24]
+LlamaModel is using LlamaSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+probe geometric_shapes s0: 22.3s  mean round accuracy 0.333  reference gap 3.60e-16
+final geometric_shapes s0 A: {'0': 42.5, '16': 45.5}
+final geometric_shapes s0 U: {'0': 43.0, '16': 50.0}
+final geometric_shapes s0 G: {'0': 44.0, '16': 45.0}
+final geometric_shapes s0 H: {'0': 43.5, '16': 52.0}
+TASK DONE pass 1 geometric_shapes 192s
+discovery hyperbaton: 23.9s  layer counts fold0 [8, 3, 2, 1, 3, 2, 0, 0, 1, 0, 2, 1, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 3, 2, 1, 3, 2, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 25/26  repeats [23, 22]
+probe hyperbaton s0: 15.1s  mean round accuracy 0.704  reference gap 2.83e-16
+final hyperbaton s0 A: {'0': 64.0, '16': 58.0}
+final hyperbaton s0 U: {'0': 64.5, '16': 77.0}
+final hyperbaton s0 G: {'0': 70.5, '16': 87.0}
+final hyperbaton s0 H: {'0': 63.5, '16': 77.0}
+TASK DONE pass 1 hyperbaton 116s
+discovery logical_deduction_five_objects: 66.2s  layer counts fold0 [7, 6, 2, 1, 3, 2, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 4, 2, 1, 2, 2, 2, 0, 0, 0, 1, 2, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 23/26  repeats [26, 22]
+probe logical_deduction_five_objects s0: 23.9s  mean round accuracy 0.729  reference gap 2.75e-16
+final logical_deduction_five_objects s0 A: {'0': 40.0, '16': 39.5}
+final logical_deduction_five_objects s0 U: {'0': 39.5, '16': 42.5}
+final logical_deduction_five_objects s0 G: {'0': 37.0, '16': 45.5}
+final logical_deduction_five_objects s0 H: {'0': 39.0, '16': 33.5}
+TASK DONE pass 1 logical_deduction_five_objects 212s
+discovery logical_deduction_seven_objects: 87.3s  layer counts fold0 [8, 4, 2, 2, 1, 2, 2, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 6, 2, 1, 1, 2, 2, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 24/26  repeats [25, 24]
+probe logical_deduction_seven_objects s0: 26.2s  mean round accuracy 0.442  reference gap 2.11e-16
+final logical_deduction_seven_objects s0 A: {'0': 44.5, '16': 43.5}
+final logical_deduction_seven_objects s0 U: {'0': 43.0, '16': 46.5}
+final logical_deduction_seven_objects s0 G: {'0': 44.0, '16': 47.5}
+final logical_deduction_seven_objects s0 H: {'0': 47.0, '16': 48.5}
+TASK DONE pass 1 logical_deduction_seven_objects 251s
+discovery logical_deduction_three_objects: 44.6s  layer counts fold0 [8, 5, 3, 1, 3, 2, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 5, 3, 1, 3, 2, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 23/26  repeats [23, 21]
+probe logical_deduction_three_objects s0: 20.7s  mean round accuracy 0.312  reference gap 2.19e-16
+final logical_deduction_three_objects s0 A: {'0': 64.5, '16': 63.5}
+final logical_deduction_three_objects s0 U: {'0': 64.0, '16': 62.0}
+final logical_deduction_three_objects s0 G: {'0': 57.5, '16': 61.5}
+final logical_deduction_three_objects s0 H: {'0': 60.0, '16': 60.0}
+TASK DONE pass 1 logical_deduction_three_objects 166s
+discovery movie_recommendation: 32.8s  layer counts fold0 [8, 4, 3, 2, 3, 1, 1, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 4, 3, 3, 3, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 25/26  repeats [22, 21]
+probe movie_recommendation s0: 16.6s  mean round accuracy 0.675  reference gap 1.95e-16
+final movie_recommendation s0 A: {'0': 59.5, '16': 85.0}
+final movie_recommendation s0 U: {'0': 69.0, '16': 95.0}
+final movie_recommendation s0 G: {'0': 69.5, '16': 96.0}
+final movie_recommendation s0 H: {'0': 65.0, '16': 94.0}
+TASK DONE pass 1 movie_recommendation 133s
+discovery multistep_arithmetic_two: 24.7s  layer counts fold0 [8, 3, 3, 3, 2, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 4, 3, 2, 3, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 23/26  repeats [23, 24]
+probe multistep_arithmetic_two s0: 14.2s  mean round accuracy 0.008  reference gap 2.25e-16
+final multistep_arithmetic_two s0 A: {'0': 0.5, '16': 1.5}
+final multistep_arithmetic_two s0 U: {'0': 1.0, '16': 3.5}
+final multistep_arithmetic_two s0 G: {'0': 1.5, '16': 1.5}
+final multistep_arithmetic_two s0 H: {'0': 1.5, '16': 1.5}  (reused G)
+TASK DONE pass 1 multistep_arithmetic_two 95s
+discovery navigate: 32.5s  layer counts fold0 [8, 4, 2, 1, 2, 2, 1, 0, 1, 1, 2, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 5, 2, 1, 3, 1, 0, 0, 1, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 23/26  repeats [20, 25]
+probe navigate s0: 10.8s  mean round accuracy 0.688  reference gap 1.97e-16
+final navigate s0 A: {'0': 61.0, '16': 61.0}
+final navigate s0 U: {'0': 60.5, '16': 59.0}
+final navigate s0 G: {'0': 61.0, '16': 53.0}
+final navigate s0 H: {'0': 63.0, '16': 48.5}
+TASK DONE pass 1 navigate 88s
+discovery object_counting: 26.2s  layer counts fold0 [8, 6, 4, 1, 3, 2, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 5, 3, 2, 3, 2, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 24/26  repeats [25, 24]
+probe object_counting s0: 12.3s  mean round accuracy 0.475  reference gap 2.21e-16
+final object_counting s0 A: {'0': 48.0, '16': 43.5}
+final object_counting s0 U: {'0': 55.0, '16': 59.5}
+final object_counting s0 G: {'0': 43.5, '16': 55.0}
+final object_counting s0 H: {'0': 45.5, '16': 51.5}
+TASK DONE pass 1 object_counting 97s
+TASK DONE pass 1 penguins_in_a_table 0s
+discovery reasoning_about_colored_objects: 57.1s  layer counts fold0 [8, 5, 3, 1, 2, 2, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 5, 3, 1, 2, 2, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 26/26  repeats [23, 21]
+probe reasoning_about_colored_objects s0: 21.9s  mean round accuracy 0.529  reference gap 2.85e-16
+final reasoning_about_colored_objects s0 A: {'0': 56.0, '16': 60.5}
+final reasoning_about_colored_objects s0 U: {'0': 59.0, '16': 55.5}
+final reasoning_about_colored_objects s0 G: {'0': 54.5, '16': 54.0}
+final reasoning_about_colored_objects s0 H: {'0': 53.0, '16': 59.0}
+TASK DONE pass 1 reasoning_about_colored_objects 188s
+discovery ruin_names: 33.3s  layer counts fold0 [8, 5, 3, 1, 3, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 6, 2, 1, 3, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 23/26  repeats [24, 22]
+probe ruin_names s0: 16.7s  mean round accuracy 0.662  reference gap 3.66e-16
+final ruin_names s0 A: {'0': 60.5, '16': 85.0}
+final ruin_names s0 U: {'0': 59.5, '16': 76.5}
+final ruin_names s0 G: {'0': 63.5, '16': 75.0}
+final ruin_names s0 H: {'0': 69.0, '16': 82.0}
+TASK DONE pass 1 ruin_names 135s
+discovery salient_translation_error_detection: 118.8s  layer counts fold0 [7, 7, 3, 1, 1, 1, 2, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [7, 7, 3, 2, 1, 1, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 24/26  repeats [25, 20]
+probe salient_translation_error_detection s0: 31.6s  mean round accuracy 0.050  reference gap 2.66e-16
+final salient_translation_error_detection s0 A: {'0': 54.5, '16': 39.5}
+final salient_translation_error_detection s0 U: {'0': 48.0, '16': 54.0}
+final salient_translation_error_detection s0 G: {'0': 54.0, '16': 39.0}
+final salient_translation_error_detection s0 H: {'0': 53.0, '16': 49.0}
+TASK DONE pass 1 salient_translation_error_detection 320s
+discovery snarks: 30.1s  layer counts fold0 [8, 4, 3, 2, 3, 2, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 3, 3, 3, 3, 2, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 25/26  repeats [24, 25]
+probe snarks s0: 16.3s  mean round accuracy 0.475  reference gap 2.91e-16
+final snarks s0 A: {'0': 58.6, '16': 68.8}
+final snarks s0 U: {'0': 58.6, '16': 67.2}
+final snarks s0 G: {'0': 67.2, '16': 63.3}
+final snarks s0 H: {'0': 62.5, '16': 72.7}
+TASK DONE pass 1 snarks 104s
+discovery sports_understanding: 23.6s  layer counts fold0 [8, 4, 4, 1, 2, 4, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 4, 4, 2, 3, 3, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 24/26  repeats [22, 24]
+probe sports_understanding s0: 8.5s  mean round accuracy 0.696  reference gap 4.03e-16
+final sports_understanding s0 A: {'0': 75.8, '16': 76.3}
+final sports_understanding s0 U: {'0': 72.7, '16': 67.7}
+final sports_understanding s0 G: {'0': 76.8, '16': 80.3}
+final sports_understanding s0 H: {'0': 82.3, '16': 82.8}
+TASK DONE pass 1 sports_understanding 67s
+discovery temporal_sequences: 82.4s  layer counts fold0 [7, 6, 3, 2, 1, 1, 1, 0, 1, 0, 1, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [7, 6, 3, 2, 1, 2, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 25/26  repeats [23, 24]
+probe temporal_sequences s0: 26.2s  mean round accuracy 0.212  reference gap 1.63e-16
+final temporal_sequences s0 A: {'0': 29.5, '16': 95.0}
+final temporal_sequences s0 U: {'0': 14.5, '16': 99.5}
+final temporal_sequences s0 G: {'0': 33.0, '16': 100.0}
+final temporal_sequences s0 H: {'0': 37.0, '16': 100.0}
+TASK DONE pass 1 temporal_sequences 244s
+discovery tracking_shuffled_objects_five_objects: 79.6s  layer counts fold0 [7, 6, 2, 1, 2, 2, 1, 0, 1, 0, 1, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [7, 5, 3, 3, 2, 2, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 23/26  repeats [24, 23]
+probe tracking_shuffled_objects_five_objects s0: 25.8s  mean round accuracy 0.096  reference gap 3.36e-16
+final tracking_shuffled_objects_five_objects s0 A: {'0': 22.5, '16': 19.5}
+final tracking_shuffled_objects_five_objects s0 U: {'0': 23.5, '16': 26.0}
+final tracking_shuffled_objects_five_objects s0 G: {'0': 17.5, '16': 20.5}
+final tracking_shuffled_objects_five_objects s0 H: {'0': 20.0, '16': 25.0}
+TASK DONE pass 1 tracking_shuffled_objects_five_objects 237s
+discovery tracking_shuffled_objects_seven_objects: 95.2s  layer counts fold0 [7, 6, 3, 1, 2, 2, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [7, 6, 3, 1, 1, 2, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 25/26  repeats [26, 24]
+probe tracking_shuffled_objects_seven_objects s0: 27.3s  mean round accuracy 0.100  reference gap 2.51e-16
+final tracking_shuffled_objects_seven_objects s0 A: {'0': 14.0, '16': 16.0}
+final tracking_shuffled_objects_seven_objects s0 U: {'0': 17.0, '16': 14.0}
+final tracking_shuffled_objects_seven_objects s0 G: {'0': 19.0, '16': 17.5}
+final tracking_shuffled_objects_seven_objects s0 H: {'0': 17.5, '16': 15.5}
+TASK DONE pass 1 tracking_shuffled_objects_seven_objects 268s
+discovery tracking_shuffled_objects_three_objects: 47.7s  layer counts fold0 [7, 4, 3, 3, 1, 2, 1, 0, 1, 0, 1, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [7, 5, 3, 2, 2, 2, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 24/26  repeats [24, 24]
+probe tracking_shuffled_objects_three_objects s0: 22.0s  mean round accuracy 0.317  reference gap 1.72e-16
+final tracking_shuffled_objects_three_objects s0 A: {'0': 34.0, '16': 31.5}
+final tracking_shuffled_objects_three_objects s0 U: {'0': 34.0, '16': 37.0}
+final tracking_shuffled_objects_three_objects s0 G: {'0': 35.0, '16': 40.0}
+final tracking_shuffled_objects_three_objects s0 H: {'0': 32.5, '16': 36.0}
+TASK DONE pass 1 tracking_shuffled_objects_three_objects 178s
+discovery web_of_lies: 31.0s  layer counts fold0 [8, 3, 2, 1, 2, 3, 1, 0, 1, 1, 2, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 2, 2, 0, 2, 3, 2, 0, 1, 1, 3, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 23/26  repeats [22, 22]
+probe web_of_lies s0: 10.7s  mean round accuracy 0.533  reference gap 1.97e-16
+final web_of_lies s0 A: {'0': 50.5, '16': 54.5}
+final web_of_lies s0 U: {'0': 52.5, '16': 52.5}
+final web_of_lies s0 G: {'0': 51.0, '16': 50.5}
+final web_of_lies s0 H: {'0': 51.0, '16': 54.5}
+TASK DONE pass 1 web_of_lies 86s
+discovery word_sorting: 35.3s  layer counts fold0 [8, 4, 4, 1, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  fold1 [8, 4, 4, 1, 5, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  overlap folds 26/26  repeats [24, 25]
+probe word_sorting s0: 48.9s  mean round accuracy 0.787  reference gap 1.78e-16
+final word_sorting s0 A: {'0': 60.0, '16': 55.0}
+final word_sorting s0 U: {'0': 61.5, '16': 57.5}
+final word_sorting s0 G: {'0': 59.5, '16': 58.0}
+final word_sorting s0 H: {'0': 55.5, '16': 58.0}
+TASK DONE pass 1 word_sorting 562s
+ALL DONE failures=0
+SEED0 PASS1 EXIT 0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.50it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.06it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.12it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s1: {"task": "boolean_expressions", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s2: {"task": "boolean_expressions", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+LlamaModel is using LlamaSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+probe causal_judgement s1: 24.9s  mean round accuracy 0.671  reference gap 2.40e-16
+final causal_judgement s1 A: {'0': 60.0, '16': 63.0}
+final causal_judgement s1 U: {'0': 54.1, '16': 63.7}
+final causal_judgement s1 G: {'0': 60.7, '16': 57.8}
+final causal_judgement s1 H: {'0': 55.6, '16': 55.6}
+probe causal_judgement s2: 24.6s  mean round accuracy 0.637  reference gap 1.75e-16
+final causal_judgement s2 A: {'0': 57.8, '16': 55.6}
+final causal_judgement s2 U: {'0': 61.5, '16': 60.0}
+final causal_judgement s2 G: {'0': 57.8, '16': 58.5}
+final causal_judgement s2 H: {'0': 55.6, '16': 54.8}
+TASK DONE pass 1 causal_judgement 250s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s1: {"task": "date_understanding", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s2: {"task": "date_understanding", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+probe disambiguation_qa s1: 17.1s  mean round accuracy 0.787  reference gap 2.70e-16
+final disambiguation_qa s1 A: {'0': 69.0, '16': 73.0}
+final disambiguation_qa s1 U: {'0': 71.0, '16': 73.5}
+final disambiguation_qa s1 G: {'0': 69.0, '16': 73.5}
+final disambiguation_qa s1 H: {'0': 67.0, '16': 71.0}
+probe disambiguation_qa s2: 17.2s  mean round accuracy 0.825  reference gap 1.92e-16
+final disambiguation_qa s2 A: {'0': 74.0, '16': 85.5}
+final disambiguation_qa s2 U: {'0': 67.5, '16': 73.0}
+final disambiguation_qa s2 G: {'0': 63.5, '16': 62.0}
+final disambiguation_qa s2 H: {'0': 61.0, '16': 68.0}
+TASK DONE pass 1 disambiguation_qa 212s
+probe dyck_languages s1: 13.2s  mean round accuracy 0.175  reference gap 2.33e-16
+final dyck_languages s1 A: {'0': 17.5, '16': 51.5}
+final dyck_languages s1 U: {'0': 19.5, '16': 49.5}
+final dyck_languages s1 G: {'0': 14.5, '16': 50.5}
+final dyck_languages s1 H: {'0': 9.5, '16': 56.5}
+probe dyck_languages s2: 13.0s  mean round accuracy 0.192  reference gap 2.61e-16
+final dyck_languages s2 A: {'0': 19.0, '16': 60.5}
+final dyck_languages s2 U: {'0': 20.5, '16': 31.5}
+final dyck_languages s2 G: {'0': 15.5, '16': 51.0}
+final dyck_languages s2 H: {'0': 17.0, '16': 72.0}
+TASK DONE pass 1 dyck_languages 149s
+probe formal_fallacies s1: 16.3s  mean round accuracy 0.487  reference gap 2.09e-16
+final formal_fallacies s1 A: {'0': 60.0, '16': 58.0}
+final formal_fallacies s1 U: {'0': 62.5, '16': 57.0}
+final formal_fallacies s1 G: {'0': 60.5, '16': 60.0}
+final formal_fallacies s1 H: {'0': 60.5, '16': 58.0}
+probe formal_fallacies s2: 16.4s  mean round accuracy 0.487  reference gap 3.34e-16
+final formal_fallacies s2 A: {'0': 65.5, '16': 57.0}
+final formal_fallacies s2 U: {'0': 60.0, '16': 59.5}
+final formal_fallacies s2 G: {'0': 58.0, '16': 50.0}
+final formal_fallacies s2 H: {'0': 57.5, '16': 53.0}
+TASK DONE pass 1 formal_fallacies 182s
+probe geometric_shapes s1: 22.4s  mean round accuracy 0.358  reference gap 2.35e-16
+final geometric_shapes s1 A: {'0': 46.5, '16': 61.0}
+final geometric_shapes s1 U: {'0': 44.0, '16': 48.5}
+final geometric_shapes s1 G: {'0': 37.5, '16': 63.5}
+final geometric_shapes s1 H: {'0': 45.5, '16': 59.5}
+probe geometric_shapes s2: 22.3s  mean round accuracy 0.342  reference gap 3.34e-16
+final geometric_shapes s2 A: {'0': 45.0, '16': 57.0}
+final geometric_shapes s2 U: {'0': 39.5, '16': 45.0}
+final geometric_shapes s2 G: {'0': 40.0, '16': 55.0}
+final geometric_shapes s2 H: {'0': 45.5, '16': 54.0}
+TASK DONE pass 1 geometric_shapes 273s
+probe hyperbaton s1: 15.1s  mean round accuracy 0.662  reference gap 2.12e-16
+final hyperbaton s1 A: {'0': 60.5, '16': 63.0}
+final hyperbaton s1 U: {'0': 61.0, '16': 65.0}
+final hyperbaton s1 G: {'0': 70.0, '16': 78.5}
+final hyperbaton s1 H: {'0': 68.5, '16': 68.5}
+probe hyperbaton s2: 15.1s  mean round accuracy 0.654  reference gap 2.44e-16
+final hyperbaton s2 A: {'0': 58.5, '16': 66.0}
+final hyperbaton s2 U: {'0': 69.0, '16': 81.5}
+final hyperbaton s2 G: {'0': 64.0, '16': 75.5}
+final hyperbaton s2 H: {'0': 63.0, '16': 75.0}
+TASK DONE pass 1 hyperbaton 185s
+probe logical_deduction_five_objects s1: 23.9s  mean round accuracy 0.742  reference gap 2.41e-16
+final logical_deduction_five_objects s1 A: {'0': 41.0, '16': 49.5}
+final logical_deduction_five_objects s1 U: {'0': 38.0, '16': 44.0}
+final logical_deduction_five_objects s1 G: {'0': 37.0, '16': 45.5}
+final logical_deduction_five_objects s1 H: {'0': 37.0, '16': 45.0}
+probe logical_deduction_five_objects s2: 23.9s  mean round accuracy 0.746  reference gap 2.09e-16
+final logical_deduction_five_objects s2 A: {'0': 35.0, '16': 45.5}
+final logical_deduction_five_objects s2 U: {'0': 40.5, '16': 48.0}
+final logical_deduction_five_objects s2 G: {'0': 40.0, '16': 45.0}
+final logical_deduction_five_objects s2 H: {'0': 39.0, '16': 42.0}
+TASK DONE pass 1 logical_deduction_five_objects 293s
+probe logical_deduction_seven_objects s1: 26.4s  mean round accuracy 0.442  reference gap 3.83e-16
+final logical_deduction_seven_objects s1 A: {'0': 45.0, '16': 44.5}
+final logical_deduction_seven_objects s1 U: {'0': 43.5, '16': 45.0}
+final logical_deduction_seven_objects s1 G: {'0': 45.0, '16': 49.5}
+final logical_deduction_seven_objects s1 H: {'0': 42.0, '16': 45.0}
+probe logical_deduction_seven_objects s2: 26.2s  mean round accuracy 0.446  reference gap 1.82e-16
+final logical_deduction_seven_objects s2 A: {'0': 43.5, '16': 44.0}
+final logical_deduction_seven_objects s2 U: {'0': 44.0, '16': 44.5}
+final logical_deduction_seven_objects s2 G: {'0': 42.0, '16': 44.5}
+final logical_deduction_seven_objects s2 H: {'0': 41.5, '16': 47.0}
+TASK DONE pass 1 logical_deduction_seven_objects 327s
+probe logical_deduction_three_objects s1: 20.7s  mean round accuracy 0.329  reference gap 4.22e-16
+final logical_deduction_three_objects s1 A: {'0': 61.5, '16': 71.0}
+final logical_deduction_three_objects s1 U: {'0': 60.5, '16': 70.5}
+final logical_deduction_three_objects s1 G: {'0': 54.0, '16': 56.5}
+final logical_deduction_three_objects s1 H: {'0': 56.0, '16': 64.0}
+probe logical_deduction_three_objects s2: 20.7s  mean round accuracy 0.342  reference gap 2.63e-16
+final logical_deduction_three_objects s2 A: {'0': 59.0, '16': 69.0}
+final logical_deduction_three_objects s2 U: {'0': 57.5, '16': 63.0}
+final logical_deduction_three_objects s2 G: {'0': 60.0, '16': 70.0}
+final logical_deduction_three_objects s2 H: {'0': 57.0, '16': 67.0}
+TASK DONE pass 1 logical_deduction_three_objects 242s
+probe movie_recommendation s1: 16.7s  mean round accuracy 0.675  reference gap 2.34e-16
+final movie_recommendation s1 A: {'0': 58.5, '16': 82.5}
+final movie_recommendation s1 U: {'0': 69.0, '16': 92.0}
+final movie_recommendation s1 G: {'0': 66.0, '16': 89.5}
+final movie_recommendation s1 H: {'0': 61.5, '16': 90.0}
+probe movie_recommendation s2: 16.6s  mean round accuracy 0.625  reference gap 2.28e-16
+final movie_recommendation s2 A: {'0': 66.5, '16': 91.5}
+final movie_recommendation s2 U: {'0': 67.5, '16': 93.0}
+final movie_recommendation s2 G: {'0': 58.0, '16': 88.5}
+final movie_recommendation s2 H: {'0': 66.0, '16': 92.5}
+TASK DONE pass 1 movie_recommendation 202s
+probe multistep_arithmetic_two s1: 14.2s  mean round accuracy 0.017  reference gap 2.31e-16
+final multistep_arithmetic_two s1 A: {'0': 2.5, '16': 1.0}
+final multistep_arithmetic_two s1 U: {'0': 0.5, '16': 2.5}
+final multistep_arithmetic_two s1 G: {'0': 1.0, '16': 2.0}
+final multistep_arithmetic_two s1 H: {'0': 2.0, '16': 1.0}
+probe multistep_arithmetic_two s2: 14.2s  mean round accuracy 0.000  reference gap 3.90e-16
+final multistep_arithmetic_two s2 A: {'0': 1.5, '16': 1.5}
+final multistep_arithmetic_two s2 U: {'0': 0.5, '16': 1.5}
+final multistep_arithmetic_two s2 G: {'0': 1.0, '16': 0.5}
+final multistep_arithmetic_two s2 H: {'0': 1.0, '16': 0.5}  (reused G)
+TASK DONE pass 1 multistep_arithmetic_two 159s
+probe navigate s1: 10.9s  mean round accuracy 0.675  reference gap 3.43e-16
+final navigate s1 A: {'0': 63.0, '16': 68.0}
+final navigate s1 U: {'0': 64.5, '16': 64.5}
+final navigate s1 G: {'0': 61.5, '16': 64.5}
+final navigate s1 H: {'0': 62.5, '16': 64.0}
+probe navigate s2: 10.8s  mean round accuracy 0.733  reference gap 1.98e-16
+final navigate s2 A: {'0': 62.5, '16': 61.0}
+final navigate s2 U: {'0': 65.0, '16': 64.5}
+final navigate s2 G: {'0': 61.0, '16': 62.0}
+final navigate s2 H: {'0': 65.5, '16': 61.5}
+TASK DONE pass 1 navigate 111s
+probe object_counting s1: 12.3s  mean round accuracy 0.458  reference gap 3.65e-16
+final object_counting s1 A: {'0': 45.5, '16': 47.0}
+final object_counting s1 U: {'0': 46.0, '16': 53.5}
+final object_counting s1 G: {'0': 46.0, '16': 55.5}
+final object_counting s1 H: {'0': 48.0, '16': 56.5}
+probe object_counting s2: 12.3s  mean round accuracy 0.450  reference gap 2.20e-16
+final object_counting s2 A: {'0': 46.0, '16': 57.5}
+final object_counting s2 U: {'0': 55.5, '16': 54.0}
+final object_counting s2 G: {'0': 48.0, '16': 48.5}
+final object_counting s2 H: {'0': 46.0, '16': 51.5}
+TASK DONE pass 1 object_counting 141s
+probe penguins_in_a_table s1: 26.2s  mean round accuracy 0.471  reference gap 2.53e-16
+final penguins_in_a_table s1 A: {'0': 43.8, '16': 43.8}
+final penguins_in_a_table s1 U: {'0': 45.8, '16': 43.8}
+final penguins_in_a_table s1 G: {'0': 44.8, '16': 43.8}
+final penguins_in_a_table s1 H: {'0': 41.7, '16': 42.7}
+probe penguins_in_a_table s2: 26.2s  mean round accuracy 0.500  reference gap 2.13e-16
+final penguins_in_a_table s2 A: {'0': 49.0, '16': 50.0}
+final penguins_in_a_table s2 U: {'0': 45.8, '16': 46.9}
+final penguins_in_a_table s2 G: {'0': 49.0, '16': 52.1}
+final penguins_in_a_table s2 H: {'0': 45.8, '16': 50.0}
+TASK DONE pass 1 penguins_in_a_table 229s
+probe reasoning_about_colored_objects s1: 21.9s  mean round accuracy 0.483  reference gap 2.98e-16
+final reasoning_about_colored_objects s1 A: {'0': 52.5, '16': 60.0}
+final reasoning_about_colored_objects s1 U: {'0': 54.5, '16': 55.0}
+final reasoning_about_colored_objects s1 G: {'0': 52.0, '16': 55.5}
+final reasoning_about_colored_objects s1 H: {'0': 51.5, '16': 56.0}
+probe reasoning_about_colored_objects s2: 21.9s  mean round accuracy 0.496  reference gap 2.06e-16
+final reasoning_about_colored_objects s2 A: {'0': 55.5, '16': 62.5}
+final reasoning_about_colored_objects s2 U: {'0': 53.5, '16': 59.0}
+final reasoning_about_colored_objects s2 G: {'0': 55.0, '16': 57.0}
+final reasoning_about_colored_objects s2 H: {'0': 54.5, '16': 58.0}
+TASK DONE pass 1 reasoning_about_colored_objects 257s
+probe ruin_names s1: 16.8s  mean round accuracy 0.642  reference gap 3.35e-16
+final ruin_names s1 A: {'0': 56.5, '16': 86.0}
+final ruin_names s1 U: {'0': 53.5, '16': 78.5}
+final ruin_names s1 G: {'0': 63.5, '16': 78.5}
+final ruin_names s1 H: {'0': 53.5, '16': 82.5}
+probe ruin_names s2: 16.7s  mean round accuracy 0.654  reference gap 3.89e-16
+final ruin_names s2 A: {'0': 67.0, '16': 80.0}
+final ruin_names s2 U: {'0': 61.0, '16': 83.5}
+final ruin_names s2 G: {'0': 61.0, '16': 73.0}
+final ruin_names s2 H: {'0': 66.0, '16': 82.5}
+TASK DONE pass 1 ruin_names 203s
+probe salient_translation_error_detection s1: 31.7s  mean round accuracy 0.050  reference gap 4.50e-16
+final salient_translation_error_detection s1 A: {'0': 51.5, '16': 51.5}
+final salient_translation_error_detection s1 U: {'0': 50.0, '16': 49.5}
+final salient_translation_error_detection s1 G: {'0': 48.5, '16': 50.0}
+final salient_translation_error_detection s1 H: {'0': 47.0, '16': 36.5}
+probe salient_translation_error_detection s2: 31.6s  mean round accuracy 0.050  reference gap 2.91e-16
+final salient_translation_error_detection s2 A: {'0': 51.0, '16': 50.5}
+final salient_translation_error_detection s2 U: {'0': 51.0, '16': 41.0}
+final salient_translation_error_detection s2 G: {'0': 52.0, '16': 39.5}
+final salient_translation_error_detection s2 H: {'0': 49.5, '16': 52.5}
+TASK DONE pass 1 salient_translation_error_detection 396s
+probe snarks s1: 16.4s  mean round accuracy 0.487  reference gap 1.96e-16
+final snarks s1 A: {'0': 64.1, '16': 70.3}
+final snarks s1 U: {'0': 65.6, '16': 69.5}
+final snarks s1 G: {'0': 60.9, '16': 69.5}
+final snarks s1 H: {'0': 58.6, '16': 63.3}
+probe snarks s2: 16.2s  mean round accuracy 0.487  reference gap 1.52e-16
+final snarks s2 A: {'0': 57.0, '16': 64.8}
+final snarks s2 U: {'0': 62.5, '16': 71.1}
+final snarks s2 G: {'0': 64.8, '16': 65.6}
+final snarks s2 H: {'0': 61.7, '16': 74.2}
+TASK DONE pass 1 snarks 148s
+probe sports_understanding s1: 8.4s  mean round accuracy 0.700  reference gap 2.34e-16
+final sports_understanding s1 A: {'0': 77.3, '16': 87.4}
+final sports_understanding s1 U: {'0': 78.3, '16': 69.2}
+final sports_understanding s1 G: {'0': 79.8, '16': 86.4}
+final sports_understanding s1 H: {'0': 76.8, '16': 83.3}
+probe sports_understanding s2: 8.4s  mean round accuracy 0.683  reference gap 1.91e-16
+final sports_understanding s2 A: {'0': 79.8, '16': 78.3}
+final sports_understanding s2 U: {'0': 79.3, '16': 57.6}
+final sports_understanding s2 G: {'0': 78.3, '16': 80.3}
+final sports_understanding s2 H: {'0': 80.3, '16': 76.8}
+TASK DONE pass 1 sports_understanding 87s
+probe temporal_sequences s1: 26.2s  mean round accuracy 0.208  reference gap 2.32e-16
+PAUSED 17:20:37 for the memorisation pilot
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.02it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.85it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+TASK DONE pass 1 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+TASK DONE pass 1 disambiguation_qa 0s
+TASK DONE pass 1 dyck_languages 0s
+TASK DONE pass 1 formal_fallacies 0s
+TASK DONE pass 1 geometric_shapes 0s
+TASK DONE pass 1 hyperbaton 0s
+TASK DONE pass 1 logical_deduction_five_objects 0s
+TASK DONE pass 1 logical_deduction_seven_objects 0s
+TASK DONE pass 1 logical_deduction_three_objects 0s
+TASK DONE pass 1 movie_recommendation 0s
+TASK DONE pass 1 multistep_arithmetic_two 0s
+TASK DONE pass 1 navigate 0s
+TASK DONE pass 1 object_counting 0s
+TASK DONE pass 1 penguins_in_a_table 0s
+TASK DONE pass 1 reasoning_about_colored_objects 0s
+TASK DONE pass 1 ruin_names 0s
+TASK DONE pass 1 salient_translation_error_detection 0s
+TASK DONE pass 1 snarks 0s
+TASK DONE pass 1 sports_understanding 0s
+TASK DONE pass 1 temporal_sequences 0s
+TASK DONE pass 1 tracking_shuffled_objects_five_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_seven_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_three_objects 0s
+TASK DONE pass 1 web_of_lies 0s
+TASK DONE pass 1 word_sorting 0s
+ALL DONE failures=0
+SEED0 PASS1 EXIT 0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.30it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.15it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.01it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s1: {"task": "boolean_expressions", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s2: {"task": "boolean_expressions", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+TASK DONE pass 1 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s1: {"task": "date_understanding", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s2: {"task": "date_understanding", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+TASK DONE pass 1 disambiguation_qa 0s
+TASK DONE pass 1 dyck_languages 0s
+TASK DONE pass 1 formal_fallacies 0s
+TASK DONE pass 1 geometric_shapes 0s
+TASK DONE pass 1 hyperbaton 0s
+TASK DONE pass 1 logical_deduction_five_objects 0s
+TASK DONE pass 1 logical_deduction_seven_objects 0s
+TASK DONE pass 1 logical_deduction_three_objects 0s
+TASK DONE pass 1 movie_recommendation 0s
+TASK DONE pass 1 multistep_arithmetic_two 0s
+TASK DONE pass 1 navigate 0s
+TASK DONE pass 1 object_counting 0s
+TASK DONE pass 1 penguins_in_a_table 0s
+TASK DONE pass 1 reasoning_about_colored_objects 0s
+TASK DONE pass 1 ruin_names 0s
+TASK DONE pass 1 salient_translation_error_detection 0s
+TASK DONE pass 1 snarks 0s
+TASK DONE pass 1 sports_understanding 0s
+final temporal_sequences s1 A: {'0': 31.0, '16': 100.0}
+final temporal_sequences s1 U: {'0': 18.5, '16': 99.0}
+final temporal_sequences s1 G: {'0': 24.5, '16': 100.0}
+final temporal_sequences s1 H: {'0': 25.5, '16': 99.0}
+LlamaModel is using LlamaSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+probe temporal_sequences s2: 26.2s  mean round accuracy 0.200  reference gap 3.75e-16
+final temporal_sequences s2 A: {'0': 16.5, '16': 100.0}
+final temporal_sequences s2 U: {'0': 21.5, '16': 99.5}
+final temporal_sequences s2 G: {'0': 27.0, '16': 99.0}
+final temporal_sequences s2 H: {'0': 47.0, '16': 100.0}
+TASK DONE pass 1 temporal_sequences 293s
+probe tracking_shuffled_objects_five_objects s1: 25.8s  mean round accuracy 0.125  reference gap 3.06e-16
+final tracking_shuffled_objects_five_objects s1 A: {'0': 18.5, '16': 19.0}
+final tracking_shuffled_objects_five_objects s1 U: {'0': 22.0, '16': 21.5}
+final tracking_shuffled_objects_five_objects s1 G: {'0': 17.0, '16': 20.0}
+final tracking_shuffled_objects_five_objects s1 H: {'0': 20.0, '16': 15.5}
+probe tracking_shuffled_objects_five_objects s2: 25.9s  mean round accuracy 0.113  reference gap 2.73e-16
+final tracking_shuffled_objects_five_objects s2 A: {'0': 21.0, '16': 19.0}
+final tracking_shuffled_objects_five_objects s2 U: {'0': 16.5, '16': 21.5}
+final tracking_shuffled_objects_five_objects s2 G: {'0': 17.5, '16': 20.5}
+final tracking_shuffled_objects_five_objects s2 H: {'0': 15.5, '16': 23.0}
+TASK DONE pass 1 tracking_shuffled_objects_five_objects 315s
+probe tracking_shuffled_objects_seven_objects s1: 27.3s  mean round accuracy 0.075  reference gap 2.76e-16
+final tracking_shuffled_objects_seven_objects s1 A: {'0': 15.5, '16': 12.5}
+final tracking_shuffled_objects_seven_objects s1 U: {'0': 15.5, '16': 18.5}
+PAUSED 17:58:50 for the optimizer pilot
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 11.99it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.00it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.83it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+TASK DONE pass 1 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+TASK DONE pass 1 disambiguation_qa 0s
+TASK DONE pass 1 dyck_languages 0s
+TASK DONE pass 1 formal_fallacies 0s
+TASK DONE pass 1 geometric_shapes 0s
+TASK DONE pass 1 hyperbaton 0s
+TASK DONE pass 1 logical_deduction_five_objects 0s
+TASK DONE pass 1 logical_deduction_seven_objects 0s
+TASK DONE pass 1 logical_deduction_three_objects 0s
+TASK DONE pass 1 movie_recommendation 0s
+TASK DONE pass 1 multistep_arithmetic_two 0s
+TASK DONE pass 1 navigate 0s
+TASK DONE pass 1 object_counting 0s
+TASK DONE pass 1 penguins_in_a_table 0s
+TASK DONE pass 1 reasoning_about_colored_objects 0s
+TASK DONE pass 1 ruin_names 0s
+TASK DONE pass 1 salient_translation_error_detection 0s
+TASK DONE pass 1 snarks 0s
+TASK DONE pass 1 sports_understanding 0s
+TASK DONE pass 1 temporal_sequences 0s
+TASK DONE pass 1 tracking_shuffled_objects_five_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_seven_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_three_objects 0s
+TASK DONE pass 1 web_of_lies 0s
+TASK DONE pass 1 word_sorting 0s
+ALL DONE failures=0
+SEED0 PASS1 EXIT 0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.13it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.20it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.02it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s1: {"task": "boolean_expressions", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s2: {"task": "boolean_expressions", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+TASK DONE pass 1 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s1: {"task": "date_understanding", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s2: {"task": "date_understanding", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+TASK DONE pass 1 disambiguation_qa 0s
+TASK DONE pass 1 dyck_languages 0s
+TASK DONE pass 1 formal_fallacies 0s
+TASK DONE pass 1 geometric_shapes 0s
+TASK DONE pass 1 hyperbaton 0s
+TASK DONE pass 1 logical_deduction_five_objects 0s
+TASK DONE pass 1 logical_deduction_seven_objects 0s
+TASK DONE pass 1 logical_deduction_three_objects 0s
+TASK DONE pass 1 movie_recommendation 0s
+TASK DONE pass 1 multistep_arithmetic_two 0s
+TASK DONE pass 1 navigate 0s
+TASK DONE pass 1 object_counting 0s
+TASK DONE pass 1 penguins_in_a_table 0s
+TASK DONE pass 1 reasoning_about_colored_objects 0s
+TASK DONE pass 1 ruin_names 0s
+TASK DONE pass 1 salient_translation_error_detection 0s
+TASK DONE pass 1 snarks 0s
+TASK DONE pass 1 sports_understanding 0s
+TASK DONE pass 1 temporal_sequences 0s
+TASK DONE pass 1 tracking_shuffled_objects_five_objects 0s
+final tracking_shuffled_objects_seven_objects s1 G: {'0': 15.5, '16': 16.0}
+final tracking_shuffled_objects_seven_objects s1 H: {'0': 15.5, '16': 14.5}
+LlamaModel is using LlamaSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+probe tracking_shuffled_objects_seven_objects s2: 27.2s  mean round accuracy 0.104  reference gap 3.76e-16
+final tracking_shuffled_objects_seven_objects s2 A: {'0': 16.0, '16': 20.5}
+final tracking_shuffled_objects_seven_objects s2 U: {'0': 14.5, '16': 20.5}
+final tracking_shuffled_objects_seven_objects s2 G: {'0': 19.0, '16': 14.0}
+final tracking_shuffled_objects_seven_objects s2 H: {'0': 22.0, '16': 19.0}
+TASK DONE pass 1 tracking_shuffled_objects_seven_objects 246s
+probe tracking_shuffled_objects_three_objects s1: 22.1s  mean round accuracy 0.279  reference gap 1.94e-16
+final tracking_shuffled_objects_three_objects s1 A: {'0': 34.0, '16': 35.0}
+final tracking_shuffled_objects_three_objects s1 U: {'0': 35.0, '16': 35.5}
+final tracking_shuffled_objects_three_objects s1 G: {'0': 34.0, '16': 38.0}
+final tracking_shuffled_objects_three_objects s1 H: {'0': 35.0, '16': 41.5}
+probe tracking_shuffled_objects_three_objects s2: 22.2s  mean round accuracy 0.271  reference gap 2.65e-16
+final tracking_shuffled_objects_three_objects s2 A: {'0': 33.0, '16': 33.5}
+final tracking_shuffled_objects_three_objects s2 U: {'0': 34.5, '16': 39.0}
+final tracking_shuffled_objects_three_objects s2 G: {'0': 33.5, '16': 34.0}
+final tracking_shuffled_objects_three_objects s2 H: {'0': 34.5, '16': 35.5}
+TASK DONE pass 1 tracking_shuffled_objects_three_objects 258s
+probe web_of_lies s1: 10.6s  mean round accuracy 0.475  reference gap 1.66e-16
+final web_of_lies s1 A: {'0': 53.0, '16': 49.0}
+final web_of_lies s1 U: {'0': 48.5, '16': 52.5}
+final web_of_lies s1 G: {'0': 51.0, '16': 51.0}
+PAUSED 18:24:35 for the validation-selection pilot
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.87it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+TASK DONE pass 1 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+TASK DONE pass 1 disambiguation_qa 0s
+TASK DONE pass 1 dyck_languages 0s
+TASK DONE pass 1 formal_fallacies 0s
+TASK DONE pass 1 geometric_shapes 0s
+TASK DONE pass 1 hyperbaton 0s
+TASK DONE pass 1 logical_deduction_five_objects 0s
+TASK DONE pass 1 logical_deduction_seven_objects 0s
+TASK DONE pass 1 logical_deduction_three_objects 0s
+TASK DONE pass 1 movie_recommendation 0s
+TASK DONE pass 1 multistep_arithmetic_two 0s
+TASK DONE pass 1 navigate 0s
+TASK DONE pass 1 object_counting 0s
+TASK DONE pass 1 penguins_in_a_table 0s
+TASK DONE pass 1 reasoning_about_colored_objects 0s
+TASK DONE pass 1 ruin_names 0s
+TASK DONE pass 1 salient_translation_error_detection 0s
+TASK DONE pass 1 snarks 0s
+TASK DONE pass 1 sports_understanding 0s
+TASK DONE pass 1 temporal_sequences 0s
+TASK DONE pass 1 tracking_shuffled_objects_five_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_seven_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_three_objects 0s
+TASK DONE pass 1 web_of_lies 0s
+TASK DONE pass 1 word_sorting 0s
+ALL DONE failures=0
+SEED0 PASS1 EXIT 0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.31it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.01it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.89it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s1: {"task": "boolean_expressions", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s2: {"task": "boolean_expressions", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+TASK DONE pass 1 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s1: {"task": "date_understanding", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s2: {"task": "date_understanding", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+TASK DONE pass 1 disambiguation_qa 0s
+TASK DONE pass 1 dyck_languages 0s
+TASK DONE pass 1 formal_fallacies 0s
+TASK DONE pass 1 geometric_shapes 0s
+TASK DONE pass 1 hyperbaton 0s
+TASK DONE pass 1 logical_deduction_five_objects 0s
+TASK DONE pass 1 logical_deduction_seven_objects 0s
+TASK DONE pass 1 logical_deduction_three_objects 0s
+TASK DONE pass 1 movie_recommendation 0s
+TASK DONE pass 1 multistep_arithmetic_two 0s
+TASK DONE pass 1 navigate 0s
+TASK DONE pass 1 object_counting 0s
+TASK DONE pass 1 penguins_in_a_table 0s
+TASK DONE pass 1 reasoning_about_colored_objects 0s
+TASK DONE pass 1 ruin_names 0s
+TASK DONE pass 1 salient_translation_error_detection 0s
+TASK DONE pass 1 snarks 0s
+TASK DONE pass 1 sports_understanding 0s
+TASK DONE pass 1 temporal_sequences 0s
+TASK DONE pass 1 tracking_shuffled_objects_five_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_seven_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_three_objects 0s
+final web_of_lies s1 H: {'0': 50.5, '16': 51.0}
+LlamaModel is using LlamaSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+probe web_of_lies s2: 10.5s  mean round accuracy 0.521  reference gap 3.37e-16
+final web_of_lies s2 A: {'0': 51.5, '16': 54.0}
+final web_of_lies s2 U: {'0': 48.0, '16': 53.5}
+final web_of_lies s2 G: {'0': 48.0, '16': 51.0}
+final web_of_lies s2 H: {'0': 54.0, '16': 54.5}
+TASK DONE pass 1 web_of_lies 66s
+probe word_sorting s1: 49.2s  mean round accuracy 0.762  reference gap 3.41e-16
+final word_sorting s1 A: {'0': 59.0, '16': 57.5}
+final word_sorting s1 U: {'0': 60.5, '16': 61.0}
+final word_sorting s1 G: {'0': 60.5, '16': 62.0}
+final word_sorting s1 H: {'0': 58.0, '16': 54.0}
+probe word_sorting s2: 49.3s  mean round accuracy 0.775  reference gap 3.70e-16
+final word_sorting s2 A: {'0': 57.5, '16': 59.0}
+final word_sorting s2 U: {'0': 57.0, '16': 55.0}
+final word_sorting s2 G: {'0': 60.0, '16': 57.5}
+final word_sorting s2 H: {'0': 59.0, '16': 58.0}
+TASK DONE pass 1 word_sorting 1048s
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+final boolean_expressions s0 W_m11: {'0': 85.5, '16': 75.5}
+final boolean_expressions s0 W_m23: {'0': 84.0, '16': 80.0}
+final boolean_expressions s0 W_m47: {'0': 85.0, '16': 82.5}
+pilot comparison boolean_expressions s1: {"task": "boolean_expressions", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+final boolean_expressions s1 W_m11: {'0': 81.0, '16': 80.5}
+final boolean_expressions s1 W_m23: {'0': 80.0, '16': 78.5}
+final boolean_expressions s1 W_m47: {'0': 80.0, '16': 78.5}  (reused W_m23)
+pilot comparison boolean_expressions s2: {"task": "boolean_expressions", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+final boolean_expressions s2 W_m11: {'0': 77.0, '16': 76.0}
+final boolean_expressions s2 W_m23: {'0': 79.5, '16': 72.5}
+final boolean_expressions s2 W_m47: {'0': 80.0, '16': 78.0}
+TASK DONE pass 2 boolean_expressions 68s
+final causal_judgement s0 R_m11: {'0': 56.3, '16': 60.0}  (reused H)
+final causal_judgement s0 R_m23: {'0': 56.3, '16': 60.0}  (reused H)
+final causal_judgement s0 R_m47: {'0': 56.3, '16': 60.0}  (reused H)
+final causal_judgement s0 W_m11: {'0': 56.3, '16': 55.6}
+final causal_judgement s0 W_m23: {'0': 55.6, '16': 60.0}
+final causal_judgement s0 W_m47: {'0': 55.6, '16': 60.0}  (reused W_m23)
+final causal_judgement s1 R_m11: {'0': 55.6, '16': 55.6}  (reused H)
+final causal_judgement s1 R_m23: {'0': 55.6, '16': 55.6}  (reused H)
+final causal_judgement s1 R_m47: {'0': 55.6, '16': 55.6}  (reused H)
+final causal_judgement s1 W_m11: {'0': 57.8, '16': 54.8}
+final causal_judgement s1 W_m23: {'0': 57.8, '16': 54.8}  (reused W_m11)
+final causal_judgement s1 W_m47: {'0': 56.3, '16': 58.5}
+final causal_judgement s2 R_m11: {'0': 55.6, '16': 54.8}  (reused H)
+final causal_judgement s2 R_m23: {'0': 55.6, '16': 54.8}  (reused H)
+final causal_judgement s2 R_m47: {'0': 55.6, '16': 54.8}  (reused H)
+final causal_judgement s2 W_m11: {'0': 63.0, '16': 57.0}
+final causal_judgement s2 W_m23: {'0': 61.5, '16': 56.3}
+final causal_judgement s2 W_m47: {'0': 63.0, '16': 61.5}
+TASK DONE pass 2 causal_judgement 140s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+final date_understanding s0 W_m11: {'0': 50.5, '16': 53.0}
+final date_understanding s0 W_m23: {'0': 50.5, '16': 53.0}  (reused W_m11)
+final date_understanding s0 W_m47: {'0': 50.5, '16': 53.0}  (reused W_m11)
+pilot comparison date_understanding s1: {"task": "date_understanding", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+final date_understanding s1 W_m11: {'0': 52.5, '16': 59.5}
+final date_understanding s1 W_m23: {'0': 52.5, '16': 59.5}  (reused W_m11)
+final date_understanding s1 W_m47: {'0': 54.0, '16': 61.0}
+pilot comparison date_understanding s2: {"task": "date_understanding", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+final date_understanding s2 W_m11: {'0': 49.0, '16': 61.5}
+final date_understanding s2 W_m23: {'0': 49.0, '16': 61.5}  (reused W_m11)
+final date_understanding s2 W_m47: {'0': 49.0, '16': 64.5}
+TASK DONE pass 2 date_understanding 122s
+final disambiguation_qa s0 R_m11: {'0': 71.0, '16': 79.5}  (reused H)
+final disambiguation_qa s0 R_m23: {'0': 71.0, '16': 79.5}  (reused H)
+final disambiguation_qa s0 R_m47: {'0': 71.0, '16': 79.5}  (reused H)
+final disambiguation_qa s0 W_m11: {'0': 70.0, '16': 74.0}
+final disambiguation_qa s0 W_m23: {'0': 69.5, '16': 70.0}
+final disambiguation_qa s0 W_m47: {'0': 69.5, '16': 70.0}  (reused W_m23)
+final disambiguation_qa s1 R_m11: {'0': 67.0, '16': 71.0}  (reused H)
+final disambiguation_qa s1 R_m23: {'0': 67.0, '16': 77.0}
+final disambiguation_qa s1 R_m47: {'0': 66.0, '16': 68.0}
+final disambiguation_qa s1 W_m11: {'0': 67.0, '16': 73.0}
+final disambiguation_qa s1 W_m23: {'0': 64.5, '16': 73.5}
+final disambiguation_qa s1 W_m47: {'0': 69.5, '16': 73.0}
+final disambiguation_qa s2 R_m11: {'0': 61.0, '16': 68.0}  (reused H)
+final disambiguation_qa s2 R_m23: {'0': 61.0, '16': 68.0}  (reused H)
+final disambiguation_qa s2 R_m47: {'0': 61.0, '16': 68.0}  (reused H)
+final disambiguation_qa s2 W_m11: {'0': 61.5, '16': 68.5}
+final disambiguation_qa s2 W_m23: {'0': 63.5, '16': 71.5}
+final disambiguation_qa s2 W_m47: {'0': 68.5, '16': 73.0}
+TASK DONE pass 2 disambiguation_qa 221s
+final dyck_languages s0 R_m11: {'0': 11.5, '16': 61.5}  (reused H)
+final dyck_languages s0 R_m23: {'0': 11.5, '16': 61.5}  (reused H)
+final dyck_languages s0 R_m47: {'0': 11.5, '16': 61.5}  (reused H)
+final dyck_languages s0 W_m11: {'0': 16.0, '16': 64.5}
+final dyck_languages s0 W_m23: {'0': 16.0, '16': 64.5}  (reused W_m11)
+final dyck_languages s0 W_m47: {'0': 11.5, '16': 61.5}  (reused H)
+final dyck_languages s1 R_m11: {'0': 9.0, '16': 64.0}
+final dyck_languages s1 R_m23: {'0': 9.5, '16': 60.0}
+final dyck_languages s1 R_m47: {'0': 9.0, '16': 64.0}  (reused R_m11)
+final dyck_languages s1 W_m11: {'0': 9.0, '16': 64.0}  (reused R_m11)
+final dyck_languages s1 W_m23: {'0': 9.0, '16': 64.0}  (reused R_m11)
+final dyck_languages s1 W_m47: {'0': 9.0, '16': 64.0}  (reused R_m11)
+final dyck_languages s2 R_m11: {'0': 17.0, '16': 72.0}  (reused H)
+final dyck_languages s2 R_m23: {'0': 17.0, '16': 72.0}  (reused H)
+final dyck_languages s2 R_m47: {'0': 17.0, '16': 72.0}  (reused H)
+final dyck_languages s2 W_m11: {'0': 12.5, '16': 67.0}
+final dyck_languages s2 W_m23: {'0': 13.5, '16': 62.5}
+final dyck_languages s2 W_m47: {'0': 17.0, '16': 72.0}  (reused H)
+TASK DONE pass 2 dyck_languages 77s
+final formal_fallacies s0 R_m11: {'0': 61.5, '16': 58.0}  (reused H)
+final formal_fallacies s0 R_m23: {'0': 61.5, '16': 58.0}  (reused H)
+final formal_fallacies s0 R_m47: {'0': 62.5, '16': 53.5}
+final formal_fallacies s0 W_m11: {'0': 58.5, '16': 53.5}
+final formal_fallacies s0 W_m23: {'0': 58.5, '16': 53.5}  (reused W_m11)
+final formal_fallacies s0 W_m47: {'0': 58.5, '16': 53.5}  (reused W_m11)
+final formal_fallacies s1 R_m11: {'0': 59.5, '16': 60.0}
+final formal_fallacies s1 R_m23: {'0': 61.0, '16': 57.0}
+final formal_fallacies s1 R_m47: {'0': 57.5, '16': 56.5}
+final formal_fallacies s1 W_m11: {'0': 58.5, '16': 56.0}
+final formal_fallacies s1 W_m23: {'0': 58.5, '16': 56.0}  (reused W_m11)
+final formal_fallacies s1 W_m47: {'0': 58.5, '16': 56.0}  (reused W_m11)
+final formal_fallacies s2 R_m11: {'0': 57.5, '16': 53.0}  (reused H)
+final formal_fallacies s2 R_m23: {'0': 57.5, '16': 53.0}  (reused H)
+final formal_fallacies s2 R_m47: {'0': 57.5, '16': 53.0}  (reused H)
+final formal_fallacies s2 W_m11: {'0': 52.5, '16': 47.0}
+final formal_fallacies s2 W_m23: {'0': 54.0, '16': 51.0}
+final formal_fallacies s2 W_m47: {'0': 52.5, '16': 47.0}  (reused W_m11)
+TASK DONE pass 2 formal_fallacies 144s
+final geometric_shapes s0 R_m11: {'0': 43.5, '16': 52.0}  (reused H)
+final geometric_shapes s0 R_m23: {'0': 43.5, '16': 52.0}  (reused H)
+final geometric_shapes s0 R_m47: {'0': 43.5, '16': 52.0}  (reused H)
+final geometric_shapes s0 W_m11: {'0': 47.5, '16': 51.5}
+final geometric_shapes s0 W_m23: {'0': 47.5, '16': 51.5}  (reused W_m11)
+final geometric_shapes s0 W_m47: {'0': 43.5, '16': 52.0}  (reused H)
+final geometric_shapes s1 R_m11: {'0': 48.5, '16': 59.5}
+final geometric_shapes s1 R_m23: {'0': 48.5, '16': 59.5}  (reused R_m11)
+final geometric_shapes s1 R_m47: {'0': 48.5, '16': 59.5}  (reused R_m11)
+final geometric_shapes s1 W_m11: {'0': 45.0, '16': 49.5}
+final geometric_shapes s1 W_m23: {'0': 39.5, '16': 56.0}
+final geometric_shapes s1 W_m47: {'0': 45.0, '16': 49.5}  (reused W_m11)
+final geometric_shapes s2 R_m11: {'0': 45.5, '16': 54.0}  (reused H)
+final geometric_shapes s2 R_m23: {'0': 45.5, '16': 54.0}  (reused H)
+final geometric_shapes s2 R_m47: {'0': 45.5, '16': 54.0}  (reused H)
+final geometric_shapes s2 W_m11: {'0': 43.0, '16': 53.5}
+final geometric_shapes s2 W_m23: {'0': 40.0, '16': 51.0}
+final geometric_shapes s2 W_m47: {'0': 41.5, '16': 60.5}
+TASK DONE pass 2 geometric_shapes 194s
+final hyperbaton s0 R_m11: {'0': 63.5, '16': 77.0}  (reused H)
+final hyperbaton s0 R_m23: {'0': 63.5, '16': 77.0}  (reused H)
+final hyperbaton s0 R_m47: {'0': 63.5, '16': 77.0}  (reused H)
+final hyperbaton s0 W_m11: {'0': 65.0, '16': 70.0}
+final hyperbaton s0 W_m23: {'0': 65.0, '16': 70.0}  (reused W_m11)
+final hyperbaton s0 W_m47: {'0': 65.0, '16': 70.0}  (reused W_m11)
+final hyperbaton s1 R_m11: {'0': 65.0, '16': 70.5}
+final hyperbaton s1 R_m23: {'0': 65.0, '16': 70.5}  (reused R_m11)
+final hyperbaton s1 R_m47: {'0': 65.0, '16': 70.5}  (reused R_m11)
+final hyperbaton s1 W_m11: {'0': 67.5, '16': 85.5}
+final hyperbaton s1 W_m23: {'0': 70.5, '16': 78.5}
+final hyperbaton s1 W_m47: {'0': 68.5, '16': 81.5}
+final hyperbaton s2 R_m11: {'0': 62.5, '16': 74.5}
+final hyperbaton s2 R_m23: {'0': 66.0, '16': 72.0}
+final hyperbaton s2 R_m47: {'0': 66.0, '16': 72.0}  (reused R_m23)
+final hyperbaton s2 W_m11: {'0': 63.5, '16': 78.0}
+final hyperbaton s2 W_m23: {'0': 60.0, '16': 66.0}
+final hyperbaton s2 W_m47: {'0': 59.5, '16': 65.0}
+TASK DONE pass 2 hyperbaton 193s
+final logical_deduction_five_objects s0 R_m11: {'0': 39.0, '16': 33.5}  (reused H)
+final logical_deduction_five_objects s0 R_m23: {'0': 40.5, '16': 34.5}
+final logical_deduction_five_objects s0 R_m47: {'0': 39.0, '16': 33.5}  (reused H)
+final logical_deduction_five_objects s0 W_m11: {'0': 38.5, '16': 37.0}
+final logical_deduction_five_objects s0 W_m23: {'0': 41.0, '16': 30.5}
+final logical_deduction_five_objects s0 W_m47: {'0': 41.0, '16': 30.5}  (reused W_m23)
+final logical_deduction_five_objects s1 R_m11: {'0': 36.0, '16': 45.0}
+final logical_deduction_five_objects s1 R_m23: {'0': 36.5, '16': 40.5}
+final logical_deduction_five_objects s1 R_m47: {'0': 37.0, '16': 45.0}  (reused H)
+final logical_deduction_five_objects s1 W_m11: {'0': 37.0, '16': 44.0}
+final logical_deduction_five_objects s1 W_m23: {'0': 37.0, '16': 44.0}  (reused W_m11)
+final logical_deduction_five_objects s1 W_m47: {'0': 32.5, '16': 47.5}
+final logical_deduction_five_objects s2 R_m11: {'0': 35.5, '16': 43.0}
+final logical_deduction_five_objects s2 R_m23: {'0': 35.5, '16': 43.0}  (reused R_m11)
+final logical_deduction_five_objects s2 R_m47: {'0': 38.5, '16': 42.0}
+final logical_deduction_five_objects s2 W_m11: {'0': 38.0, '16': 40.5}
+final logical_deduction_five_objects s2 W_m23: {'0': 36.5, '16': 40.0}
+final logical_deduction_five_objects s2 W_m47: {'0': 36.5, '16': 40.0}  (reused W_m23)
+TASK DONE pass 2 logical_deduction_five_objects 325s
+final logical_deduction_seven_objects s0 R_m11: {'0': 47.0, '16': 48.5}  (reused H)
+final logical_deduction_seven_objects s0 R_m23: {'0': 47.0, '16': 48.5}  (reused H)
+final logical_deduction_seven_objects s0 R_m47: {'0': 47.0, '16': 48.5}  (reused H)
+final logical_deduction_seven_objects s0 W_m11: {'0': 47.0, '16': 47.5}
+final logical_deduction_seven_objects s0 W_m23: {'0': 44.5, '16': 48.5}
+final logical_deduction_seven_objects s0 W_m47: {'0': 44.0, '16': 46.5}
+final logical_deduction_seven_objects s1 R_m11: {'0': 41.5, '16': 45.5}
+final logical_deduction_seven_objects s1 R_m23: {'0': 41.5, '16': 45.5}  (reused R_m11)
+final logical_deduction_seven_objects s1 R_m47: {'0': 41.5, '16': 45.5}  (reused R_m11)
+final logical_deduction_seven_objects s1 W_m11: {'0': 42.5, '16': 45.5}
+final logical_deduction_seven_objects s1 W_m23: {'0': 42.5, '16': 45.5}  (reused W_m11)
+final logical_deduction_seven_objects s1 W_m47: {'0': 43.5, '16': 44.0}
+final logical_deduction_seven_objects s2 R_m11: {'0': 41.5, '16': 47.0}  (reused H)
+final logical_deduction_seven_objects s2 R_m23: {'0': 41.5, '16': 47.0}  (reused H)
+final logical_deduction_seven_objects s2 R_m47: {'0': 41.5, '16': 47.0}  (reused H)
+final logical_deduction_seven_objects s2 W_m11: {'0': 44.5, '16': 50.0}
+final logical_deduction_seven_objects s2 W_m23: {'0': 44.0, '16': 50.0}
+final logical_deduction_seven_objects s2 W_m47: {'0': 44.0, '16': 50.0}  (reused W_m23)
+TASK DONE pass 2 logical_deduction_seven_objects 259s
+final logical_deduction_three_objects s0 R_m11: {'0': 59.0, '16': 60.0}
+final logical_deduction_three_objects s0 R_m23: {'0': 59.0, '16': 60.0}  (reused R_m11)
+final logical_deduction_three_objects s0 R_m47: {'0': 56.0, '16': 63.5}
+final logical_deduction_three_objects s0 W_m11: {'0': 54.5, '16': 62.5}
+final logical_deduction_three_objects s0 W_m23: {'0': 59.5, '16': 58.0}
+final logical_deduction_three_objects s0 W_m47: {'0': 59.5, '16': 58.0}  (reused W_m23)
+final logical_deduction_three_objects s1 R_m11: {'0': 56.0, '16': 64.0}  (reused H)
+final logical_deduction_three_objects s1 R_m23: {'0': 56.0, '16': 64.0}  (reused H)
+final logical_deduction_three_objects s1 R_m47: {'0': 56.0, '16': 64.0}  (reused H)
+final logical_deduction_three_objects s1 W_m11: {'0': 54.0, '16': 60.0}
+final logical_deduction_three_objects s1 W_m23: {'0': 51.5, '16': 57.5}
+final logical_deduction_three_objects s1 W_m47: {'0': 51.5, '16': 57.5}  (reused W_m23)
+final logical_deduction_three_objects s2 R_m11: {'0': 57.0, '16': 67.0}  (reused H)
+final logical_deduction_three_objects s2 R_m23: {'0': 57.0, '16': 67.0}  (reused H)
+final logical_deduction_three_objects s2 R_m47: {'0': 57.0, '16': 67.0}  (reused H)
+final logical_deduction_three_objects s2 W_m11: {'0': 59.0, '16': 64.0}
+final logical_deduction_three_objects s2 W_m23: {'0': 58.5, '16': 69.5}
+final logical_deduction_three_objects s2 W_m47: {'0': 58.5, '16': 69.5}  (reused W_m23)
+TASK DONE pass 2 logical_deduction_three_objects 199s
+final movie_recommendation s0 R_m11: {'0': 67.0, '16': 94.0}
+final movie_recommendation s0 R_m23: {'0': 65.0, '16': 94.5}
+final movie_recommendation s0 R_m47: {'0': 65.0, '16': 94.0}  (reused H)
+final movie_recommendation s0 W_m11: {'0': 70.0, '16': 94.0}
+final movie_recommendation s0 W_m23: {'0': 69.0, '16': 92.0}
+final movie_recommendation s0 W_m47: {'0': 68.5, '16': 94.5}
+final movie_recommendation s1 R_m11: {'0': 61.5, '16': 90.0}  (reused H)
+final movie_recommendation s1 R_m23: {'0': 61.5, '16': 90.0}  (reused H)
+final movie_recommendation s1 R_m47: {'0': 61.5, '16': 90.0}  (reused H)
+final movie_recommendation s1 W_m11: {'0': 64.0, '16': 76.5}
+final movie_recommendation s1 W_m23: {'0': 60.5, '16': 80.0}
+final movie_recommendation s1 W_m47: {'0': 58.5, '16': 88.5}
+final movie_recommendation s2 R_m11: {'0': 66.0, '16': 92.5}  (reused H)
+final movie_recommendation s2 R_m23: {'0': 66.0, '16': 92.5}  (reused H)
+final movie_recommendation s2 R_m47: {'0': 66.0, '16': 92.5}  (reused H)
+final movie_recommendation s2 W_m11: {'0': 61.5, '16': 90.5}
+final movie_recommendation s2 W_m23: {'0': 68.5, '16': 92.5}
+final movie_recommendation s2 W_m47: {'0': 65.5, '16': 94.0}
+TASK DONE pass 2 movie_recommendation 232s
+final multistep_arithmetic_two s0 R_m11: {'0': 1.5, '16': 1.5}  (reused G)
+final multistep_arithmetic_two s0 R_m23: {'0': 1.5, '16': 1.5}  (reused G)
+final multistep_arithmetic_two s0 R_m47: {'0': 1.5, '16': 1.5}  (reused G)
+final multistep_arithmetic_two s0 W_m11: {'0': 1.5, '16': 1.5}  (reused G)
+final multistep_arithmetic_two s0 W_m23: {'0': 1.5, '16': 1.5}  (reused G)
+final multistep_arithmetic_two s0 W_m47: {'0': 1.5, '16': 1.5}  (reused G)
+final multistep_arithmetic_two s1 R_m11: {'0': 1.0, '16': 2.0}  (reused G)
+final multistep_arithmetic_two s1 R_m23: {'0': 1.0, '16': 2.0}  (reused G)
+final multistep_arithmetic_two s1 R_m47: {'0': 1.0, '16': 2.0}  (reused G)
+final multistep_arithmetic_two s1 W_m11: {'0': 1.0, '16': 0.5}
+final multistep_arithmetic_two s1 W_m23: {'0': 2.0, '16': 1.0}  (reused H)
+final multistep_arithmetic_two s1 W_m47: {'0': 2.0, '16': 1.0}  (reused H)
+final multistep_arithmetic_two s2 R_m11: {'0': 1.0, '16': 0.5}  (reused G)
+final multistep_arithmetic_two s2 R_m23: {'0': 1.0, '16': 0.5}  (reused G)
+final multistep_arithmetic_two s2 R_m47: {'0': 1.0, '16': 0.5}  (reused G)
+final multistep_arithmetic_two s2 W_m11: {'0': 1.0, '16': 0.5}  (reused G)
+final multistep_arithmetic_two s2 W_m23: {'0': 1.0, '16': 0.5}  (reused G)
+final multistep_arithmetic_two s2 W_m47: {'0': 1.0, '16': 0.5}  (reused G)
+TASK DONE pass 2 multistep_arithmetic_two 19s
+final navigate s0 R_m11: {'0': 63.0, '16': 48.5}  (reused H)
+final navigate s0 R_m23: {'0': 62.5, '16': 48.5}
+final navigate s0 R_m47: {'0': 62.5, '16': 48.5}  (reused R_m23)
+PAUSED 19:45:21 for the validate-after-tuning run on 27 tasks
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.09it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.06it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.90it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+TASK DONE pass 1 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+TASK DONE pass 1 disambiguation_qa 0s
+TASK DONE pass 1 dyck_languages 0s
+TASK DONE pass 1 formal_fallacies 0s
+TASK DONE pass 1 geometric_shapes 0s
+TASK DONE pass 1 hyperbaton 0s
+TASK DONE pass 1 logical_deduction_five_objects 0s
+TASK DONE pass 1 logical_deduction_seven_objects 0s
+TASK DONE pass 1 logical_deduction_three_objects 0s
+TASK DONE pass 1 movie_recommendation 0s
+TASK DONE pass 1 multistep_arithmetic_two 0s
+TASK DONE pass 1 navigate 0s
+TASK DONE pass 1 object_counting 0s
+TASK DONE pass 1 penguins_in_a_table 0s
+TASK DONE pass 1 reasoning_about_colored_objects 0s
+TASK DONE pass 1 ruin_names 0s
+TASK DONE pass 1 salient_translation_error_detection 0s
+TASK DONE pass 1 snarks 0s
+TASK DONE pass 1 sports_understanding 0s
+TASK DONE pass 1 temporal_sequences 0s
+TASK DONE pass 1 tracking_shuffled_objects_five_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_seven_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_three_objects 0s
+TASK DONE pass 1 web_of_lies 0s
+TASK DONE pass 1 word_sorting 0s
+ALL DONE failures=0
+SEED0 PASS1 EXIT 0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 11.92it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.02it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.84it/s]
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s1: {"task": "boolean_expressions", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s2: {"task": "boolean_expressions", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 boolean_expressions 0s
+TASK DONE pass 1 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s1: {"task": "date_understanding", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s2: {"task": "date_understanding", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 1 date_understanding 0s
+TASK DONE pass 1 disambiguation_qa 0s
+TASK DONE pass 1 dyck_languages 0s
+TASK DONE pass 1 formal_fallacies 0s
+TASK DONE pass 1 geometric_shapes 0s
+TASK DONE pass 1 hyperbaton 0s
+TASK DONE pass 1 logical_deduction_five_objects 0s
+TASK DONE pass 1 logical_deduction_seven_objects 0s
+TASK DONE pass 1 logical_deduction_three_objects 0s
+TASK DONE pass 1 movie_recommendation 0s
+TASK DONE pass 1 multistep_arithmetic_two 0s
+TASK DONE pass 1 navigate 0s
+TASK DONE pass 1 object_counting 0s
+TASK DONE pass 1 penguins_in_a_table 0s
+TASK DONE pass 1 reasoning_about_colored_objects 0s
+TASK DONE pass 1 ruin_names 0s
+TASK DONE pass 1 salient_translation_error_detection 0s
+TASK DONE pass 1 snarks 0s
+TASK DONE pass 1 sports_understanding 0s
+TASK DONE pass 1 temporal_sequences 0s
+TASK DONE pass 1 tracking_shuffled_objects_five_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_seven_objects 0s
+TASK DONE pass 1 tracking_shuffled_objects_three_objects 0s
+TASK DONE pass 1 web_of_lies 0s
+TASK DONE pass 1 word_sorting 0s
+pilot comparison boolean_expressions s0: {"task": "boolean_expressions", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s1: {"task": "boolean_expressions", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison boolean_expressions s2: {"task": "boolean_expressions", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 2 boolean_expressions 0s
+TASK DONE pass 2 causal_judgement 0s
+pilot comparison date_understanding s0: {"task": "date_understanding", "seed": 0, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s1: {"task": "date_understanding", "seed": 1, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+pilot comparison date_understanding s2: {"task": "date_understanding", "seed": 2, "arms_equal": {"H": true, "R_m11": true, "R_m23": true, "R_m47": true, "G": true, "U": true, "A": true}, "masks_equal": true, "max_relative_score_gap": 0.0}
+TASK DONE pass 2 date_understanding 0s
+TASK DONE pass 2 disambiguation_qa 0s
+TASK DONE pass 2 dyck_languages 0s
+TASK DONE pass 2 formal_fallacies 0s
+TASK DONE pass 2 geometric_shapes 0s
+TASK DONE pass 2 hyperbaton 0s
+TASK DONE pass 2 logical_deduction_five_objects 0s
+TASK DONE pass 2 logical_deduction_seven_objects 0s
+TASK DONE pass 2 logical_deduction_three_objects 0s
+TASK DONE pass 2 movie_recommendation 0s
+TASK DONE pass 2 multistep_arithmetic_two 0s
+final navigate s0 W_m11: {'0': 61.0, '16': 66.0}
+final navigate s0 W_m23: {'0': 58.5, '16': 55.0}
+final navigate s0 W_m47: {'0': 63.0, '16': 64.0}
+final navigate s1 R_m11: {'0': 63.5, '16': 65.0}
+final navigate s1 R_m23: {'0': 64.5, '16': 66.0}
+final navigate s1 R_m47: {'0': 63.0, '16': 63.0}
+final navigate s1 W_m11: {'0': 64.5, '16': 62.0}
+final navigate s1 W_m23: {'0': 64.5, '16': 62.0}  (reused W_m11)
+final navigate s1 W_m47: {'0': 68.5, '16': 62.5}
+final navigate s2 R_m11: {'0': 65.5, '16': 61.5}  (reused H)
+final navigate s2 R_m23: {'0': 65.5, '16': 61.5}  (reused H)
+final navigate s2 R_m47: {'0': 65.5, '16': 61.5}  (reused H)
+final navigate s2 W_m11: {'0': 60.0, '16': 58.5}
+final navigate s2 W_m23: {'0': 62.5, '16': 61.5}
+final navigate s2 W_m47: {'0': 62.0, '16': 59.5}
+TASK DONE pass 2 navigate 118s
+final object_counting s0 R_m11: {'0': 45.5, '16': 51.5}  (reused H)
+final object_counting s0 R_m23: {'0': 45.5, '16': 51.5}  (reused H)
+final object_counting s0 R_m47: {'0': 45.5, '16': 51.5}  (reused H)
+final object_counting s0 W_m11: {'0': 46.5, '16': 51.5}
+final object_counting s0 W_m23: {'0': 45.0, '16': 47.0}
+final object_counting s0 W_m47: {'0': 45.0, '16': 46.0}
+final object_counting s1 R_m11: {'0': 41.5, '16': 54.0}
+final object_counting s1 R_m23: {'0': 42.5, '16': 51.0}
+final object_counting s1 R_m47: {'0': 41.5, '16': 54.0}  (reused R_m11)
+final object_counting s1 W_m11: {'0': 46.0, '16': 55.5}  (reused G)
+final object_counting s1 W_m23: {'0': 45.0, '16': 54.5}
+final object_counting s1 W_m47: {'0': 42.5, '16': 41.0}
+final object_counting s2 R_m11: {'0': 46.0, '16': 53.5}
+final object_counting s2 R_m23: {'0': 46.0, '16': 51.5}  (reused H)
+final object_counting s2 R_m47: {'0': 46.0, '16': 51.5}  (reused H)
+final object_counting s2 W_m11: {'0': 47.5, '16': 50.5}
+final object_counting s2 W_m23: {'0': 46.0, '16': 49.0}
+final object_counting s2 W_m47: {'0': 45.5, '16': 48.5}
+TASK DONE pass 2 object_counting 158s
+final penguins_in_a_table s1 R_m11: {'0': 43.8, '16': 41.7}
+final penguins_in_a_table s1 R_m23: {'0': 41.7, '16': 42.7}  (reused H)
+final penguins_in_a_table s1 R_m47: {'0': 43.8, '16': 41.7}  (reused R_m11)
+final penguins_in_a_table s1 W_m11: {'0': 46.9, '16': 45.8}
+final penguins_in_a_table s1 W_m23: {'0': 39.6, '16': 43.8}
+final penguins_in_a_table s1 W_m47: {'0': 42.7, '16': 45.8}
+final penguins_in_a_table s2 R_m11: {'0': 46.9, '16': 50.0}
+final penguins_in_a_table s2 R_m23: {'0': 46.9, '16': 50.0}  (reused R_m11)
+final penguins_in_a_table s2 R_m47: {'0': 45.8, '16': 50.0}  (reused H)
+final penguins_in_a_table s2 W_m11: {'0': 50.0, '16': 46.9}
+final penguins_in_a_table s2 W_m23: {'0': 47.9, '16': 46.9}
+final penguins_in_a_table s2 W_m47: {'0': 47.9, '16': 51.0}
+TASK DONE pass 2 penguins_in_a_table 174s
+final reasoning_about_colored_objects s0 R_m11: {'0': 53.0, '16': 59.0}  (reused H)
+final reasoning_about_colored_objects s0 R_m23: {'0': 53.0, '16': 59.0}  (reused H)
+final reasoning_about_colored_objects s0 R_m47: {'0': 53.0, '16': 59.0}  (reused H)
+final reasoning_about_colored_objects s0 W_m11: {'0': 55.0, '16': 58.0}
+final reasoning_about_colored_objects s0 W_m23: {'0': 52.5, '16': 63.0}
+final reasoning_about_colored_objects s0 W_m47: {'0': 55.0, '16': 58.0}  (reused W_m11)
+final reasoning_about_colored_objects s1 R_m11: {'0': 54.0, '16': 50.0}
+final reasoning_about_colored_objects s1 R_m23: {'0': 53.5, '16': 53.0}
+final reasoning_about_colored_objects s1 R_m47: {'0': 53.5, '16': 53.0}  (reused R_m23)
+final reasoning_about_colored_objects s1 W_m11: {'0': 49.5, '16': 56.5}
+final reasoning_about_colored_objects s1 W_m23: {'0': 49.5, '16': 56.5}  (reused W_m11)
+final reasoning_about_colored_objects s1 W_m47: {'0': 49.5, '16': 56.5}  (reused W_m11)
+final reasoning_about_colored_objects s2 R_m11: {'0': 59.0, '16': 62.5}
+final reasoning_about_colored_objects s2 R_m23: {'0': 59.0, '16': 62.5}  (reused R_m11)
+final reasoning_about_colored_objects s2 R_m47: {'0': 59.0, '16': 62.5}  (reused R_m11)
+final reasoning_about_colored_objects s2 W_m11: {'0': 54.5, '16': 57.5}
+final reasoning_about_colored_objects s2 W_m23: {'0': 54.0, '16': 57.0}
+final reasoning_about_colored_objects s2 W_m47: {'0': 54.0, '16': 57.0}  (reused W_m23)
+TASK DONE pass 2 reasoning_about_colored_objects 206s
+final ruin_names s0 R_m11: {'0': 65.0, '16': 83.0}
+final ruin_names s0 R_m23: {'0': 69.0, '16': 82.0}  (reused H)
+final ruin_names s0 R_m47: {'0': 69.0, '16': 82.0}  (reused H)
+final ruin_names s0 W_m11: {'0': 62.5, '16': 80.0}
+final ruin_names s0 W_m23: {'0': 72.0, '16': 79.0}
+final ruin_names s0 W_m47: {'0': 58.5, '16': 81.0}
+final ruin_names s1 R_m11: {'0': 55.0, '16': 82.5}
+final ruin_names s1 R_m23: {'0': 53.5, '16': 82.5}  (reused H)
+final ruin_names s1 R_m47: {'0': 53.5, '16': 82.5}  (reused H)
+final ruin_names s1 W_m11: {'0': 58.5, '16': 85.5}
+final ruin_names s1 W_m23: {'0': 58.5, '16': 85.5}  (reused W_m11)
+final ruin_names s1 W_m47: {'0': 58.5, '16': 85.5}  (reused W_m11)
+final ruin_names s2 R_m11: {'0': 61.0, '16': 77.5}
+final ruin_names s2 R_m23: {'0': 66.0, '16': 82.5}  (reused H)
+final ruin_names s2 R_m47: {'0': 66.0, '16': 82.5}  (reused H)
+final ruin_names s2 W_m11: {'0': 67.0, '16': 79.0}
+final ruin_names s2 W_m23: {'0': 74.0, '16': 78.5}
+final ruin_names s2 W_m47: {'0': 74.0, '16': 81.5}
+TASK DONE pass 2 ruin_names 210s
+final salient_translation_error_detection s0 R_m11: {'0': 53.0, '16': 49.0}  (reused H)
+final salient_translation_error_detection s0 R_m23: {'0': 53.0, '16': 49.0}  (reused H)
+final salient_translation_error_detection s0 R_m47: {'0': 53.0, '16': 49.0}  (reused H)
+final salient_translation_error_detection s0 W_m11: {'0': 51.0, '16': 46.5}
+final salient_translation_error_detection s0 W_m23: {'0': 54.0, '16': 40.5}
+final salient_translation_error_detection s0 W_m47: {'0': 51.0, '16': 46.5}  (reused W_m11)
+final salient_translation_error_detection s1 R_m11: {'0': 49.0, '16': 35.5}
+final salient_translation_error_detection s1 R_m23: {'0': 49.0, '16': 35.5}  (reused R_m11)
+final salient_translation_error_detection s1 R_m47: {'0': 49.0, '16': 35.5}  (reused R_m11)
+final salient_translation_error_detection s1 W_m11: {'0': 47.0, '16': 36.5}  (reused H)
+final salient_translation_error_detection s1 W_m23: {'0': 47.0, '16': 36.5}  (reused H)
+final salient_translation_error_detection s1 W_m47: {'0': 47.0, '16': 36.5}  (reused H)
+final salient_translation_error_detection s2 R_m11: {'0': 48.5, '16': 45.0}
+final salient_translation_error_detection s2 R_m23: {'0': 49.5, '16': 52.5}  (reused H)
+final salient_translation_error_detection s2 R_m47: {'0': 50.0, '16': 43.0}
+final salient_translation_error_detection s2 W_m11: {'0': 47.0, '16': 41.5}
+final salient_translation_error_detection s2 W_m23: {'0': 47.0, '16': 41.5}  (reused W_m11)
+final salient_translation_error_detection s2 W_m47: {'0': 47.0, '16': 41.5}  (reused W_m11)
+TASK DONE pass 2 salient_translation_error_detection 249s
+final snarks s0 R_m11: {'0': 52.3, '16': 63.3}
+final snarks s0 R_m23: {'0': 56.2, '16': 66.4}
+final snarks s0 R_m47: {'0': 55.5, '16': 61.7}
+final snarks s0 W_m11: {'0': 58.6, '16': 71.9}
+final snarks s0 W_m23: {'0': 58.6, '16': 71.9}  (reused W_m11)
+final snarks s0 W_m47: {'0': 59.4, '16': 71.9}
+final snarks s1 R_m11: {'0': 59.4, '16': 65.6}
+final snarks s1 R_m23: {'0': 59.4, '16': 65.6}  (reused R_m11)
+final snarks s1 R_m47: {'0': 59.4, '16': 65.6}  (reused R_m11)
+final snarks s1 W_m11: {'0': 58.6, '16': 74.2}
+final snarks s1 W_m23: {'0': 64.1, '16': 73.4}
+final snarks s1 W_m47: {'0': 61.7, '16': 71.1}
+final snarks s2 R_m11: {'0': 62.5, '16': 72.7}
+final snarks s2 R_m23: {'0': 57.8, '16': 68.8}
+final snarks s2 R_m47: {'0': 62.5, '16': 72.7}  (reused R_m11)
+final snarks s2 W_m11: {'0': 55.5, '16': 65.6}
+final snarks s2 W_m23: {'0': 55.5, '16': 65.6}  (reused W_m11)
+final snarks s2 W_m47: {'0': 55.5, '16': 65.6}  (reused W_m11)
+TASK DONE pass 2 snarks 167s
+final sports_understanding s0 R_m11: {'0': 81.3, '16': 85.9}
+final sports_understanding s0 R_m23: {'0': 82.3, '16': 82.8}  (reused H)
+final sports_understanding s0 R_m47: {'0': 82.3, '16': 82.8}  (reused H)
+final sports_understanding s0 W_m11: {'0': 78.3, '16': 78.8}
+final sports_understanding s0 W_m23: {'0': 79.3, '16': 84.8}
+final sports_understanding s0 W_m47: {'0': 79.8, '16': 84.8}
+final sports_understanding s1 R_m11: {'0': 77.8, '16': 79.3}
+final sports_understanding s1 R_m23: {'0': 77.8, '16': 79.3}  (reused R_m11)
+final sports_understanding s1 R_m47: {'0': 77.8, '16': 79.3}  (reused R_m11)
+final sports_understanding s1 W_m11: {'0': 79.3, '16': 75.8}
+final sports_understanding s1 W_m23: {'0': 73.2, '16': 78.3}
+final sports_understanding s1 W_m47: {'0': 73.2, '16': 78.3}  (reused W_m23)
+final sports_understanding s2 R_m11: {'0': 77.8, '16': 78.8}
+final sports_understanding s2 R_m23: {'0': 77.8, '16': 78.8}  (reused R_m11)
+final sports_understanding s2 R_m47: {'0': 77.8, '16': 78.8}  (reused R_m11)
+final sports_understanding s2 W_m11: {'0': 78.3, '16': 84.8}
+final sports_understanding s2 W_m23: {'0': 79.8, '16': 80.3}
+final sports_understanding s2 W_m47: {'0': 79.8, '16': 80.3}  (reused W_m23)
+TASK DONE pass 2 sports_understanding 87s
+final temporal_sequences s0 R_m11: {'0': 37.0, '16': 100.0}  (reused H)
+final temporal_sequences s0 R_m23: {'0': 37.0, '16': 100.0}  (reused H)
+final temporal_sequences s0 R_m47: {'0': 37.0, '16': 100.0}  (reused H)
+final temporal_sequences s0 W_m11: {'0': 40.5, '16': 99.5}
+final temporal_sequences s0 W_m23: {'0': 40.5, '16': 99.5}  (reused W_m11)
+final temporal_sequences s0 W_m47: {'0': 40.5, '16': 99.5}  (reused W_m11)
+final temporal_sequences s1 R_m11: {'0': 25.5, '16': 99.0}  (reused H)
+final temporal_sequences s1 R_m23: {'0': 30.5, '16': 98.5}
+final temporal_sequences s1 R_m47: {'0': 25.5, '16': 99.0}  (reused H)
+final temporal_sequences s1 W_m11: {'0': 28.5, '16': 100.0}
+final temporal_sequences s1 W_m23: {'0': 31.0, '16': 100.0}
+final temporal_sequences s1 W_m47: {'0': 28.5, '16': 100.0}  (reused W_m11)
+final temporal_sequences s2 R_m11: {'0': 47.0, '16': 100.0}  (reused H)
+final temporal_sequences s2 R_m23: {'0': 47.0, '16': 100.0}  (reused H)
+final temporal_sequences s2 R_m47: {'0': 47.0, '16': 100.0}  (reused H)
+final temporal_sequences s2 W_m11: {'0': 47.0, '16': 100.0}  (reused H)
+final temporal_sequences s2 W_m23: {'0': 47.0, '16': 100.0}  (reused H)
+final temporal_sequences s2 W_m47: {'0': 42.0, '16': 100.0}
+TASK DONE pass 2 temporal_sequences 168s
+final tracking_shuffled_objects_five_objects s0 R_m11: {'0': 20.0, '16': 25.0}  (reused H)
+final tracking_shuffled_objects_five_objects s0 R_m23: {'0': 20.0, '16': 25.0}  (reused H)
+final tracking_shuffled_objects_five_objects s0 R_m47: {'0': 20.0, '16': 25.0}  (reused H)
+final tracking_shuffled_objects_five_objects s0 W_m11: {'0': 18.0, '16': 20.5}
+final tracking_shuffled_objects_five_objects s0 W_m23: {'0': 19.5, '16': 20.5}
+final tracking_shuffled_objects_five_objects s0 W_m47: {'0': 19.5, '16': 20.5}  (reused W_m23)
+final tracking_shuffled_objects_five_objects s1 R_m11: {'0': 20.0, '16': 15.5}  (reused H)
+final tracking_shuffled_objects_five_objects s1 R_m23: {'0': 21.0, '16': 18.0}
+final tracking_shuffled_objects_five_objects s1 R_m47: {'0': 20.0, '16': 15.5}  (reused H)
+final tracking_shuffled_objects_five_objects s1 W_m11: {'0': 19.0, '16': 18.0}
+final tracking_shuffled_objects_five_objects s1 W_m23: {'0': 19.0, '16': 18.0}  (reused W_m11)
+final tracking_shuffled_objects_five_objects s1 W_m47: {'0': 19.0, '16': 18.0}  (reused W_m11)
+final tracking_shuffled_objects_five_objects s2 R_m11: {'0': 15.5, '16': 23.0}  (reused H)
+final tracking_shuffled_objects_five_objects s2 R_m23: {'0': 15.5, '16': 23.0}  (reused H)
+final tracking_shuffled_objects_five_objects s2 R_m47: {'0': 15.5, '16': 23.0}  (reused H)
+final tracking_shuffled_objects_five_objects s2 W_m11: {'0': 17.5, '16': 21.5}
+final tracking_shuffled_objects_five_objects s2 W_m23: {'0': 17.5, '16': 21.5}  (reused W_m11)
+final tracking_shuffled_objects_five_objects s2 W_m47: {'0': 17.5, '16': 21.5}  (reused W_m11)
+TASK DONE pass 2 tracking_shuffled_objects_five_objects 164s
+final tracking_shuffled_objects_seven_objects s0 R_m11: {'0': 17.5, '16': 15.5}  (reused H)
+final tracking_shuffled_objects_seven_objects s0 R_m23: {'0': 17.5, '16': 15.5}  (reused H)
+final tracking_shuffled_objects_seven_objects s0 R_m47: {'0': 17.5, '16': 15.5}  (reused H)
+final tracking_shuffled_objects_seven_objects s0 W_m11: {'0': 17.5, '16': 15.5}  (reused H)
+final tracking_shuffled_objects_seven_objects s0 W_m23: {'0': 16.5, '16': 18.5}
+final tracking_shuffled_objects_seven_objects s0 W_m47: {'0': 16.5, '16': 18.5}  (reused W_m23)
+final tracking_shuffled_objects_seven_objects s1 R_m11: {'0': 16.0, '16': 14.0}
+final tracking_shuffled_objects_seven_objects s1 R_m23: {'0': 15.5, '16': 14.5}  (reused H)
+final tracking_shuffled_objects_seven_objects s1 R_m47: {'0': 16.0, '16': 14.0}  (reused R_m11)
+final tracking_shuffled_objects_seven_objects s1 W_m11: {'0': 15.5, '16': 14.5}  (reused H)
+final tracking_shuffled_objects_seven_objects s1 W_m23: {'0': 15.5, '16': 13.0}
+final tracking_shuffled_objects_seven_objects s1 W_m47: {'0': 15.5, '16': 13.0}  (reused W_m23)
+final tracking_shuffled_objects_seven_objects s2 R_m11: {'0': 22.0, '16': 19.0}  (reused H)
+final tracking_shuffled_objects_seven_objects s2 R_m23: {'0': 22.0, '16': 19.0}  (reused H)
+final tracking_shuffled_objects_seven_objects s2 R_m47: {'0': 22.0, '16': 19.0}  (reused H)
+final tracking_shuffled_objects_seven_objects s2 W_m11: {'0': 22.0, '16': 19.0}  (reused H)
+final tracking_shuffled_objects_seven_objects s2 W_m23: {'0': 21.5, '16': 15.5}
+final tracking_shuffled_objects_seven_objects s2 W_m47: {'0': 21.5, '16': 15.5}  (reused W_m23)
+TASK DONE pass 2 tracking_shuffled_objects_seven_objects 146s
+final tracking_shuffled_objects_three_objects s0 R_m11: {'0': 34.0, '16': 27.5}
+final tracking_shuffled_objects_three_objects s0 R_m23: {'0': 32.5, '16': 36.0}  (reused H)
+final tracking_shuffled_objects_three_objects s0 R_m47: {'0': 32.5, '16': 36.0}  (reused H)
+final tracking_shuffled_objects_three_objects s0 W_m11: {'0': 40.0, '16': 31.5}
+final tracking_shuffled_objects_three_objects s0 W_m23: {'0': 35.0, '16': 32.5}
+final tracking_shuffled_objects_three_objects s0 W_m47: {'0': 35.0, '16': 32.5}  (reused W_m23)
+final tracking_shuffled_objects_three_objects s1 R_m11: {'0': 33.5, '16': 37.0}
+final tracking_shuffled_objects_three_objects s1 R_m23: {'0': 33.5, '16': 37.0}  (reused R_m11)
+final tracking_shuffled_objects_three_objects s1 R_m47: {'0': 33.5, '16': 37.0}  (reused R_m11)
+final tracking_shuffled_objects_three_objects s1 W_m11: {'0': 34.0, '16': 31.5}
+final tracking_shuffled_objects_three_objects s1 W_m23: {'0': 33.5, '16': 32.5}
+final tracking_shuffled_objects_three_objects s1 W_m47: {'0': 35.0, '16': 41.5}  (reused H)
+final tracking_shuffled_objects_three_objects s2 R_m11: {'0': 31.0, '16': 32.0}
+final tracking_shuffled_objects_three_objects s2 R_m23: {'0': 34.5, '16': 35.5}  (reused H)
+final tracking_shuffled_objects_three_objects s2 R_m47: {'0': 34.5, '16': 35.5}  (reused H)
+final tracking_shuffled_objects_three_objects s2 W_m11: {'0': 32.0, '16': 33.5}
+final tracking_shuffled_objects_three_objects s2 W_m23: {'0': 34.0, '16': 33.0}
+final tracking_shuffled_objects_three_objects s2 W_m47: {'0': 31.5, '16': 36.0}
+TASK DONE pass 2 tracking_shuffled_objects_three_objects 270s
+final web_of_lies s0 R_m11: {'0': 49.0, '16': 53.5}
+final web_of_lies s0 R_m23: {'0': 49.0, '16': 53.5}  (reused R_m11)
+final web_of_lies s0 R_m47: {'0': 49.0, '16': 53.5}  (reused R_m11)
+final web_of_lies s0 W_m11: {'0': 49.0, '16': 53.0}
+final web_of_lies s0 W_m23: {'0': 53.5, '16': 52.0}
+final web_of_lies s0 W_m47: {'0': 51.5, '16': 52.5}
+final web_of_lies s1 R_m11: {'0': 50.5, '16': 51.0}  (reused H)
+final web_of_lies s1 R_m23: {'0': 49.0, '16': 47.0}
+final web_of_lies s1 R_m47: {'0': 50.5, '16': 51.0}  (reused H)
+final web_of_lies s1 W_m11: {'0': 51.0, '16': 54.0}
+final web_of_lies s1 W_m23: {'0': 51.5, '16': 53.5}
+final web_of_lies s1 W_m47: {'0': 51.5, '16': 54.5}
+final web_of_lies s2 R_m11: {'0': 54.0, '16': 54.5}  (reused H)
+final web_of_lies s2 R_m23: {'0': 54.0, '16': 54.5}  (reused H)
+final web_of_lies s2 R_m47: {'0': 52.0, '16': 55.5}
+final web_of_lies s2 W_m11: {'0': 53.0, '16': 52.0}
+final web_of_lies s2 W_m23: {'0': 57.0, '16': 54.5}
+final web_of_lies s2 W_m47: {'0': 54.0, '16': 51.5}
+TASK DONE pass 2 web_of_lies 131s
+final word_sorting s0 R_m11: {'0': 56.5, '16': 60.5}
+final word_sorting s0 R_m23: {'0': 56.5, '16': 60.5}  (reused R_m11)
+final word_sorting s0 R_m47: {'0': 56.5, '16': 60.5}  (reused R_m11)
+final word_sorting s0 W_m11: {'0': 57.5, '16': 57.5}
+final word_sorting s0 W_m23: {'0': 57.5, '16': 56.5}
+final word_sorting s0 W_m47: {'0': 57.5, '16': 57.5}  (reused W_m11)
+final word_sorting s1 R_m11: {'0': 58.0, '16': 54.0}  (reused H)
+final word_sorting s1 R_m23: {'0': 58.0, '16': 54.0}  (reused H)
+final word_sorting s1 R_m47: {'0': 58.0, '16': 54.0}  (reused H)
+final word_sorting s1 W_m11: {'0': 53.0, '16': 53.5}
+final word_sorting s1 W_m23: {'0': 53.0, '16': 53.5}  (reused W_m11)
+final word_sorting s1 W_m47: {'0': 53.0, '16': 53.5}  (reused W_m11)
+final word_sorting s2 R_m11: {'0': 59.0, '16': 58.0}  (reused H)
+final word_sorting s2 R_m23: {'0': 59.0, '16': 58.0}  (reused H)
+final word_sorting s2 R_m47: {'0': 59.0, '16': 58.0}  (reused H)
+final word_sorting s2 W_m11: {'0': 56.5, '16': 56.5}
+final word_sorting s2 W_m23: {'0': 56.5, '16': 56.5}  (reused W_m11)
+final word_sorting s2 W_m47: {'0': 57.5, '16': 57.5}
+TASK DONE pass 2 word_sorting 696s
+ALL DONE failures=0
+FULL EXIT 0
