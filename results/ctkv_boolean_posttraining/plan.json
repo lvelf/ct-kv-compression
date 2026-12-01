@@ -1,0 +1,127 @@
+{
+ "task": "boolean_expressions",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "arms": [
+  "ICL",
+  "CTKV",
+  "A",
+  "B",
+  "C"
+ ],
+ "rounds": 4,
+ "steps_per_round": 4,
+ "attempts": 4,
+ "diagnostics_per_round": 4,
+ "practice_per_round": 8,
+ "sampling": {
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "cap": 256
+ },
+ "optimizer": {
+  "name": "Adam",
+  "lr": 0.001,
+  "foreach": false,
+  "schedule": "cosine over 16 steps",
+  "clip": 1.0,
+  "microbatch": 2,
+  "prefix_token_dropout": 0.1,
+  "seed": 0
+ },
+ "train_suffix": "Give the result. You may show single reductions separated by =>.",
+ "trace_suffix": "Show the work on one line: reduce exactly one operation at a time and write the whole remaining expression after each reduction, separated by =>, ending with True or False. For example, not ( False and True ) is: not False => True",
+ "families": [
+  "neg_scope",
+  "precedence",
+  "repeated_not",
+  "grouping"
+ ],
+ "base_seed": 4705,
+ "manifest_git_blob": "4affbaea60351fcc6851d4648789c76f088a06f1",
+ "demo_ids": {
+  "0": [
+   10,
+   63,
+   73,
+   102,
+   106,
+   110,
+   124,
+   132,
+   133,
+   236
+  ],
+  "1": [
+   26,
+   37,
+   38,
+   63,
+   102,
+   112,
+   124,
+   132,
+   142,
+   171
+  ],
+  "2": [
+   17,
+   29,
+   41,
+   56,
+   63,
+   73,
+   88,
+   147,
+   202,
+   236
+  ]
+ },
+ "test_ids_sha256": "6b2e25ae44631e9b3f3a5ee24c2d3064c5f42f97d47f18abc8ed29c9e3518cc8",
+ "n_test": 200,
+ "generator_verifier_sha256": "8b7d1ef055533eb61b5d090aaabe750aa0457b80483f8eeccd5269b969b8ec7f",
+ "pool_sha256": {
+  "0": "553c8a79ebe9ab8e7cce0f38ad344888580121b1ce7b8790167947f450824c98",
+  "1": "608cb8cd58108322c8d03740f4aa965ed0617b5eafb955518098fb15052d9a9d",
+  "2": "84648e0ffc3231015621a7b71dc2873f9950a1d06f2058c03872578bff781114"
+ },
+ "pool_sizes": {
+  "diagnostic_per_seed": 16,
+  "practice_candidates_per_seed": 256
+ },
+ "cpu_checks": {
+  "valid_trace": true,
+  "scope_change_rejected_despite_correct_endpoint": true,
+  "scope_item_values": true,
+  "precedence_valid": true,
+  "precedence_error_attributed": true,
+  "precedence_parse": true,
+  "double_negation_valid": true,
+  "double_negation_dropped": true,
+  "skipped_step_not_attributed": true,
+  "two_legal_orders": true,
+  "grouping_error_attributed": true,
+  "incorrect_endpoint": true,
+  "truncated": true,
+  "bare_answer_fails": true,
+  "format_failure_separate": true,
+  "unclassifiable_abstains": true,
+  "redundant_parentheses_and_spacing": true,
+  "restated_input_accepted": true,
+  "chain_any_adjacent_pair": true,
+  "evaluator_matches_python": true,
+  "canonical_traces_verify": true,
+  "practice_quota": true,
+  "practice_mistake_changes_answer": true,
+  "unique_ast_within_seed": true,
+  "random_quota_balance": true,
+  "C_zero_error_fallback_equals_AB": true,
+  "C_injected_error_targets_family": true,
+  "pools_deterministic": true,
+  "manifest_blob": true
+ },
+ "rng": "every sampling stream is a stable hash of (4705, demo_seed, round, question_id, attempt); dropout and microbatch order are a stable hash of (4705, 'optimizer', 0, global_step); no RNG state needs checkpointing"
+}

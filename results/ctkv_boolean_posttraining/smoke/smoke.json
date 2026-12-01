@@ -1,0 +1,968 @@
+{
+ "seed": 0,
+ "sample_rollouts": [
+  {
+   "text": "False",
+   "n_tokens": 2,
+   "hit_cap": false
+  },
+  {
+   "text": "False or True or False or not ( True and True ) => False or True or False or not True => False or True or False or False => False or True or False => True or False => True",
+   "n_tokens": 42,
+   "hit_cap": false
+  },
+  {
+   "text": "",
+   "n_tokens": 1,
+   "hit_cap": false
+  },
+  {
+   "text": "False => True => True => True => True => True => True => True => True => True => True",
+   "n_tokens": 22,
+   "hit_cap": false
+  }
+ ],
+ "arms": {
+  "A": {
+   "record": {
+    "seed": 0,
+    "arm": "A",
+    "round": 0,
+    "diagnostic_counts": {
+     "neg_scope": 0,
+     "precedence": 0,
+     "repeated_not": 0,
+     "grouping": 0
+    },
+    "diagnostic_status": {
+     "valid": 1,
+     "illegal": 14,
+     "truncated": 0,
+     "format": 1
+    },
+    "diagnostic_illegal_unclassified": 14,
+    "curriculum": {
+     "rule": "random",
+     "family": null
+    },
+    "practice_ids": [
+     "s0-r0-prac-neg_scope-T0",
+     "s0-r0-prac-neg_scope-F0",
+     "s0-r0-prac-precedence-T0",
+     "s0-r0-prac-precedence-F0",
+     "s0-r0-prac-repeated_not-T0",
+     "s0-r0-prac-repeated_not-F0",
+     "s0-r0-prac-grouping-T0",
+     "s0-r0-prac-grouping-F0"
+    ],
+    "practice_families": [
+     "neg_scope",
+     "neg_scope",
+     "precedence",
+     "precedence",
+     "repeated_not",
+     "repeated_not",
+     "grouping",
+     "grouping"
+    ],
+    "practice_status": {
+     "valid": 0,
+     "illegal": 28,
+     "truncated": 0,
+     "format": 4
+    },
+    "targets": [
+     {
+      "id": "s0-r0-prac-neg_scope-T0",
+      "family": "neg_scope",
+      "gold": "True",
+      "answer": "True",
+      "source": "literal",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-neg_scope-F0",
+      "family": "neg_scope",
+      "gold": "False",
+      "answer": "False",
+      "source": "literal",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-precedence-T0",
+      "family": "precedence",
+      "gold": "True",
+      "answer": "True",
+      "source": "literal",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-precedence-F0",
+      "family": "precedence",
+      "gold": "False",
+      "answer": "False",
+      "source": "literal",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-repeated_not-T0",
+      "family": "repeated_not",
+      "gold": "True",
+      "answer": "True",
+      "source": "literal",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-repeated_not-F0",
+      "family": "repeated_not",
+      "gold": "False",
+      "answer": "False",
+      "source": "literal",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-grouping-T0",
+      "family": "grouping",
+      "gold": "True",
+      "answer": "True",
+      "source": "literal",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-grouping-F0",
+      "family": "grouping",
+      "gold": "False",
+      "answer": "False",
+      "source": "literal",
+      "n_valid": 0
+     }
+    ],
+    "canonical_fallbacks": 8,
+    "sampled_tokens": 449,
+    "rollouts": 48,
+    "hit_cap": 0,
+    "supervised_tokens_per_step": 8,
+    "loss_per_step": [
+     1.1889309398829937,
+     1.0995438266545534,
+     0.1677506621927023,
+     0.07262009847909212
+    ],
+    "grad_norm_per_step": [
+     8.875,
+     5.375,
+     3.359375,
+     1.0390625
+    ],
+    "example_loss_per_step": [
+     [
+      0.19999326765537262,
+      0.33535051345825195,
+      0.788885772228241,
+      0.6415271759033203,
+      0.5395878553390503,
+      4.584011077880859,
+      0.1924666315317154,
+      2.2296252250671387
+     ],
+     [
+      0.12040770053863525,
+      0.19091935455799103,
+      0.4913850426673889,
+      0.605460524559021,
+      2.798595666885376,
+      3.926496982574463,
+      0.35985881090164185,
+      0.3032265305519104
+     ],
+     [
+      0.05488230660557747,
+      0.14280427992343903,
+      0.16219528019428253,
+      0.26527318358421326,
+      0.03855735436081886,
+      0.43138498067855835,
+      0.15773694217205048,
+      0.08917097002267838
+     ],
+     [
+      0.08196273446083069,
+      0.047845080494880676,
+      0.07585447281599045,
+      0.10845618695020676,
+      0.04159390553832054,
+      0.05726800858974457,
+      0.0563712902367115,
+      0.11160910874605179
+     ]
+    ],
+    "lr_after": 0.0008535533905932739,
+    "rollout_seconds": 6.397732641082257,
+    "train_seconds": 0.7259097879286855,
+    "peak_gpu_bytes": 16814789632
+   },
+   "fixture_accuracy": 0.8333333333333334,
+   "fixture_valid": 24,
+   "prefix_sha256": "7853cfff8f9f29283c16058a65a98ea10d69d58631639b8aa1b91403cd281a24",
+   "example_rollouts": [
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 0,
+     "text": "False",
+     "n_tokens": 2,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "False or True or False or not ( True and True )",
+      "got": "False",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 1,
+     "text": "False or True or False or not ( True and True ) => False or True or False or not True => False or True or False or False => False or True or False => True or False => True",
+     "n_tokens": 42,
+     "hit_cap": false,
+     "verify": {
+      "status": "valid",
+      "n_legal": 5,
+      "restated": 1,
+      "steps": "False or True or False or not True => False or True or False or False => False or True or False => True or False => True",
+      "attributed": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 2,
+     "text": "",
+     "n_tokens": 1,
+     "hit_cap": false,
+     "verify": {
+      "status": "format",
+      "field": 0,
+      "detail": "empty expression",
+      "n_legal": 0,
+      "attributed": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 3,
+     "text": "False => True => True => True => True => True => True => True => True => True => True",
+     "n_tokens": 22,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "False or True or False or not ( True and True )",
+      "got": "False",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": true
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-precedence-x0",
+     "family": "precedence",
+     "attempt": 0,
+     "text": "False",
+     "n_tokens": 2,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "not False or False or False and True",
+      "got": "False",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-precedence-x0",
+     "family": "precedence",
+     "attempt": 1,
+     "text": "not ( False and True ) => not False => True",
+     "n_tokens": 12,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "not False or False or False and True",
+      "got": "not ( False and True )",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": true
+     }
+    }
+   ]
+  },
+  "B": {
+   "record": {
+    "seed": 0,
+    "arm": "B",
+    "round": 0,
+    "diagnostic_counts": {
+     "neg_scope": 0,
+     "precedence": 0,
+     "repeated_not": 0,
+     "grouping": 0
+    },
+    "diagnostic_status": {
+     "valid": 1,
+     "illegal": 14,
+     "truncated": 0,
+     "format": 1
+    },
+    "diagnostic_illegal_unclassified": 14,
+    "curriculum": {
+     "rule": "random",
+     "family": null
+    },
+    "practice_ids": [
+     "s0-r0-prac-neg_scope-T0",
+     "s0-r0-prac-neg_scope-F0",
+     "s0-r0-prac-precedence-T0",
+     "s0-r0-prac-precedence-F0",
+     "s0-r0-prac-repeated_not-T0",
+     "s0-r0-prac-repeated_not-F0",
+     "s0-r0-prac-grouping-T0",
+     "s0-r0-prac-grouping-F0"
+    ],
+    "practice_families": [
+     "neg_scope",
+     "neg_scope",
+     "precedence",
+     "precedence",
+     "repeated_not",
+     "repeated_not",
+     "grouping",
+     "grouping"
+    ],
+    "practice_status": {
+     "valid": 0,
+     "illegal": 28,
+     "truncated": 0,
+     "format": 4
+    },
+    "targets": [
+     {
+      "id": "s0-r0-prac-neg_scope-T0",
+      "family": "neg_scope",
+      "gold": "True",
+      "answer": "False or not ( False and False ) or False => False or not False or False => False or True or False => True or False => True",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-neg_scope-F0",
+      "family": "neg_scope",
+      "gold": "False",
+      "answer": "False and True or not ( True or True ) => False or not ( True or True ) => False or not True => False or False => False",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-precedence-T0",
+      "family": "precedence",
+      "gold": "True",
+      "answer": "True or not True and False or not True or False => True or False and False or not True or False => True or False or not True or False => True or not True or False => True or False or False => True or False => True",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-precedence-F0",
+      "family": "precedence",
+      "gold": "False",
+      "answer": "not ( True or False and not True ) => not ( True or False and False ) => not ( True or False ) => not True => False",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-repeated_not-T0",
+      "family": "repeated_not",
+      "gold": "True",
+      "answer": "False or not not True or True and False => False or not False or True and False => False or True or True and False => True or True and False => True or False => True",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-repeated_not-F0",
+      "family": "repeated_not",
+      "gold": "False",
+      "answer": "True and not not False => True and not True => True and False => False",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-grouping-T0",
+      "family": "grouping",
+      "gold": "True",
+      "answer": "not ( True and False ) => not False => True",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-grouping-F0",
+      "family": "grouping",
+      "gold": "False",
+      "answer": "False and True and ( True or True ) or False and False => False and ( True or True ) or False and False => False and True or False and False => False or False and False => False or False => False",
+      "source": "canonical",
+      "n_valid": 0
+     }
+    ],
+    "canonical_fallbacks": 8,
+    "sampled_tokens": 449,
+    "rollouts": 48,
+    "hit_cap": 0,
+    "supervised_tokens_per_step": 249,
+    "loss_per_step": [
+     0.7308829128742218,
+     0.6791502069681883,
+     0.3225329453125596,
+     0.2536234585568309
+    ],
+    "grad_norm_per_step": [
+     2.171875,
+     1.453125,
+     1.109375,
+     1.0390625
+    ],
+    "example_loss_per_step": [
+     [
+      0.6642415523529053,
+      1.0220932960510254,
+      0.6113983392715454,
+      0.6232308149337769,
+      0.5418868660926819,
+      0.9995141625404358,
+      0.547148585319519,
+      0.8375496864318848
+     ],
+     [
+      0.37137630581855774,
+      0.6603190302848816,
+      0.4906771779060364,
+      0.37786370515823364,
+      2.0329909324645996,
+      0.6492810845375061,
+      0.2283213883638382,
+      0.622372031211853
+     ],
+     [
+      0.21955092251300812,
+      0.4115048944950104,
+      0.3911171555519104,
+      0.29534193873405457,
+      0.3656545877456665,
+      0.3327297568321228,
+      0.12369479984045029,
+      0.4406695067882538
+     ],
+     [
+      0.16983827948570251,
+      0.3198516070842743,
+      0.3207870423793793,
+      0.19836609065532684,
+      0.34635406732559204,
+      0.17778317630290985,
+      0.09324576705694199,
+      0.40276163816452026
+     ]
+    ],
+    "lr_after": 0.0008535533905932739,
+    "rollout_seconds": 6.413512417115271,
+    "train_seconds": 1.0708378970157355,
+    "peak_gpu_bytes": 17366177792
+   },
+   "fixture_accuracy": 0.875,
+   "fixture_valid": 24,
+   "prefix_sha256": "be4814f7c97c44f4a56f5e455011cce654e2de3eb754c76e35b8ade8a9ad5283",
+   "example_rollouts": [
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 0,
+     "text": "False",
+     "n_tokens": 2,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "False or True or False or not ( True and True )",
+      "got": "False",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 1,
+     "text": "False or True or False or not ( True and True ) => False or True or False or not True => False or True or False or False => False or True or False => True or False => True",
+     "n_tokens": 42,
+     "hit_cap": false,
+     "verify": {
+      "status": "valid",
+      "n_legal": 5,
+      "restated": 1,
+      "steps": "False or True or False or not True => False or True or False or False => False or True or False => True or False => True",
+      "attributed": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 2,
+     "text": "",
+     "n_tokens": 1,
+     "hit_cap": false,
+     "verify": {
+      "status": "format",
+      "field": 0,
+      "detail": "empty expression",
+      "n_legal": 0,
+      "attributed": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 3,
+     "text": "False => True => True => True => True => True => True => True => True => True => True",
+     "n_tokens": 22,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "False or True or False or not ( True and True )",
+      "got": "False",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": true
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-precedence-x0",
+     "family": "precedence",
+     "attempt": 0,
+     "text": "False",
+     "n_tokens": 2,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "not False or False or False and True",
+      "got": "False",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-precedence-x0",
+     "family": "precedence",
+     "attempt": 1,
+     "text": "not ( False and True ) => not False => True",
+     "n_tokens": 12,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "not False or False or False and True",
+      "got": "not ( False and True )",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": true
+     }
+    }
+   ]
+  },
+  "C": {
+   "record": {
+    "seed": 0,
+    "arm": "C",
+    "round": 0,
+    "diagnostic_counts": {
+     "neg_scope": 0,
+     "precedence": 0,
+     "repeated_not": 0,
+     "grouping": 0
+    },
+    "diagnostic_status": {
+     "valid": 1,
+     "illegal": 14,
+     "truncated": 0,
+     "format": 1
+    },
+    "diagnostic_illegal_unclassified": 14,
+    "curriculum": {
+     "rule": "fallback_random",
+     "reason": "no attributable diagnostic error",
+     "family": null
+    },
+    "practice_ids": [
+     "s0-r0-prac-neg_scope-T0",
+     "s0-r0-prac-neg_scope-F0",
+     "s0-r0-prac-precedence-T0",
+     "s0-r0-prac-precedence-F0",
+     "s0-r0-prac-repeated_not-T0",
+     "s0-r0-prac-repeated_not-F0",
+     "s0-r0-prac-grouping-T0",
+     "s0-r0-prac-grouping-F0"
+    ],
+    "practice_families": [
+     "neg_scope",
+     "neg_scope",
+     "precedence",
+     "precedence",
+     "repeated_not",
+     "repeated_not",
+     "grouping",
+     "grouping"
+    ],
+    "practice_status": {
+     "valid": 0,
+     "illegal": 28,
+     "truncated": 0,
+     "format": 4
+    },
+    "targets": [
+     {
+      "id": "s0-r0-prac-neg_scope-T0",
+      "family": "neg_scope",
+      "gold": "True",
+      "answer": "False or not ( False and False ) or False => False or not False or False => False or True or False => True or False => True",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-neg_scope-F0",
+      "family": "neg_scope",
+      "gold": "False",
+      "answer": "False and True or not ( True or True ) => False or not ( True or True ) => False or not True => False or False => False",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-precedence-T0",
+      "family": "precedence",
+      "gold": "True",
+      "answer": "True or not True and False or not True or False => True or False and False or not True or False => True or False or not True or False => True or not True or False => True or False or False => True or False => True",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-precedence-F0",
+      "family": "precedence",
+      "gold": "False",
+      "answer": "not ( True or False and not True ) => not ( True or False and False ) => not ( True or False ) => not True => False",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-repeated_not-T0",
+      "family": "repeated_not",
+      "gold": "True",
+      "answer": "False or not not True or True and False => False or not False or True and False => False or True or True and False => True or True and False => True or False => True",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-repeated_not-F0",
+      "family": "repeated_not",
+      "gold": "False",
+      "answer": "True and not not False => True and not True => True and False => False",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-grouping-T0",
+      "family": "grouping",
+      "gold": "True",
+      "answer": "not ( True and False ) => not False => True",
+      "source": "canonical",
+      "n_valid": 0
+     },
+     {
+      "id": "s0-r0-prac-grouping-F0",
+      "family": "grouping",
+      "gold": "False",
+      "answer": "False and True and ( True or True ) or False and False => False and ( True or True ) or False and False => False and True or False and False => False or False and False => False or False => False",
+      "source": "canonical",
+      "n_valid": 0
+     }
+    ],
+    "canonical_fallbacks": 8,
+    "sampled_tokens": 449,
+    "rollouts": 48,
+    "hit_cap": 0,
+    "supervised_tokens_per_step": 249,
+    "loss_per_step": [
+     0.7308829128742218,
+     0.6806290708482265,
+     0.3252257648855448,
+     0.2536243377253413
+    ],
+    "grad_norm_per_step": [
+     2.171875,
+     1.453125,
+     1.109375,
+     1.0390625
+    ],
+    "example_loss_per_step": [
+     [
+      0.6642415523529053,
+      1.0220932960510254,
+      0.6113983392715454,
+      0.6232308149337769,
+      0.5418868660926819,
+      0.9995141625404358,
+      0.547148585319519,
+      0.8375496864318848
+     ],
+     [
+      0.36334049701690674,
+      0.6593424081802368,
+      0.48586389422416687,
+      0.3720611035823822,
+      2.0616912841796875,
+      0.6534574627876282,
+      0.22176632285118103,
+      0.627509593963623
+     ],
+     [
+      0.22744649648666382,
+      0.4151368737220764,
+      0.3822118937969208,
+      0.2912474274635315,
+      0.3709433972835541,
+      0.34276705980300903,
+      0.12935929000377655,
+      0.44269368052482605
+     ],
+     [
+      0.17189618945121765,
+      0.31808555126190186,
+      0.3198992609977722,
+      0.1923985630273819,
+      0.3524497151374817,
+      0.17830853164196014,
+      0.09564390033483505,
+      0.40031298995018005
+     ]
+    ],
+    "lr_after": 0.0008535533905932739,
+    "rollout_seconds": 6.421135246986523,
+    "train_seconds": 0.9131691120564938,
+    "peak_gpu_bytes": 17413363712
+   },
+   "fixture_accuracy": 0.8333333333333334,
+   "fixture_valid": 24,
+   "prefix_sha256": "3ae0c6d11fbccbd1aa58d0ddd121ef8fa9fc66432c0d84c0c02f03dc99b7f361",
+   "example_rollouts": [
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 0,
+     "text": "False",
+     "n_tokens": 2,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "False or True or False or not ( True and True )",
+      "got": "False",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 1,
+     "text": "False or True or False or not ( True and True ) => False or True or False or not True => False or True or False or False => False or True or False => True or False => True",
+     "n_tokens": 42,
+     "hit_cap": false,
+     "verify": {
+      "status": "valid",
+      "n_legal": 5,
+      "restated": 1,
+      "steps": "False or True or False or not True => False or True or False or False => False or True or False => True or False => True",
+      "attributed": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 2,
+     "text": "",
+     "n_tokens": 1,
+     "hit_cap": false,
+     "verify": {
+      "status": "format",
+      "field": 0,
+      "detail": "empty expression",
+      "n_legal": 0,
+      "attributed": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-neg_scope-x0",
+     "family": "neg_scope",
+     "attempt": 3,
+     "text": "False => True => True => True => True => True => True => True => True => True => True",
+     "n_tokens": 22,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "False or True or False or not ( True and True )",
+      "got": "False",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": true
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-precedence-x0",
+     "family": "precedence",
+     "attempt": 0,
+     "text": "False",
+     "n_tokens": 2,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "not False or False or False and True",
+      "got": "False",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": false
+     }
+    },
+    {
+     "kind": "diagnostic",
+     "round": 0,
+     "question_id": "s0-r0-diag-precedence-x0",
+     "family": "precedence",
+     "attempt": 1,
+     "text": "not ( False and True ) => not False => True",
+     "n_tokens": 12,
+     "hit_cap": false,
+     "verify": {
+      "status": "illegal",
+      "field": 0,
+      "prev": "not False or False or False and True",
+      "got": "not ( False and True )",
+      "n_legal": 0,
+      "attributed": false,
+      "final_literal_correct": true
+     }
+    }
+   ]
+  }
+ },
+ "checks": {
+  "valid_trace": true,
+  "scope_change_rejected_despite_correct_endpoint": true,
+  "scope_item_values": true,
+  "precedence_valid": true,
+  "precedence_error_attributed": true,
+  "precedence_parse": true,
+  "double_negation_valid": true,
+  "double_negation_dropped": true,
+  "skipped_step_not_attributed": true,
+  "two_legal_orders": true,
+  "grouping_error_attributed": true,
+  "incorrect_endpoint": true,
+  "truncated": true,
+  "bare_answer_fails": true,
+  "format_failure_separate": true,
+  "unclassifiable_abstains": true,
+  "redundant_parentheses_and_spacing": true,
+  "restated_input_accepted": true,
+  "chain_any_adjacent_pair": true,
+  "evaluator_matches_python": true,
+  "canonical_traces_verify": true,
+  "practice_quota": true,
+  "practice_mistake_changes_answer": true,
+  "unique_ast_within_seed": true,
+  "random_quota_balance": true,
+  "C_zero_error_fallback_equals_AB": true,
+  "C_injected_error_targets_family": true,
+  "identical_prefix_hash_across_arms": true,
+  "identical_step0_direct_predictions": true,
+  "sampling_leaves_prefix_untouched": true,
+  "sampling_reproducible": true,
+  "finite_loss": true,
+  "nonzero_cache_gradient": true,
+  "no_base_model_gradient": true,
+  "entries_changed": true,
+  "prefix_length_constant": true,
+  "A_B_exercise_identity": true,
+  "initial_cache_unchanged_after_training": true,
+  "frozen_weight_fingerprint_unchanged": true,
+  "arms_diverged": true
+ },
+ "bf16_changed_fraction": {
+  "key": 0.19040120812132955,
+  "value": 0.8534410521388054
+ },
+ "initial_prefix_sha256": "4f4acdc40ce0ff1c8b43037cdd206387c84a957e117f4bfa5b6de8a36e3d6a06",
+ "fixture_step0_accuracy": 0.7916666666666666,
+ "n_fixture": 24,
+ "env": {
+  "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "model_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+  "torch": "2.7.1+cu128",
+  "transformers": "4.47.1",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "dtype": "torch.bfloat16",
+  "attention": "sdpa (eager when attention maps are requested)"
+ }
+}
