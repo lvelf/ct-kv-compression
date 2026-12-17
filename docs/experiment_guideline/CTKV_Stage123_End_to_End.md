@@ -4,7 +4,19 @@
 
 ## 1. 直接执行
 
-从仓库根目录开始。先检查 `context-tuning/scripts/stage123/run.py` 是否存在。若已存在，用它依次运行 `plan`、`smoke`、`all`、`report`。若尚未同步到本地，按下文用现有 kit 和 NLP-LR 函数实现同一矩阵。所有新增结果放在 `results/ctkv_stage123/`，保留原实验。先把数据、种子、模型版本、硬件和代码版本写进 manifest。独占同一块 GPU 串行计时。通过正确性检查后自动继续，按任务、seed、训练轨迹原子落盘并断点续跑。
+在仓库根目录拉取 `main` 后，用原实验的 Linux 环境运行 [run.py](../../context-tuning/scripts/stage123/run.py)。**全量入口是 `all`**，会自动先跑 smoke、再覆盖全部任务的第一个 seed，最后补齐其余种子并生成报告。
+
+```bash
+git pull --ff-only
+python context-tuning/scripts/stage123/run.py plan
+CUDA_VISIBLE_DEVICES=0 python context-tuning/scripts/stage123/run.py all
+```
+
+- `plan` 只需 Python 3.10+、NumPy、SciPy 和 scikit-learn。它重放原始示例选择并检查冻结的题号、示例顺序与五组规模，不加载 GPU 模型。
+- `all` 还需要支持 BF16 的 CUDA 设备、匹配硬件的 PyTorch、Transformers 4.47.1、Accelerate 及下文的本地数据。脚本仅读取本地权重。若缓存未自动命中，把 `BBH_SNAPSHOT` 和 `GPT2_SNAPSHOT` 设为各自 Hugging Face snapshot 的绝对目录，BBH 目录名必须是下文的 revision。NLP-LR 需要 `context-tuning/metaicl-data/data/<task>/<task>_16_87_test.jsonl`。若缺失，在 `context-tuning/` 目录运行 `hf download allenai/metaicl-data --repo-type dataset --local-dir metaicl-data`。
+- 可用 `smoke`、`first` 分别停在四项预检或全任务首个 seed。两套环境分开时分别追加 `--suite bbh` 和 `--suite nlplr`，跑完后在同一输出目录运行 `python context-tuning/scripts/stage123/run.py report` 重建总表。完整 `all` 已包含汇总。全量运行或汇总缺项会返回非零退出码。
+- 默认输出到 `results/ctkv_stage123/`。独占同一块 GPU 串行计时。每条轨迹原子写入。中断或修复环境后重复原命令即可续跑。脚本会核对已完成的轨迹。更换代码、输入或硬件时，使用新的 `--out` 目录，分开保留各轮结果。不要覆盖历史实验。
+- 先看 `REPORT.md`，再看 `bbh/` 和 `nlplr/` 下的 `coverage.json`、`failures.json`、`per_seed.csv`、`per_task.csv`、`summary.csv` 和 `paired.csv`。原始记录在 `raw/`，计划与环境保存在 `plan.json` 和 `environment.json`。只有同一任务同一 seed 五行齐全才进入对比。两套都标为 Complete 后才能引用为全量结果。
 
 先在 Boolean、Penguins、financial_phrasebank、ai2_arc 各跑 seed 1000 的五行。随后先覆盖两套 benchmark 所有任务的第一个 seed，再补齐其余种子。短跑仅检查对齐、计时与显存，不按准确率挑选方法。某任务失败要保留原因，继续独立任务并重试。未补齐不得称为全量。
 
@@ -41,3 +53,4 @@
 ## 5. 给报告的交付
 
 输出逐 seed、逐任务、逐 benchmark 的 CSV、配对差值与区间、覆盖检查、失败清单和 REPORT.md。报告首页放两张五行表，附每个任务的 baseline 与 s123 对照、改对/改错数、存储降幅、适应及准备加速比。正文分别回答准确率是否提升、缓存是否实际缩小、计入选择和剪枝后是否仍更快。保留负结果和任务间差异。历史分数仅用于排错，所有主结果必须来自本轮同一环境的测量。
+
