@@ -1,6 +1,6 @@
 # CT-KV Stage 2: per-query sparse reading of demonstration KV — report
 
-Guideline: `docs/experiment-guideline/CTKV_Stage2_Sparse_Attention_Guideline.md` (学习时间戳 2026-11-26 23:12:19 EST). Plan: `PLAN.md` (pre-registered). All numbers and tables: `REPORT_results.md`, `contrasts.csv`, `cells.csv`, `bbh_label_checks.csv`, `cost.csv`, `predictions.jsonl.gz`; raw per-job outputs in `raw_archive.tar.xz`.
+Guideline: `docs/experiment-guideline/CTKV_Stage2_Sparse_Attention_Guideline.md` (learned at 2026-11-26 23:12:19 EST). Plan: `PLAN.md` (pre-registered). All numbers and tables: `REPORT_results.md`, `contrasts.csv`, `cells.csv`, `bbh_label_checks.csv`, `cost.csv`, `predictions.jsonl.gz`; raw per-job outputs in `raw_archive.tar.xz`.
 
 ## Status
 

@@ -1,6 +1,6 @@
 # Accuracy round 2 plan: answer-shift calibration and candidate ranking loss (target: original CT-KV + 7 points)
 
-Guideline: `docs/experiment-guideline/CTKV_Accuracy_Plus7_Experiment_Guideline.md` (学习时间戳 2026-11-27 16:52:58 EST, pre-stamp sha256 da2ced8f…). Base commit b1cee2a (the version the guideline checked); this plan and the runner are committed on top of it.
+Guideline: `docs/experiment-guideline/CTKV_Accuracy_Plus7_Experiment_Guideline.md` (learned at 2026-11-27 16:52:58 EST, pre-stamp sha256 da2ced8f…). Base commit b1cee2a (the version the guideline checked); this plan and the runner are committed on top of it.
 
 **Written before any test score of a new method existed.** The only runs so far are scratch debug runs with `timing_only` jobs (no test question is loaded) on financial_phrasebank and qasc, used to exercise the code and to measure step times.
 
@@ -71,7 +71,7 @@ The original-loss trajectories are rerun (not taken from the archive), because c
 
 ## Smoke gate
 
-Smoke jobs (part of the panel): financial_phrasebank and ai2_arc, seed 1000, arm D, both trajectories. `context-tuning/round2_check.py` must pass before the panel starts; accuracy never decides. It checks:
+Smoke jobs (part of the panel): financial_phrasebank and ai2_arc, seed 1000, arm D, both trajectories. `experiments/ctkv_accuracy_round2/round2_check.py` must pass before the panel starts; accuracy never decides. It checks:
 
 - calibration unit tests (λ = 0 unchanged, C_t = C_0 gives zero shift, hand-made sign test);
 - L_rank finite, rank-only gradient non-zero on the KV tensors, model weights without gradient;
@@ -92,7 +92,7 @@ Appended to `results/ctkv_stage2/queue/bench.txt` (serial, GPU alone), in this o
 3. `r2_D_orig`, `r2_D_rank`, `r2_A_orig` (the four D groups and A200 first)
 4. `r2_A_rank`
 
-Runner: `context-tuning/round2_nlplr.py`; jobs: `round2_jobs.py`; calibration: `round2_cal.py`. Each job writes a `.tmp` file, validates it and renames atomically; a restart skips finished jobs. Resume command: rerun the same queue line.
+Runner: `experiments/ctkv_accuracy_round2/round2_nlplr.py`; jobs: `round2_jobs.py`; calibration: `round2_cal.py`. Each job writes a `.tmp` file, validates it and renames atomically; a restart skips finished jobs. Resume command: rerun the same queue line.
 
 ## Follow-up trigger (guideline §6)
 
@@ -101,7 +101,7 @@ Runner: `context-tuning/round2_nlplr.py`; jobs: `round2_jobs.py`; calibration: `
 
 ### Dual-cache specification (added 2026-11-27 17:15 EST, while the first D original-loss jobs were running and before any main-table result was read)
 
-Implemented in `context-tuning/round2_dual_jobs.py`; it is run only if the trigger above fires.
+Implemented in `experiments/ctkv_accuracy_round2/round2_dual_jobs.py`; it is run only if the trigger above fires.
 
 - **Pool:** the Stage 1 training pool of the task (`study_nlplr_jobs.pool`, 69–80 labelled examples, no test overlap). TF-IDF is sklearn `TfidfVectorizer` with defaults, fitted on the pool inputs only.
 - **G:** the Stage 1 arm-D demonstrations (the existing D ranking trajectory).

@@ -1,10 +1,13 @@
-# CT-KV Stage 1 + 2 + 3 全量端到端实验
+<!-- Learned-at timestamp: 2026-12-17 10:43:16 EST (pre-stamp sha256 bc69bdf1bd16592d24031d388dcb33b9c67fc0bffe1aebbd3021aa43f9b80309; origin/main 0079098; previous version 7a243e6 learned at 2026-12-16 19:41:26 EST) -->
 
-给本地 AI 的任务是完成 **BBH 全部 27 个配置和 NLP-LR 全部 21 个已纳入报告的任务**，逐任务及分 benchmark 输出准确率、缓存大小、准备时间和测试时间。不要停在 Boolean 或 pilot。原始输入固定在 `e540d188b9fa2370bc9f695ecf6a049971acf357`。本文件是实验计划，尚无全量组合的实测结果。
+> Note (2026-12-17): the runner that section 1 points to (`context-tuning/scripts/stage123/run.py`, commit `0079098`) was removed from the repository without being run. The results were produced by the implementation in `experiments/ctkv_stage123_end_to_end/` and are in `results/ctkv_stage123_end_to_end/`.
+# CT-KV Stage 1 + 2 + 3 Full End-to-End Experiment
 
-## 1. 直接执行
+The task for the local AI is to complete **all 27 BBH configurations and all 21 NLP-LR tasks included in the report**, and to output accuracy, cache size, ready time and test time per task and per benchmark. Do not stop at Boolean or the pilot. The raw inputs are pinned at `e540d188b9fa2370bc9f695ecf6a049971acf357`. This file is an experiment plan; there are no measured results for the full combination yet.
 
-在仓库根目录拉取 `main` 后，用原实验的 Linux 环境运行 [run.py](../../context-tuning/scripts/stage123/run.py)。**全量入口是 `all`**，会自动先跑 smoke、再覆盖全部任务的第一个 seed，最后补齐其余种子并生成报告。
+## 1. Run directly
+
+After pulling `main` in the repository root, run [run.py](../../context-tuning/scripts/stage123/run.py) in the Linux environment of the original experiments. **The full-run entry point is `all`**: it automatically runs smoke first, then covers the first seed of every task, and finally fills in the remaining seeds and generates the report.
 
 ```bash
 git pull --ff-only
@@ -12,45 +15,45 @@ python context-tuning/scripts/stage123/run.py plan
 CUDA_VISIBLE_DEVICES=0 python context-tuning/scripts/stage123/run.py all
 ```
 
-- `plan` 只需 Python 3.10+、NumPy、SciPy 和 scikit-learn。它重放原始示例选择并检查冻结的题号、示例顺序与五组规模，不加载 GPU 模型。
-- `all` 还需要支持 BF16 的 CUDA 设备、匹配硬件的 PyTorch、Transformers 4.47.1、Accelerate 及下文的本地数据。脚本仅读取本地权重。若缓存未自动命中，把 `BBH_SNAPSHOT` 和 `GPT2_SNAPSHOT` 设为各自 Hugging Face snapshot 的绝对目录，BBH 目录名必须是下文的 revision。NLP-LR 需要 `context-tuning/metaicl-data/data/<task>/<task>_16_87_test.jsonl`。若缺失，在 `context-tuning/` 目录运行 `hf download allenai/metaicl-data --repo-type dataset --local-dir metaicl-data`。
-- 可用 `smoke`、`first` 分别停在四项预检或全任务首个 seed。两套环境分开时分别追加 `--suite bbh` 和 `--suite nlplr`，跑完后在同一输出目录运行 `python context-tuning/scripts/stage123/run.py report` 重建总表。完整 `all` 已包含汇总。全量运行或汇总缺项会返回非零退出码。
-- 默认输出到 `results/ctkv_stage123/`。独占同一块 GPU 串行计时。每条轨迹原子写入。中断或修复环境后重复原命令即可续跑。脚本会核对已完成的轨迹。更换代码、输入或硬件时，使用新的 `--out` 目录，分开保留各轮结果。不要覆盖历史实验。
-- 先看 `REPORT.md`，再看 `bbh/` 和 `nlplr/` 下的 `coverage.json`、`failures.json`、`per_seed.csv`、`per_task.csv`、`summary.csv` 和 `paired.csv`。原始记录在 `raw/`，计划与环境保存在 `plan.json` 和 `environment.json`。只有同一任务同一 seed 五行齐全才进入对比。两套都标为 Complete 后才能引用为全量结果。
+- `plan` needs only Python 3.10+, NumPy, SciPy and scikit-learn. It replays the original demonstration selection and checks the frozen test IDs, the demonstration order and the sizes of the five arms; it does not load a GPU model.
+- `all` additionally needs a CUDA device that supports BF16, a PyTorch build that matches the hardware, Transformers 4.47.1, Accelerate, and the local data described below. The script reads local weights only. If the cache is not hit automatically, set `BBH_SNAPSHOT` and `GPT2_SNAPSHOT` to the absolute directory of the respective Hugging Face snapshot; the BBH directory name must be the revision given below. NLP-LR needs `context-tuning/metaicl-data/data/<task>/<task>_16_87_test.jsonl`. If it is missing, run `hf download allenai/metaicl-data --repo-type dataset --local-dir metaicl-data` in the `context-tuning/` directory.
+- Use `smoke` or `first` to stop after the four smoke runs or after the first seed of all tasks, respectively. When the two suites use separate environments, append `--suite bbh` and `--suite nlplr` respectively, and after they finish run `python context-tuning/scripts/stage123/run.py report` in the same output directory to rebuild the overall table. A complete `all` already includes the aggregation. A full run or an aggregation with missing items returns a non-zero exit code.
+- Output goes to `results/ctkv_stage123/` by default. Use one GPU exclusively and time serially. Each trajectory is written atomically. After an interruption or an environment fix, repeat the original command to resume. The script verifies the completed trajectories. When the code, inputs or hardware change, use a new `--out` directory and keep the results of each round separate. Do not overwrite past experiments.
+- Read `REPORT.md` first, then `coverage.json`, `failures.json`, `per_seed.csv`, `per_task.csv`, `summary.csv` and `paired.csv` under `bbh/` and `nlplr/`. The raw records are in `raw/`; the plan and the environment are saved in `plan.json` and `environment.json`. A task and seed enter the comparison only when all five rows for that task and seed are present. The results may be cited as full-run results only after both suites are marked Complete.
 
-先在 Boolean、Penguins、financial_phrasebank、ai2_arc 各跑 seed 1000 的五行。随后先覆盖两套 benchmark 所有任务的第一个 seed，再补齐其余种子。短跑仅检查对齐、计时与显存，不按准确率挑选方法。某任务失败要保留原因，继续独立任务并重试。未补齐不得称为全量。
+First run the five rows for seed 1000 on each of Boolean, Penguins, financial_phrasebank and ai2_arc. Then first cover the first seed of every task in both benchmarks, and after that fill in the remaining seeds. The short runs only check alignment, timing and GPU memory; do not pick a method by accuracy from them. When a task fails, keep the reason, continue with the independent tasks, and retry. Until everything is filled in, do not call it a full run.
 
-## 2. 固定五组对照
+## 2. The five fixed arms
 
-| 组名 | 示范选择 | 实际保留的 demo KV | BBH 更新步 | NLP-LR 更新步 |
+| Arm | Demonstration selection | Demo KV actually kept | BBH update steps | NLP-LR update steps |
 |---|---|---:|---:|---:|
-| baseline | A 随机 | 100% | 16 | 200 |
-| s1 | D 代表性筛选 | 100% | 16 | 200 |
+| baseline | A random | 100% | 16 | 200 |
+| s1 | D representativeness selection | 100% | 16 | 200 |
 | s12 | D | 50% | 16 | 200 |
 | s13 | D | 100% | 8 | 50 |
 | **s123** | **D** | **50%** | **8** | **50** |
 
-主比较固定为 **s123 − baseline**。再报 s1−baseline、s12−s1、s13−s1、s123−s12、s123−s13。最后两项分别隔离压缩后的少步更新和少步更新下的压缩效果。五组不能单独识别所有三阶交互。所有组都更新 K 和 V，使用原始 answer loss。
+The main comparison is fixed as **s123 − baseline**. Also report s1−baseline, s12−s1, s13−s1, s123−s12 and s123−s13. The last two isolate, respectively, the effect of fewer update steps after compression and the effect of compression under fewer update steps. The five arms alone cannot identify every interaction among the three stages. All arms update both K and V and use the original answer loss.
 
-每个 task × seed 只训练三条轨迹。A 全缓存读终点，D 全缓存、D 剪枝分别读中间和终点。保持 16/200 步余弦学习率计划，在第 8/50 次 optimizer.step 后复制独立快照，继续到终点。不要缩短 scheduler 或把 half-delta 当作 8 步。快照、评测不得改变训练 RNG、缓存或模型状态。三个训练顺序随 seed 轮换。
+Each task × seed trains only three trajectories. The A full-cache trajectory is read at the endpoint; the D full-cache and D pruned trajectories are each read at the midpoint and at the endpoint. Keep the 16/200-step cosine learning-rate schedule, copy an independent snapshot after the 8th/50th optimizer.step, and continue to the endpoint. Do not shorten the scheduler or treat half-delta as 8 steps. Taking snapshots and evaluating must not change the training RNG, the cache or the model state. The order of the three training runs rotates with the seed.
 
-## 3. 数据与实现
+## 3. Data and implementation
 
-- **BBH** 用 Llama 3 8B Instruct，revision `8afb486c1db24fe5011ec46dfbe5b5dccdb575c2`，BF16、SDPA。使用 [27 个任务文件](../../results/ctkv_bbh27_head_selection/data/bbh) 和 [kit manifest](../../results/ctkv_bbh_k_only_half_delta_quick/kit/data/manifest.json) 的 50 条 support、原始 test_ids、prompt、生成上限和评分器。不要给每个任务强凑 200 题。每轮共 5,157 题。27 个配置均跑 1000–1002，Boolean 单独补至 1019。每个任务 10-shot。汇总时每个配置等权，另外保留 Boolean 20-seed 结果。
-- **NLP-LR** 用 GPT-2 Large，12 个分类、9 个选择题任务，每个 16-shot、种子 1000–1009。复用 [冻结任务](../../results/ctkv_refinement/nlplr_jobs.jsonl) 和 [共同题号](../../results/ctkv_refinement/common_test_ids.json)，共 10,096 题。保持 1,024 token 限制和既有有效示例过滤。按最低候选答案平均 token NLL 判分。每任务报告 accuracy，分类另报 macro-F1。沿用 [环境及数据准备](../../context-tuning/README.md)。
-- **Stage 1** 按 [refine.py](../../context-tuning/refinement/refine.py) 的 Selector，A 走原随机抽样及展示顺序，D 在 32 组候选里匹配 support pool。Boolean 和 NLP-LR 核对 [原示例及顺序](../../results/ctkv_refinement/selection.jsonl)。其余 BBH 用同一算法扩展。固定真假、是非或有效性标签用 classification，局部选项字母、数字和生成序列按单组 open 处理。禁止从测试题选示例。
-- **Stage 2** 在完整 prefill 后、第一次更新前做一次 answer_attention 物理剪枝。预测每条 demo 答案时屏蔽自身，在层、头、答案预测位置取均值，各 demo 等权。全局保留得分最高的 max(1, floor(0.5 × N)) 个 demo 位置，平分按原顺序，保留所有指令。所有层 K/V 同一索引并按原序紧凑存储。同步裁剪 owner，leave-one-out 仍遮住整条示例。后续 position_ids 从原始前缀长度开始。不能只 mask 或减少整条示例。
-- **BBH 实现** 复用 [kit 的 fit 和 decode](../../results/ctkv_bbh_k_only_half_delta_quick/kit/bbh_eval/ctkv.py) 及 [27 配置数据适配](../../results/ctkv_bbh27_head_selection/bbh27_run.py)。用 full/1.0 或 answer_attention/0.5，train_scope=kv，microbatch=2，Adam，dropout 0.10，optimizer seed 0，lr 0.001，clip 1。原 kit 的 worker.load_inputs 只接受两项，完整 27 项用 manifest 的 spec 和 benchmark_rows 读入。
-- **NLP-LR 实现** 复用 [Stage 3 训练](../../context-tuning/stage3_nlplr.py) 和 [Stage 2 的 answer_attention](../../context-tuning/stage2_nlplr.py)。对每层 K/V 沿 token 维 index_select，重新计算压缩后的 demo 起始边界，但在训练和评测保留原 position offset。AdamW、weight decay 0、lr 0.001、clip 1、full batch、dropout 0.05、optimizer seed 0。用原始完整前缀长度确定有效训练样本及共同题号，避免剪枝额外引入样本。
+- **BBH** uses Llama 3 8B Instruct, revision `8afb486c1db24fe5011ec46dfbe5b5dccdb575c2`, BF16, SDPA. Use the [27 task files](../../results/ctkv_bbh27_head_selection/data/bbh) and, from the [kit manifest](../../experiments/bbh_kit/data/manifest.json), the 50 support examples, the original test_ids, the prompts, the generation limits and the scorers. Do not pad every task to 200 questions. Each round has 5,157 questions in total. All 27 configurations run seeds 1000–1002; Boolean alone is extended to 1019. Every task is 10-shot. In the aggregate every configuration has equal weight, and the Boolean 20-seed result is kept in addition.
+- **NLP-LR** uses GPT-2 Large, with 12 classification tasks and 9 multiple-choice tasks, each 16-shot, seeds 1000–1009. Reuse the [frozen tasks](../../results/ctkv_refinement/nlplr_jobs.jsonl) and the [common test IDs](../../results/ctkv_refinement/common_test_ids.json), 10,096 questions in total. Keep the 1,024-token limit and the existing valid-demonstration filter. Score by the candidate answer with the lowest mean token NLL. Report accuracy for every task, and macro-F1 in addition for classification. Follow the existing [environment and data preparation](../../context-tuning/README.md).
+- **Stage 1** follows the Selector in [refine.py](../../experiments/ctkv_refinement/refine.py): A uses the original random sampling and presentation order, and D matches the support pool among 32 candidate sets. For Boolean and NLP-LR, check against the [original demonstrations and their order](../../results/ctkv_refinement/selection.jsonl). Extend the other BBH tasks with the same algorithm. Fixed true/false, yes/no or validity labels use classification; local option letters, numbers and generated sequences are handled as a single open group. Do not select demonstrations from the test questions.
+- **Stage 2** performs one answer_attention physical pruning after the complete prefill and before the first update. When predicting the answer of each demo, mask the demo itself; average over layers, heads and answer-prediction positions, with every demo weighted equally. Globally keep the max(1, floor(0.5 × N)) highest-scoring demo positions, break ties by the original order, and keep all instructions. The K/V of all layers use the same indices and are stored compactly in the original order. Trim owner in step; leave-one-out still masks the whole demonstration. Subsequent position_ids start from the original prefix length. Masking alone, or removing whole demonstrations, is not allowed.
+- **BBH implementation** reuses the [kit's fit and decode](../../experiments/bbh_kit/bbh_eval/ctkv.py) and the [27-configuration data adapter](../../experiments/ctkv_bbh27_head_selection/bbh27_run.py). Use full/1.0 or answer_attention/0.5, train_scope=kv, microbatch=2, Adam, dropout 0.10, optimizer seed 0, lr 0.001, clip 1. The worker.load_inputs of the original kit accepts only two items; read the full 27 items through the manifest's spec and benchmark_rows.
+- **NLP-LR implementation** reuses the [Stage 3 training](../../experiments/ctkv_stage3_round1/stage3_nlplr.py) and the [Stage 2 answer_attention](../../experiments/ctkv_stage2/stage2_nlplr.py). Apply index_select along the token dimension to the K/V of every layer and recompute the demo start boundaries after compression, but keep the original position offset in training and evaluation. AdamW, weight decay 0, lr 0.001, clip 1, full batch, dropout 0.05, optimizer seed 0. Determine the valid training examples and the common test IDs from the original full prefix length, so that pruning does not bring in extra examples.
 
-## 4. 计时与验收
+## 4. Timing and acceptance
 
-1. 预热后在计时边界同步 CUDA。记录从 support 选择到可用缓存的 ready_s = 示例选择 + 示例编码 + prefill + 剪枝打分与搬移 + 更新。另报 adapt_s（从 prefill 开始）、eval_s（相同已编码测试题）和 ready_s + eval_s。排除加载模型、调试、快照及中间评测。不能直接把步数比写成加速比。
-2. cache_mib 按可复用 K 和 V 张量的实际字节数除以 2^20。指令保留，实际存储降幅未必 50%。训练峰值显存单列。每条记录保存示例 ID、题号、答案、预测、正确性、训练步、保留位置、硬件和各项开销。
-3. 验证同一 task/seed 五组的题号和 gold 完全一致，D 各组示例顺序完全一致，物理压缩后的 KV 长度正确且非空，训练无 NaN。预期 BBH 294 条轨迹、490 个端点、94,355 条预测，NLP-LR 630 条轨迹、1,050 个端点、504,800 条预测。共 **924 条轨迹、1,540 个端点、599,155 条预测**，不含预热。
-4. 准确率先按 seed 平均再按任务等权。时间和大小逐任务报中位数，配对节省率 = 1 − 新/旧，配对加速比 = 旧/新。每个任务内同时重采样 seed 和共同题号 5,000 次，共用各方法抽样索引，报配对差值 95% 区间。系统指标按 seed 配对。两套 benchmark 分开汇总。区间跨零时说明不确定性，不能用不同配置各自最好的数字拼接三项提升。
+1. After warm-up, synchronise CUDA at the timing boundaries. Record ready_s, from support selection to a usable cache: ready_s = demonstration selection + demonstration encoding + prefill + pruning scoring and moving + updates. Also report adapt_s (starting from prefill), eval_s (on the same already-encoded test questions) and ready_s + eval_s. Exclude model loading, debugging, snapshots and intermediate evaluation. Do not write the ratio of step counts directly as a speedup.
+2. cache_mib is the actual number of bytes of the reusable K and V tensors divided by 2^20. Because the instructions are kept, the actual storage reduction is not necessarily 50%. Report peak training GPU memory in a separate column. Every record saves the demonstration IDs, test IDs, answers, predictions, correctness, training steps, kept positions, hardware and each cost item.
+3. Verify that the test IDs and gold answers of the five arms of the same task/seed are exactly identical, that the demonstration order of all D arms is exactly identical, that the KV length after physical compression is correct and non-empty, and that training has no NaN. Expected: BBH 294 trajectories, 490 endpoints, 94,355 predictions; NLP-LR 630 trajectories, 1,050 endpoints, 504,800 predictions. In total **924 trajectories, 1,540 endpoints, 599,155 predictions**, excluding warm-up.
+4. Average accuracy over seeds first, then weight tasks equally. Report time and size as per-task medians, with paired saving rate = 1 − new/old and paired speedup = old/new. Within each task, resample seeds and common test IDs together 5,000 times, sharing the sampled indices across methods, and report the 95% interval of the paired difference. System metrics are paired by seed. Aggregate the two benchmarks separately. When an interval crosses zero, state the uncertainty; do not stitch the three improvements together from the best numbers of different configurations.
 
-## 5. 给报告的交付
+## 5. Deliverables for the report
 
-输出逐 seed、逐任务、逐 benchmark 的 CSV、配对差值与区间、覆盖检查、失败清单和 REPORT.md。报告首页放两张五行表，附每个任务的 baseline 与 s123 对照、改对/改错数、存储降幅、适应及准备加速比。正文分别回答准确率是否提升、缓存是否实际缩小、计入选择和剪枝后是否仍更快。保留负结果和任务间差异。历史分数仅用于排错，所有主结果必须来自本轮同一环境的测量。
+Output per-seed, per-task and per-benchmark CSVs, the paired differences and intervals, the coverage check, the failure list and REPORT.md. Put two five-row tables on the first page of the report, together with, for every task, the baseline versus s123 comparison, the fixed / broken counts, the storage reduction, and the adaptation and ready speedups. In the body, answer separately whether accuracy improves, whether the cache actually shrinks, and whether it is still faster once selection and pruning are counted. Keep negative results and the differences between tasks. Past scores are for debugging only; all main results must come from measurements in the same environment in this round.
 

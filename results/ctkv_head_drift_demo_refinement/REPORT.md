@@ -1,8 +1,8 @@
 # Selecting demonstrations with the KV heads that move most during CT-KV: pilot report
 
-Guideline: `docs/experiment_guideline/ctkv_head_drift_demo_refinement.md`. Run 2026-11-30, Llama-3-8B-Instruct (revision in each run's `env`), one RTX 5090. Code at repository commit 1a6acfe plus `drift_run.py` and `drift_analyze.py` in this directory. Full tables: `REPORT_results.md`.
+Guideline: `docs/experiment_guideline/ctkv_head_drift_demo_refinement.md`. Run 2026-11-30, Llama-3-8B-Instruct (revision in each run's `env`), one RTX 5090. Code at repository commit 1a6acfe plus `drift_run.py` and `drift_analyze.py`, now in `experiments/ctkv_head_drift_demo_refinement/`. Full tables: `REPORT_results.md`.
 
-Commands (from this directory, `HF_HUB_OFFLINE=1`): `python -u drift_run.py smoke` (Boolean seed 0, outputs reused), `python -u drift_run.py run`, `python drift_analyze.py`.
+Commands (from the repository root, `HF_HUB_OFFLINE=1`, scripts in `experiments/ctkv_head_drift_demo_refinement/`): `python -u drift_run.py smoke` (Boolean seed 0, outputs reused), `python -u drift_run.py run`, `python drift_analyze.py`.
 
 ## Result
 

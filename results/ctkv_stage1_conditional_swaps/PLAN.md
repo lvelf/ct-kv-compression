@@ -1,6 +1,6 @@
 # Stage 1 conditional swaps: replacing one demonstration by model feedback — plan
 
-Guideline: `docs/experiment_guideline/CTKV_Stage1_Conditional_Demonstration_Refinement.md` (学习时间戳 2026-11-28 09:20:23 EST, pre-stamp sha256 `da6be11b…3136b0`). Reference snapshot of code and results: `93dfb912`. Implementation commit: recorded in the first commit that contains this file.
+Guideline: `docs/experiment_guideline/CTKV_Stage1_Conditional_Demonstration_Refinement.md` (learned at 2026-11-28 09:20:23 EST, pre-stamp sha256 `da6be11b…3136b0`). Reference snapshot of code and results: `93dfb912`. Implementation commit: recorded in the first commit that contains this file.
 
 Written 2026-11-28, after the smoke gate and while the first pilot jobs were running. **No pilot score had been read when the rules below were fixed.** Only Stage 1 changes: dense attention, the original CT-KV loss, optimizer, schedule and evaluator are unchanged.
 
@@ -10,12 +10,12 @@ Written 2026-11-28, after the smoke gate and while the first pilot jobs were run
 - Main comparisons, all at the same number of candidates and endpoint evaluations: **G − R**, **G − D50**, **G − A200**. M − R and G − M locate the source of any gain.
 - Also `(G50 − D50) − (G0 − D0)` on the selected group, to separate a better ICL starting point from a larger update gain.
 
-## Frozen data (`splits.json`, `groups.jsonl`, `candidates.jsonl`; built by `context-tuning/swap_plan.py`)
+## Frozen data (`splits.json`, `groups.jsonl`, `candidates.jsonl`; built by `experiments/ctkv_stage1_conditional_swaps/swap_plan.py`)
 
 - **Pool:** the Stage 1 support pool of each task (union of the five MetaICL 16-shot train files minus test overlaps), de-duplicated again by normalised input and against the normalised test inputs. 69–80 examples per task.
 - **Split (seed 20261128, shared by all demonstration seeds):** Q and V get `min(12, floor(0.20 × N))` = 12 examples each; P is the rest (45–56). Fixed-label tasks are stratified by pool class shares, with every class kept in P. Multiple choice is split by question.
 - **Roles:** P supplies demonstrations and the selector's feature statistics. Q gives per-question feedback. V picks the final group. T (the MetaICL test file) is used only after every arm's group is locked.
-- **A and D are regenerated from P** with the existing generic selector (`refinement/refine.py`, 32 candidates), seeds 1000–1009, 16 shots.
+- **A and D are regenerated from P** with the existing generic selector (`experiments/ctkv_refinement/refine.py`, 32 candidates), seeds 1000–1009, 16 shots.
 - **Labels used:** every arm deploys 16 labelled demonstrations. A and D use P only. R, M and G also use the 12 Q and 12 V labels. This is the "choose k from a labelled pool plus labelled development questions" setting. The strict "only k labels in total" setting has no development questions; for it, only the historical A/D results apply (A200 54.52, D50 55.78 in round 2).
 - **Source grouping:** MetaICL has no source IDs, so same-source rewrites can only be detected by the normalised-input hash.
 - **T is the historical test panel**, which has been evaluated many times. Results are a new comparison on that panel; generalisation to new tasks is not confirmed here.
@@ -69,7 +69,7 @@ Written 2026-11-28, after the smoke gate and while the first pilot jobs were run
 
 ## Queue
 
-`results/ctkv_stage1_conditional_swaps/queue/plan.txt`, run by `context-tuning/scripts/study_queue.py` (serial, GPU alone, retries, restart skips finished jobs). Runner: `swap_nlplr.py`. Selection and gate: `swap_select.py`. Analysis: `swap_analyze.py`.
+`results/ctkv_stage1_conditional_swaps/queue/plan.txt`, run by `experiments/shared/study_queue.py` (serial, GPU alone, retries, restart skips finished jobs). Runner: `swap_nlplr.py`. Selection and gate: `swap_select.py`. Analysis: `swap_analyze.py`.
 
 ## Pilot decision (2026-11-28 09:44 EST; `PILOT_results.md`, `pilot.json`, `pilot_decision.json`)
 

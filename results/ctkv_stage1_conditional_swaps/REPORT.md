@@ -160,4 +160,4 @@ Every legal plan of all 210 units was adapted to step 50 and scored on V, so the
 - `scores_dev.jsonl`, `locked_selections.jsonl`, `test_ids.json`, `jobs_test.jsonl`
 - `predictions_test.jsonl.gz`, `conditions.csv`, `contrasts.csv`, `per_task.csv`, `stability.csv`, `selection_summary.csv`, `timing.csv`, `coverage.csv`, `REPORT_results.md`
 - `bbh/` (splits, groups, candidates, pilot, locked selections, results)
-- Code: `context-tuning/swap_plan.py`, `swap_nlplr.py`, `swap_check.py`, `swap_select.py`, `swap_panel.py`, `swap_analyze.py`, `swap_bbh.py`
+- Code: `experiments/ctkv_stage1_conditional_swaps/swap_plan.py`, `swap_nlplr.py`, `swap_check.py`, `swap_select.py`, `swap_panel.py`, `swap_analyze.py`, `swap_bbh.py`

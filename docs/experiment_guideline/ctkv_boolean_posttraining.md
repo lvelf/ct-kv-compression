@@ -1,3 +1,4 @@
+<!-- Learned-at timestamp: 2026-12-01 12:22:34 EST (pre-stamp sha256 4f087c42669d2e092a8ce343fc512f558bd8a3b98323e3193023ab31d4972be3) -->
 # Post-training a CT-KV cache from verified Boolean corrections
 
 ## Local training handoff
@@ -7,27 +8,27 @@ Implement and run a correction-SFT pilot on BBH `boolean_expressions`. Each ten-
 The repository already contains the data, CT-KV baseline, loss kernel and direct-answer evaluator. The new work is the synthetic exercise generator, trace verifier, rollout sampler and round loop. Put the new runner and results in `results/ctkv_boolean_posttraining/`. Reuse the existing local BBH environment and pinned model snapshot. From the repository root, the existing GPU check is:
 
 ```bash
-python results/ctkv_p2d_pilot/kit/runtime.py gpu
+python experiments/bbh_kit/runtime.py gpu
 ```
 
-Implement the following CLI as `results/ctkv_boolean_posttraining/run.py`. These commands describe the new runner interface. Once implemented, execute them in order:
+Implement the following CLI as `experiments/ctkv_boolean_posttraining/run.py`. These commands describe the new runner interface. Once implemented, execute them in order:
 
 ```bash
 export HF_HUB_OFFLINE=1
-python results/ctkv_boolean_posttraining/run.py plan
-python results/ctkv_boolean_posttraining/run.py smoke --seed 0
-python results/ctkv_boolean_posttraining/run.py train --seeds 0 1 2
-python results/ctkv_boolean_posttraining/run.py evaluate --seeds 0 1 2
-python results/ctkv_boolean_posttraining/run.py report
+python experiments/ctkv_boolean_posttraining/run.py plan
+python experiments/ctkv_boolean_posttraining/run.py smoke --seed 0
+python experiments/ctkv_boolean_posttraining/run.py train --seeds 0 1 2
+python experiments/ctkv_boolean_posttraining/run.py evaluate --seeds 0 1 2
+python experiments/ctkv_boolean_posttraining/run.py report
 ```
 
 `plan` runs the CPU generator/verifier tests and writes the exercise pools and split hashes. `smoke` uses isolated outputs, one round and synthetic evaluation items. `train` fits and checkpoints all arms. `evaluate` reads their frozen endpoint caches and scores the fixed test questions. If running on the repository's existing newer CUDA environment, record its actual versions and use the smoke checks below to establish compatibility.
 
 ## Inputs and reusable code
 
-- Pin `meta-llama/Meta-Llama-3-8B-Instruct` at `8afb486c1db24fe5011ec46dfbe5b5dccdb575c2`, frozen in BF16 with dense attention. [Existing model loader and fingerprint](../../results/ctkv_p2d_pilot/p2d_lib.py)
-- Use `task_data("boolean_expressions")` and `historical[seed]` from the BBH-27 loader. Seeds 0, 1 and 2 each supply ten original demos in stored order. All three seeds use the same 200 test IDs in manifest order. Manifest Git blob: `4affbaea60351fcc6851d4648789c76f088a06f1`. Only the ten demos per seed supply benchmark labels during adaptation. The exercise generator/verifier supplies **additional symbolic supervision** to A/B/C. [Split loader](../../results/ctkv_bbh27_head_selection/bbh27_run.py) · [Manifest](../../results/ctkv_p2d_pilot/kit/data/manifest.json)
-- Build the instruction and ten demos with `encode_instruction` and `encode_example`. Get the initial full cache with `ctkv.fit(..., method="full", budget=1.0, steps=0)`. For each arm, start from an independent detached clone of the exact same `Prefix.layers` and preserve `Prefix.original_length` for RoPE. Each layer's K and V have shape `[1, native_kv_heads, prefix_positions, head_dim]`. [Cache, training kernel and decode](../../results/ctkv_p2d_pilot/kit/bbh_eval/ctkv.py) · [Prompt encoder and strict scorer](../../results/ctkv_p2d_pilot/kit/bbh_eval/run_llama_icl.py)
+- Pin `meta-llama/Meta-Llama-3-8B-Instruct` at `8afb486c1db24fe5011ec46dfbe5b5dccdb575c2`, frozen in BF16 with dense attention. [Existing model loader and fingerprint](../../experiments/ctkv_p2d_pilot/p2d_lib.py)
+- Use `task_data("boolean_expressions")` and `historical[seed]` from the BBH-27 loader. Seeds 0, 1 and 2 each supply ten original demos in stored order. All three seeds use the same 200 test IDs in manifest order. Manifest Git blob: `4affbaea60351fcc6851d4648789c76f088a06f1`. Only the ten demos per seed supply benchmark labels during adaptation. The exercise generator/verifier supplies **additional symbolic supervision** to A/B/C. [Split loader](../../experiments/ctkv_bbh27_head_selection/bbh27_run.py) · [Manifest](../../experiments/bbh_kit/data/manifest.json)
+- Build the instruction and ten demos with `encode_instruction` and `encode_example`. Get the initial full cache with `ctkv.fit(..., method="full", budget=1.0, steps=0)`. For each arm, start from an independent detached clone of the exact same `Prefix.layers` and preserve `Prefix.original_length` for RoPE. Each layer's K and V have shape `[1, native_kv_heads, prefix_positions, head_dim]`. [Cache, training kernel and decode](../../experiments/bbh_kit/bbh_eval/ctkv.py) · [Prompt encoder and strict scorer](../../experiments/bbh_kit/bbh_eval/run_llama_icl.py)
 
 ## Arms and fixed budget
 

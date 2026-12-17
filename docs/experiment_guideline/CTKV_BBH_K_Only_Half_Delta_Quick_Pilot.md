@@ -1,35 +1,36 @@
-# BBH Boolean 快速验证：固定 V、只更新 K，再应用 half-delta
+<!-- Learned-at timestamp: 2026-11-28 16:54:44 EST (pre-stamp sha256 6727a9a87c2507e705de30576c937736b2e29e8d5828e4be132231d9741c3d26) -->
+# BBH Boolean quick validation: fix V, update only K, then apply half-delta
 
-**本地 AI 执行顺序**：先跑 `plan → first`。第一条轨迹结束就汇报 Ryan seed 0 的结果，三条结束后给出配对差值。接着自动跑 `cross → controls`，比较相同随机种子上的随机示例与 refined 示例。把 `all20` 留给扩大验证。输出写入本地 results 目录。本轮主指标是准确率，差值以百分点（pp）计。
+**Local AI execution order**: Run `plan → first` first. As soon as the first trajectory finishes, report the result for Ryan seed 0; after all three finish, give the paired differences. Then automatically run `cross → controls` and compare random demonstrations against refined demonstrations on the same random seeds. Leave `all20` for the expanded validation. Write outputs to the local results directory. The primary metric for this round is accuracy, and differences are measured in percentage points (pp).
 
-## 要检验的假设
+## Hypothesis to test
 
-Ryan 固定 V、更新 K，可能已经保留了 ICL 的预测质量。我们的 BBH Stage 3 策略是在第 16 步结束后把 cache 的更新幅度缩小一半。之前这项策略作用于**同时更新 K 和 V** 的轨迹。现在要问，在只更新 K 的轨迹上，缩小 K 的位移是否还有独立收益，以及 Stage 1 的示例选择能否进一步提高准确率。
+Ryan's approach of fixing V and updating K may already preserve the prediction quality of ICL. Our BBH Stage 3 strategy is to halve the magnitude of the cache update after step 16 finishes. Previously this strategy was applied to trajectories that **update both K and V**. The question now is whether, on trajectories that update only K, shrinking the K displacement still has an independent benefit, and whether Stage 1 demonstration selection can raise accuracy further.
 
-每条 K-only 轨迹从同一份初始 cache 开始，把模型权重和 V 固定，只训练 K。用同一次训练的三个状态在相同的 200 道题上做 greedy 预测：
+Each K-only trajectory starts from the same initial cache, keeps the model weights and V fixed, and trains only K. Use three states from the same training run to make greedy predictions on the same 200 questions:
 
-| 输出 | 用于预测的 cache | 回答的问题 |
+| Output | Cache used for prediction | Question answered |
 |---|---|---|
-| `zero` | 初始 K₀、V₀ | 这组示例的 cached ICL 基线是多少？ |
-| `full` | 第 16 步的 K₁₆、V₀ | Ryan 的原策略得到多少？ |
-| `half` | K₀ + 0.5 × (K₁₆ − K₀)、V₀ | 在 Ryan 的策略上加我们的更新幅度控制，改变了哪些预测？ |
+| `zero` | Initial K₀, V₀ | What is the cached ICL baseline for this set of demonstrations? |
+| `full` | K₁₆ at step 16, V₀ | What does Ryan's original strategy achieve? |
+| `half` | K₀ + 0.5 × (K₁₆ − K₀), V₀ | Which predictions change when our update-magnitude control is added on top of Ryan's strategy? |
 
-系数 0.5 和 16 步预先固定。half 与 full 共享一遍训练；half 需要额外做一次评测。插值在 FP32 计算后转回 cache dtype，逐层检查 V 与初始化值完全一致。对照组按原始 CT-KV 同时训练 K/V，并对两个张量一起做 half-delta。Stage 2 统一使用 dense、保留 100% cache。
+The coefficient 0.5 and the 16 steps are fixed in advance. half and full share one training pass; half needs one additional evaluation. The interpolation is computed in FP32 and then cast back to the cache dtype, and V is checked layer by layer to be exactly identical to its initialization value. The control group trains K/V jointly as in the original CT-KV and applies half-delta to both tensors together. Stage 2 uniformly uses dense and keeps 100% of the cache.
 
-## 队列
+## Queue
 
-| 指令 | 新增训练轨迹 | 示例如下 | 可以报告什么 |
+| Command | New training trajectories | Demonstrations as follows | What can be reported |
 |---|---:|---|---|
-| `first` | 3 | Ryan 原始 10-shot，seeds 0、1、2，保持原顺序 | **直接回答组合有没有收益**：同 seed 的 K-only half 减 K-only full，另报相对 zero 的差值。历史 full 是 87%、86%、85%，均值 86%。 |
-| `cross` | 6 | 我们的 seeds 1000、1001、1002，每个 seed 都跑 A（随机）和 D（refined），K-only | A、D 分别比较 half 和 full。在相同读出策略下比较 D 与 A，隔离示例选择的作用。 |
-| `controls` | 6 | 同样的 A、D 示例、相同顺序与测试题，改为联合训练 K/V | D + K-only half 对比 D + KV half，隔离冻结 V 的作用；对比 A + KV full，得到相对原始 CT-KV 的净收益。 |
-| `all20` | 前三批跑完后再加 68 | 固定的 A、D，seeds 1000–1019 × 两种训练范围 | 在完整面板上报告同题、同 seed 配对的差值及区间。Ryan 的 0–2 单独报告。 |
+| `first` | 3 | Ryan's original 10-shot, seeds 0, 1, 2, keeping the original order | **Directly answers whether the combination has a benefit**: same-seed K-only half minus K-only full, and additionally report the difference relative to zero. The historical full is 87%, 86%, 85%, with a mean of 86%. |
+| `cross` | 6 | Our seeds 1000, 1001, 1002; each seed runs both A (random) and D (refined), K-only | Compare half and full separately for A and for D. Compare D with A under the same readout strategy to isolate the effect of demonstration selection. |
+| `controls` | 6 | The same A and D demonstrations, same order and test questions, changed to joint K/V training | D + K-only half versus D + KV half isolates the effect of freezing V; versus A + KV full, it gives the net gain relative to the original CT-KV. |
+| `all20` | 68 more after the first three batches finish | The fixed A and D, seeds 1000–1019 × two training scopes | On the full panel, report same-question, same-seed paired differences and intervals. Report Ryan's 0–2 separately. |
 
-D 直接复用仓库 `selection.jsonl` 的 Stage 1 结果。该面板的 D 每组是 6 True / 4 False，来自支持池分布与特征匹配。A 也读取同一清单，保持已冻结的抽样与顺序。Ryan 的种子使用他原先的示例与顺序；**86% 专属于 Ryan 原来的三组示例**。不要把它直接从 D 的准确率中相减。
+D directly reuses the Stage 1 results in the repository's `selection.jsonl`. In this panel each D group is 6 True / 4 False, which comes from the support-pool distribution and feature matching. A also reads the same list, keeping the already frozen sampling and order. Ryan's seeds use his original demonstrations and order; **86% is specific to Ryan's original three demonstration groups**. Do not subtract it directly from D's accuracy.
 
-## 在本地执行
+## Run locally
 
-从仓库内运行，使用能跑原 BBH 的 Python/CUDA 环境。模型是 `meta-llama/Meta-Llama-3-8B-Instruct`，版本 `8afb486c1db24fe5011ec46dfbe5b5dccdb575c2`。若缓存不在标准路径，把 `BBH_SNAPSHOT` 指向这个版本的本地 snapshot 目录。以下命令从 Git 对象取出固定版本，不需要切换工作分支。
+Run from inside the repository, using a Python/CUDA environment that can run the original BBH. The model is `meta-llama/Meta-Llama-3-8B-Instruct`, revision `8afb486c1db24fe5011ec46dfbe5b5dccdb575c2`. If the cache is not at the standard path, point `BBH_SNAPSHOT` at the local snapshot directory for this revision. The commands below extract the pinned revisions from Git objects and do not require switching the working branch.
 
 ```bash
 set -euo pipefail
@@ -52,19 +53,19 @@ for phase in first cross controls; do
 done
 ```
 
-首轮每条轨迹都会打印 zero/full/half 三个准确率并原子保存结果，重新运行会跳过已完成轨迹。可随时执行 `python "$run_dir/run_pilot.py" report`。扩展时执行 `python -u "$run_dir/run_pilot.py" all20`。
+In the first round, every trajectory prints the three accuracies zero/full/half and saves its result atomically; rerunning skips trajectories that are already complete. `python "$run_dir/run_pilot.py" report` can be run at any time. To extend, run `python -u "$run_dir/run_pilot.py" all20`.
 
-## 读结果
+## Reading the results
 
-1. **先看 Ryan 的原示例。** 每个 seed 报告 zero、full、half、half − full，以及改对/改错的题数。检查复现的 full 与历史 87/86/85 三个数。若偏差明显，先核查模型 revision、prompt、dtype、demo 顺序和计分，再解释差异。0.5 pp 在一个 seed 上只对应一道题。
-2. **再看收益来自哪里。** D-K-half 减 D-K-full 是 half-delta 的贡献；D-K-half 减 A-K-half 是选例的贡献；D-K-half 减 D-KV-half 是冻结 V 的贡献。D-K-half 减 A-K-full 给出相对 Ryan 策略在我们面板上的提升，D-K-half 减 A-KV-full 给出相对原始 CT-KV 的提升。另报 D-K-half 减 D-zero，检查梯度更新能否超过同一组示例自身的 ICL。
-3. **区分准确率和预测偏置。** 各状态的逐题预测、gold、True 预测数、True/False recall、invalid 数都在 `runs/*.json`。报告准确率的同时列出这些指标。如果 half 更接近 zero 且与 full 的预测几乎相同，写明实际变化题数。可以检查 K 更新很小或 BF16 舍入是否使决策不变，单看准确率不能证明机制。
-4. **先导结果和正式比较分开。** 三个 seed 只报告观察值。20 个 seed 齐全后，脚本对 seed 与共用题目两个维度配对重采样 5,000 次。以 D-K-half 减 A-K-full 为组合相对 Ryan 的主比较，完整披露其他对照；不要按测试题选择最佳 seed、插值系数或状态。该测试面板已使用多轮，即使区间高于零，推广到新任务仍需独立面板。
-5. 本轮“我们的更新策略”采用已经在 BBH 做过的 **Stage 3 half-delta**。它改变最终使用的更新幅度，训练时仍沿用 Ryan 的留一示例、答案 token 损失、10% dropout、Adam、余弦学习率和 16 步。NLP-LR 的 50 步候选排序损失属于另一项实验，首轮维持损失不变，以便解释差值。
+1. **Look at Ryan's original demonstrations first.** For each seed, report zero, full, half, half − full, and the number of questions changed to correct / changed to incorrect. Check the reproduced full against the three historical numbers 87/86/85. If the deviation is noticeable, first verify the model revision, prompt, dtype, demo order and scoring, and only then interpret the difference. On a single seed, 0.5 pp corresponds to just one question.
+2. **Then look at where the gain comes from.** D-K-half minus D-K-full is the contribution of half-delta; D-K-half minus A-K-half is the contribution of demonstration selection; D-K-half minus D-KV-half is the contribution of freezing V. D-K-half minus A-K-full gives the improvement over Ryan's strategy on our panel, and D-K-half minus A-KV-full gives the improvement over the original CT-KV. Additionally report D-K-half minus D-zero, to check whether gradient updates can exceed the ICL of the same set of demonstrations itself.
+3. **Distinguish accuracy from prediction bias.** For each state, the per-question predictions, gold, number of True predictions, True/False recall and invalid count are all in `runs/*.json`. List these metrics alongside the reported accuracy. If half is closer to zero and its predictions are almost identical to those of full, state the actual number of questions that changed. You may check whether a very small K update or BF16 rounding leaves the decisions unchanged; accuracy alone cannot prove the mechanism.
+4. **Keep pilot results separate from the formal comparison.** With three seeds, report only observed values. Once all 20 seeds are complete, the script runs 5,000 paired resamples over the two dimensions of seed and shared questions. Use D-K-half minus A-K-full as the primary comparison of the combination against Ryan, and fully disclose the other control comparisons; do not select the best seed, interpolation coefficient or state based on the test questions. This test panel has already been used for multiple rounds; even if the interval is above zero, generalizing to new tasks still requires an independent panel.
+5. In this round, "our update strategy" is the **Stage 3 half-delta** already run on BBH. It changes the update magnitude that is finally used; training still follows Ryan's leave-one-out demonstrations, answer-token loss, 10% dropout, Adam, cosine learning rate and 16 steps. The 50-step candidate-ranking loss for NLP-LR belongs to a separate experiment; the first round keeps the loss unchanged so that the differences can be interpreted.
 
-来源：[Ryan 的机制实验与 scorer](https://github.com/lvelf/ct-kv-compression/tree/6c630fe56763f7ba449ab3300878a6ee1b616e88/results/bbh_llama3_8b/tuning_mechanisms_2026-11-28) · [冻结的 Stage 1 示例](https://github.com/lvelf/ct-kv-compression/blob/3c62c860e7dc5f1507f5b00e3abb1554d77c4e9d/results/ctkv_refinement/selection.jsonl) · [Stage 3 的 BBH 基线与插值定义](https://github.com/lvelf/ct-kv-compression/blob/3c62c860e7dc5f1507f5b00e3abb1554d77c4e9d/results/ctkv_stage3_round1/REPORT.md)
+Sources: [Ryan's mechanism experiments and scorer](https://github.com/lvelf/ct-kv-compression/tree/6c630fe56763f7ba449ab3300878a6ee1b616e88/results/bbh_llama3_8b/tuning_mechanisms_2026-11-28) · [Frozen Stage 1 demonstrations](https://github.com/lvelf/ct-kv-compression/blob/3c62c860e7dc5f1507f5b00e3abb1554d77c4e9d/results/ctkv_refinement/selection.jsonl) · [Stage 3 BBH baseline and interpolation definition](https://github.com/lvelf/ct-kv-compression/blob/3c62c860e7dc5f1507f5b00e3abb1554d77c4e9d/results/ctkv_stage3_round1/REPORT.md)
 
-## 可执行 runner
+## Executable runner
 
 ```python
 import argparse

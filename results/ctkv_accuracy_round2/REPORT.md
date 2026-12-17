@@ -1,6 +1,6 @@
 # CT-KV accuracy round 2: answer-shift calibration and candidate ranking loss — report
 
-Guideline: `docs/experiment-guideline/CTKV_Accuracy_Plus7_Experiment_Guideline.md` (学习时间戳 2026-11-27 16:52:58 EST). Plan: `PLAN.md` (pre-registered before any new-method score; the trigger evaluation is recorded there).
+Guideline: `docs/experiment-guideline/CTKV_Accuracy_Plus7_Experiment_Guideline.md` (learned at 2026-11-27 16:52:58 EST). Plan: `PLAN.md` (pre-registered before any new-method score; the trigger evaluation is recorded there).
 
 ## The three answers
 

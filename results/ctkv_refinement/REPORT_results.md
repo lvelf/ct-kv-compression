@@ -1,6 +1,6 @@
 # CT-KV generic demonstration refinement · results
 
-Guideline: `docs/experiment-guideline/CTKV_Demonstration_Refinement_Guideline.md` (学习时间戳 2026-11-26 18:13:22 EST). Arms: A random, B class-equal, C pool-ratio quota, D refinement (min feature distance over 32 quota-respecting candidates; first candidate = C, or A without fixed classes). All numbers are accuracy in points on the frozen common test IDs; brackets = 95% paired bootstrap (5,000 draws, seeds × questions).
+Guideline: `docs/experiment-guideline/CTKV_Demonstration_Refinement_Guideline.md` (learned at 2026-11-26 18:13:22 EST). Arms: A random, B class-equal, C pool-ratio quota, D refinement (min feature distance over 32 quota-respecting candidates; first candidate = C, or A without fixed classes). All numbers are accuracy in points on the frozen common test IDs; brackets = 95% paired bootstrap (5,000 draws, seeds × questions).
 
 ## Headline
 

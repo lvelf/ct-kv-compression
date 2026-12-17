@@ -1,6 +1,6 @@
 # Per-head K/V update calibration: pilot report
 
-Guideline: `docs/experiment_guideline/ctkv_per_head_kv_delta_calibration.md`. Run 2026-11-30, Llama-3-8B-Instruct, one RTX 5090. Code: `kvcal_run.py`, `kvcal_analyze.py`. Full tables: `REPORT_results.md`.
+Guideline: `docs/experiment_guideline/ctkv_per_head_kv_delta_calibration.md`. Run 2026-11-30, Llama-3-8B-Instruct, one RTX 5090. Code: `kvcal_run.py`, `kvcal_analyze.py` in `experiments/ctkv_per_head_kv_delta_calibration/`. Full tables: `REPORT_results.md`.
 
 ## Result
 

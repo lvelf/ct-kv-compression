@@ -1,6 +1,6 @@
 # Stage 3 round 1 plan: half-delta KV update and same-trajectory early stopping
 
-Guideline: `docs/experiment-guideline/CTKV_Stage3_Round1_Guideline.md` (学习时间戳 2026-11-27 11:46:22 EST, pre-stamp sha256 d022d505…). Written before any Stage 3 accuracy existed; the only run so far is a debug run of the ai2_arc smoke job written to a scratch directory (not used as a result).
+Guideline: `docs/experiment-guideline/CTKV_Stage3_Round1_Guideline.md` (learned at 2026-11-27 11:46:22 EST, pre-stamp sha256 d022d505…). Written before any Stage 3 accuracy existed; the only run so far is a debug run of the ai2_arc smoke job written to a scratch directory (not used as a result).
 
 ## Pre-registered main comparison
 
@@ -36,9 +36,9 @@ Decision rules (guideline §5):
   - BBH: 20 trajectories.
   - NLP-LR: 210 trajectories (classification 120, multiple choice 90).
 - **Attention path:** production dense throughout (SDPA; Stage 2's `prod`). The Stage 2 sparse wrapper is not installed.
-- **NLP-LR runner:** `context-tuning/stage3_nlplr.py` (main repo commit 469f7c8). It is `study_nlplr.run_job` with the raw loss, plus the five conditions.
-- **BBH runner:** `ctkv_study/stage3.py` in the worktree `/home/nuo/projects/ctkv-accuracy` (commit 9f71620). It is `ctkv_study.runner.run_job` with the raw loss, plus the five conditions.
-- **Job lists:** built by `context-tuning/stage3_jobs.py`. Job IDs are `s3r1_<task>_D_s<seed>` with absolute output paths under `raw_{bbh,nlplr}/`.
+- **NLP-LR runner:** `experiments/ctkv_stage3_round1/stage3_nlplr.py` (main repo commit 469f7c8). It is `study_nlplr.run_job` with the raw loss, plus the five conditions.
+- **BBH runner:** `ctkv_study/stage3.py` in the separate worktree `ctkv-accuracy` (commit 9f71620). It is `ctkv_study.runner.run_job` with the raw loss, plus the five conditions.
+- **Job lists:** built by `experiments/ctkv_stage3_round1/stage3_jobs.py`. Job IDs are `s3r1_<task>_D_s<seed>` with absolute output paths under `raw_{bbh,nlplr}/`.
 - **Mid-trajectory evaluation:** saves and restores the python / numpy / torch CPU / CUDA RNG states and the train flag. For BBH it also asserts that the training generator is untouched. Evaluation runs on expanded copies, so neither C_0 nor the training cache can change (checked with an exact bit-pattern checksum).
 - **Recorded per trajectory:**
   - predictions and correctness for all five conditions;
@@ -50,7 +50,7 @@ Decision rules (guideline §5):
 
 ## Smoke gate
 
-The three smoke jobs are part of the 230: boolean_expressions, financial_phrasebank and ai2_arc at seed 1000. `context-tuning/stage3_check.py` must pass before the full panel starts. It checks:
+The three smoke jobs are part of the 230: boolean_expressions, financial_phrasebank and ai2_arc at seed 1000. `experiments/ctkv_stage3_round1/stage3_check.py` must pass before the full panel starts. It checks:
 
 - the interpolation path at weight 0 and 1 reproduces both endpoints bitwise, with identical predictions;
 - the caches are unchanged by evaluation;

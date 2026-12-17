@@ -1,3 +1,4 @@
+<!-- Learned-at timestamp: 2026-11-30 10:04:31 EST (pre-stamp sha256 8c5781a7f288c944a03d7dcc914361c2aac2b9b92fb410f7e1b04c4f52125bba) -->
 # Calibrating CT-KV updates separately for each head's keys and values
 
 **Question.** After CT-KV learns a prefix from ten demonstrations, can we improve held-out accuracy by retaining different fractions of the key and value updates for each head? The primary comparison is against learning just two fractions, one for all keys and one for all values.
@@ -8,7 +9,7 @@
 
 - Start with BBH Boolean Expressions and Date Understanding, Llama 3 8B Instruct, seeds 0, 1 and 2. Use `historical_demo_ids` in their stored order, the ten disjoint `queries` as labeled calibration examples, and the 200 `test_ids` for evaluation. Check IDs and normalized question texts for overlap. Use the same calibration IDs for all arms of a task. This is a 10-demo **plus 10-calibration-label** method. Plain ICL and plain CT-KV use only the ten demo labels. [Manifest](../../results/ctkv_p2d_pilot/data_manifest.json)
 - Reuse arm A's joint K+V fit, optimizer seed 0, frozen model, dense prefix and 16-step schedule. Save detached copies of the native prefix tensors at steps 0 and 16. Cache fingerprints and prediction logs identify a run but cannot reconstruct the tensors. Reuse verified tensor snapshots if available; otherwise rerun the dense fit once per prompt. All arms below share these endpoints. Each original task needs three fits.
-- In the existing runner, `fit_masked(..., mask=None)` implements the dense trajectory. Use a snapshot callback and keep evaluation separate from fitting. Preserve the prefix's original RoPE length, the decoding settings and the answer parser. [Reference runner pinned to the completed experiment](https://github.com/lvelf/ct-kv-compression/blob/854e47d02e7adc22532cd1d658923e927f93cbd8/results/ctkv_p2d_pilot/p2d_run.py)
+- In the existing runner, `fit_masked(..., mask=None)` implements the dense trajectory. Use a snapshot callback and keep evaluation separate from fitting. Preserve the prefix's original RoPE length, the decoding settings and the answer parser. [Reference runner pinned to the completed experiment](https://github.com/lvelf/ct-kv-compression/blob/854e47d02e7adc22532cd1d658923e927f93cbd8/experiments/ctkv_p2d_pilot/p2d_run.py)
 
 ## 2. Define the cache that will answer a new question
 

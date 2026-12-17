@@ -1,6 +1,6 @@
 # Stage 2 plan (pre-registered before any Stage 2 accuracy was seen)
 
-Guideline: `docs/experiment-guideline/CTKV_Stage2_Sparse_Attention_Guideline.md` (学习时间戳 2026-11-26 23:12:19 EST, pre-stamp sha256 04db2a28…). Written 2026-11-26, before any Stage 2 accuracy existed. The only runs so far are the r = 1 / mask checks in `checks/` and a two-job timing probe on the dev cell financial_phrasebank D s1000.
+Guideline: `docs/experiment-guideline/CTKV_Stage2_Sparse_Attention_Guideline.md` (learned at 2026-11-26 23:12:19 EST, pre-stamp sha256 04db2a28…). Written 2026-11-26, before any Stage 2 accuracy existed. The only runs so far are the r = 1 / mask checks in `checks/` and a two-job timing probe on the dev cell financial_phrasebank D s1000.
 
 ## No independent dev set
 
@@ -21,7 +21,7 @@ Nothing in the selection rule, budget or matrix is changed after looking at test
 - `results/ctkv_refinement/selection.jsonl`, `nlplr_jobs.jsonl` and `raw_bbh/jobs_bbh.jsonl`: demo IDs, order, prompts, optimizer seed 0, lr, dropout, schedule (BBH 16 steps; NLP-LR 200), scoring and common test IDs.
 - Arm A dense is kept as the background reference, with Stage 1 ICL and CT-KV results.
 
-## Implementation (`context-tuning/ctkv_sparse.py`, shared by both runners)
+## Implementation (`experiments/shared/ctkv_sparse.py`, shared by both runners)
 
 - **Wrapper:** `scaled_dot_product_attention` is wrapped, so the rule applies per layer × query head × query token, after RoPE / GQA `repeat_kv`, using the model's own mask and scaling.
 - **Selection rule:** legal positions are the demonstration prefix positions the original mask allows (after leave-one-out and token dropout). Keep k = min(n, max(1, floor(r·n))) of them, then apply one joint softmax with the instruction and current-input positions. The ranking is not differentiated.

@@ -1,6 +1,6 @@
 # CT-KV Stage 3 round 1: half-delta KV update and same-trajectory early stopping — report
 
-Guideline: `docs/experiment-guideline/CTKV_Stage3_Round1_Guideline.md` (学习时间戳 2026-11-27 11:46:22 EST). Plan: `PLAN.md` (pre-registered).
+Guideline: `docs/experiment-guideline/CTKV_Stage3_Round1_Guideline.md` (learned at 2026-11-27 11:46:22 EST). Plan: `PLAN.md` (pre-registered).
 
 All numbers are in these files:
 - `REPORT_results.md`
