@@ -32,6 +32,16 @@ One folder per experiment. Outputs are in `results/<same name>/`; start with the
 | `ctkv_bbh_k_only_half_delta_quick` | quick pilot: update only K, read out half of the update | BBH Boolean | `CTKV_BBH_K_Only_Half_Delta_Quick_Pilot.md` |
 | `ctkv_boolean_posttraining` | post-training a CT-KV cache from verified Boolean corrections, with a chain-of-thought style evaluation | BBH Boolean | `ctkv_boolean_posttraining.md` |
 
+## Pilots that were stopped early
+
+These three were exploratory and were not carried further. Their code and outputs are kept as they were when stopped.
+
+| folder | what it tests | benchmark | status |
+|---|---|---|---|
+| `ctkv_memorization_objective` | does CT-KV memorise demonstrations through other positions (`mem_run.py`: random labels, held-out demonstrations, gradient agreement, two objective changes); does the optimiser matter (`opt_run.py`); choosing the demonstration set and step with 30 extra labelled questions (`val_run.py`, `val_analyze.py`) | BBH (10 tasks; validation on 27) | seed 0 complete; the validation run was stopped during seeds 1–2. Notes: `HYPOTHESIS.md`, `VAL_PLAN.md`, `VAL_results_seeds0.md` |
+| `ctkv_posttune_head_selection` | demonstration selection with the most-changed heads scored on the tuned cache, plus a train-or-not switch | BBH (10 tasks) | seed 0 only, no report; the raw probe outputs (57 MB) are not tracked |
+| `ctkv_cot_precheck` | inference-only check: do chain-of-thought prompts beat the direct answers of ICL and CT-KV | BBH 27 | seeds 0 and 1 complete, stopped during seed 2; `REPORT_results.md` covers the complete seeds |
+
 ## Shared code
 
 | folder | contents |
@@ -40,12 +50,22 @@ One folder per experiment. Outputs are in `results/<same name>/`; start with the
 | `shared/` | `ctkv_perf.py` (phase timing, tensor sizes), `ctkv_sparse.py` (sparse attention over the KV prefix), `gpu_queue.py`, `study_queue.py`, `supervise_queue.sh` (serial GPU job queue with restarts) |
 | `bbh_kit/` | frozen BBH evaluation kit: `bbh_eval/ctkv.py` (CT-KV `fit` and `decode` for Llama-3-8B-Instruct), prompt encoding, data splits and the test-ID manifest. Its files are covered by `checksums.sha256`; do not edit them |
 
-## Code that is not in this repository
+## The BBH runner of the Stage 1, 2 and 3 experiments
 
-The BBH Boolean runs of `ctkv_refinement`, `ctkv_stage1_conditional_swaps`, `ctkv_stage2` and `ctkv_stage3_round1` were
-executed with a runner from a separate worktree (`ctkv-accuracy`, package `ctkv_study`: `runner.py`, `refine_jobs.py`,
-`stage2.py`, `stage3.py`, `sparse.py`). Their job lists, per-run outputs and predictions are in `results/`, and the
-reports name the commit used. From `ctkv_p2d_pilot` on, all BBH code is here (`bbh_kit/` and the experiment folders).
+`ctkv_study/` is the BBH (Llama-3-8B-Instruct) runner used by the Boolean Expressions runs of `ctkv_refinement`,
+`ctkv_stage1_conditional_swaps`, `ctkv_stage2` and `ctkv_stage3_round1`: `runner.py` (one CT-KV trajectory per job),
+`refine_jobs.py` (job builder for Stage 1), `stage2.py` and `stage2_check.py` (sparse reading of the demonstration KV),
+`stage3.py` (half-delta and early stopping). Run the modules from `experiments/`, for example
+`../context-tuning/.venv/bin/python -m ctkv_study.runner JOBS.jsonl`.
+
+The package was developed on the branch `exp/ctkv-accuracy` (last commit `9f71620`, named in the reports) and was copied
+here on 2026-12-17. There it imported the BBH kit of 2026-11-24 and its own copies of the sparse-attention and profiling
+helpers; here it imports `bbh_kit/` and `shared/`. The prompt encoding, scoring, manifest and task files are byte-identical
+between the two kits, and the two helper files are byte-identical to `shared/ctkv_sparse.py` and `shared/ctkv_perf.py`.
+Checked after the copy: `refine_jobs.py` rebuilds the 81 tracked Stage 1 jobs exactly, and five archived jobs were run
+again on the GPU (two of Stage 1, two of Stage 2, one of Stage 3). Step 0 and both Stage 2 jobs reproduce the archived
+predictions exactly; at step 16 two of the three other trajectories differ from the archive by 2–3 questions of 200, the
+run-to-run variation that `results/ctkv_refinement/REPORT.md` measured for identical inputs.
 
 ## Conventions
 

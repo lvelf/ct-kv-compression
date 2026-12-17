@@ -24,12 +24,13 @@ experiments/              one folder of code per experiment; see experiments/REA
   _paths.py               repository paths and import setup shared by the scripts
   shared/                 profiling and sparse-attention helpers, GPU job queue
   bbh_kit/                frozen BBH evaluation kit (Llama-3-8B-Instruct): data splits, CT-KV fit and decode
+  ctkv_study/             BBH runner of the Stage 1, 2 and 3 experiments (built on bbh_kit)
   <experiment>/           runners, job builders and analysis scripts
 results/<experiment>/     outputs of the experiment of the same name: reports, tables, predictions, raw runs, logs
 docs/experiment_guideline/  the specification each experiment was run against
 ```
 
-`experiments/<name>/` and `results/<name>/` always share a name. Each results folder has a `REPORT.md` (read this
+`experiments/<name>/` and `results/<name>/` always share a name. Most results folders have a `REPORT.md` (read this
 first), the generated tables (`REPORT_results.md`, CSV files), per-question predictions and an archive of the raw
 per-run outputs.
 
@@ -66,7 +67,8 @@ the tables in `results/` from the raw outputs.
 - After the move, all 22 CPU-only analysis and job-building scripts were run again. They reproduced the tracked tables,
   job lists and predictions byte for byte, except two generated reports whose text names code paths. The plans of the
   end-to-end run (demonstration selections for all 308 task × seed units), the BBH-27 run and the Boolean run were
-  rebuilt identically. No GPU run was repeated.
+  rebuilt identically. The only GPU runs repeated were five archived BBH jobs, to check the copied `ctkv_study`
+  runner (see `experiments/README.md`).
 - Pinned inputs were not edited, so the hashes recorded in the results still verify: `experiments/bbh_kit/` (its
   `checksums.sha256` passes), `docs/experiment_guideline/ctkv_bbh27_head_selection.json` and
   `experiments/ctkv_boolean_posttraining/boolgen.py`. Paths written inside them refer to the layout at run time.
