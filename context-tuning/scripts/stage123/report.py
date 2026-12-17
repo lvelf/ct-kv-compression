@@ -118,6 +118,33 @@ def ci(x):
     return float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))
 
 
+def f1_boot(data, task, seeds, rng):
+    """Macro-F1 of one NLP-LR classification task per arm: (bootstrap draws, point), shared question and seed indices."""
+    d = data["nlplr"][task]
+    gold = np.array([g.strip() for g in d[seeds[0]]["baseline"]["gold"]])
+    n = len(gold)
+    w = rng.multinomial(n, np.full(n, 1 / n), size=DRAWS) / n
+    si = rng.integers(0, len(seeds), (DRAWS, len(seeds)))
+    out = {}
+    for arm in ARMS:
+        per_seed = np.zeros((DRAWS, len(seeds)))
+        for j, s in enumerate(seeds):
+            pred = np.array([p.strip() for p in d[s][arm]["pred"]])
+            total, count = np.zeros(DRAWS), np.zeros(DRAWS)
+            for k in np.unique(gold):
+                G, P = (gold == k).astype(np.float64), (pred == k).astype(np.float64)
+                g, p_, tp = w @ G, w @ P, w @ (G * P)
+                rec = np.divide(tp, g, out=np.zeros(DRAWS), where=g > 0)
+                prec = np.divide(tp, p_, out=np.ones(DRAWS), where=p_ > 0)
+                f1 = np.divide(2 * prec * rec, prec + rec, out=np.zeros(DRAWS), where=prec + rec > 0)
+                total += np.where(g > 0, f1, 0)
+                count += g > 0
+            per_seed[:, j] = total / count
+        point = np.mean([macro_f1(d[s][arm]["pred"], d[s][arm]["gold"]) for s in seeds]) * 100
+        out[arm] = (np.take_along_axis(per_seed, si, 1).mean(1) * 100, point)
+    return out
+
+
 def fmt_ci(p, lo, hi, d=2):
     return f"{p:+.{d}f} [{lo:+.{d}f}, {hi:+.{d}f}]"
 
@@ -144,7 +171,9 @@ def main():
         L.append(f"| {b} | {done[b]} / {len(units[b])} | {3 * done[b]} / {EXPECTED[b]['trajectories']} | {5 * done[b]} / {EXPECTED[b]['endpoints']} "
                  f"| {preds[b]:,} | {EXPECTED[b]['predictions']:,} |")
     L += ["", f"- Units missing a trajectory: {len(missing)}. Units failing an alignment or cache check: {len(bad)}."
-          + ("" if complete else " **The run is not complete; the tables below cover the finished units only.**"), ""]
+          + ("" if complete else " **The run is not complete; the tables below cover the finished units only.**"),
+          "- Units where arm D is identical to the random draw A (A is the first of D's 32 candidates): "
+          + ", ".join(f"{b} {sum(1 for c in cov if c['bench'] == b and c['D_is_the_random_draw'])} of {done[b]}" for b in ("bbh", "nlplr")) + ".", ""]
 
     # ---- per seed / per task CSVs
     seed_rows, task_rows = [], []
@@ -234,6 +263,32 @@ def main():
             L.append(f"| {x} vs {y} | " + " | ".join(cells) + " |")
         L.append("")
 
+    # ---- NLP-LR in the MetaICL metric: macro-F1 for classification, accuracy for multiple choice
+    f1_rows = []
+    _, nl_tasks, nl_seeds = fams["NLP-LR (21 tasks, seeds 1000-1009)"]
+    if all(s in data["nlplr"].get(t, {}) for t in nl_tasks for s in nl_seeds):
+        clf = [t for t in nl_tasks if plan["nlplr"]["tasks"][t]["family"] == "clf"]
+        per = {t: (f1_boot(data, t, nl_seeds, rng) if t in clf else boot.task("nlplr", t, nl_seeds)[0]) for t in nl_tasks}
+        groups = {"macro-F1, 12 classification tasks": clf, "MetaICL score, 21 tasks (macro-F1 for classification, accuracy for multiple choice)": nl_tasks}
+        agg = {g: {a: (sum(per[t][a][0] for t in ts) / len(ts), sum(per[t][a][1] for t in ts) / len(ts)) for a in ARMS} for g, ts in groups.items()}
+        L += ["## NLP-LR in the MetaICL metric (macro-F1 for classification, accuracy for multiple choice)", "",
+              "| arm | " + " | ".join(f"{g} | − baseline [95% CI]" for g in groups) + " |", "|---|---|---|---|---|"]
+        for a in ARMS:
+            L.append(f"| **{a}** | " + " | ".join(f"{agg[g][a][1]:.2f} | " + ("—" if a == "baseline" else fmt_ci(agg[g][a][1] - agg[g]["baseline"][1], *ci(agg[g][a][0] - agg[g]["baseline"][0]))) for g in groups) + " |")
+        L += ["", "| contrast | " + " | ".join(f"{g} [95% CI] | tasks up / down" for g in groups) + " |", "|---|---|---|---|---|"]
+        for x, y in CONTRASTS:
+            cells = []
+            for g, ts in groups.items():
+                d = agg[g][x][0] - agg[g][y][0]
+                up, down = sum(per[t][x][1] - per[t][y][1] > 1e-9 for t in ts), sum(per[t][x][1] - per[t][y][1] < -1e-9 for t in ts)
+                f1_rows.append(dict(metric=g, contrast=f"{x} - {y}", diff=agg[g][x][1] - agg[g][y][1], ci_low=ci(d)[0], ci_high=ci(d)[1], tasks_up=up, tasks_down=down))
+                cells.append(f"{fmt_ci(agg[g][x][1] - agg[g][y][1], *ci(d))} | {up} / {down}")
+            L.append(f"| {x} − {y} | " + " | ".join(cells) + " |")
+        L += ["", "| classification task | " + " | ".join(f"{a} F1" for a in ARMS) + " | s123 − baseline F1 [95% CI] |", "|---|---|---|---|---|---|---|"]
+        for t in clf:
+            L.append(f"| {t} | " + " | ".join(f"{per[t][a][1]:.1f}" for a in ARMS) + f" | {fmt_ci(per[t]['s123'][1] - per[t]['baseline'][1], *ci(per[t]['s123'][0] - per[t]['baseline'][0]), d=1)} |")
+        L.append("")
+
     # ---- per task: baseline vs s123
     for name in ("BBH (27 configurations, seeds 1000-1002)", "NLP-LR (21 tasks, seeds 1000-1009)"):
         bench, tasks, all_seeds = fams[name]
@@ -266,7 +321,7 @@ def main():
                          f"| {r['update_s']:.2f} | {r['adapt_s']:.2f} | {r['ready_s']:.2f} |")
     L.append("")
 
-    for name, rows in (("per_benchmark.csv", bench_rows), ("contrasts.csv", contrast_rows), ("system_contrasts.csv", sys_rows)):
+    for name, rows in (("per_benchmark.csv", bench_rows), ("contrasts.csv", contrast_rows), ("system_contrasts.csv", sys_rows), ("metaicl_metric_contrasts.csv", f1_rows)):
         if rows:
             with open(OUT / name, "w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=list(rows[0]))

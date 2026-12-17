@@ -35,7 +35,9 @@ def unit_checks(bench, task, seed, unit=None):
     c["n_questions"] = len(ref)
     key = "demo_ids" if bench == "bbh" else "demo_pool_ids"
     c["D_demo_order_identical"] = u["D_full"][key] == u["D_prune"][key]
-    c["A_and_D_differ"] = u["A_full"][key] != u["D_full"][key]
+    # informational, not a failure: the random draw is the first of D's 32 candidates and is sometimes the closest one
+    c["n_demos_shared_by_A_and_D"] = len(set(u["A_full"][key]) & set(u["D_full"][key]))
+    c["D_is_the_random_draw"] = int(u["A_full"][key] == u["D_full"][key])
     c["losses_finite"] = all(math.isfinite(x) for t in u.values() for x in t["loss_per_step"])
     c["steps"] = all(len(t["loss_per_step"]) == T for t in u.values()) and \
         all(u[t]["endpoints"]["mid"]["steps"] == mid and u[t]["endpoints"]["end"]["steps"] == T for t in ("D_full", "D_prune"))
@@ -117,5 +119,6 @@ def coverage(bbh_units, nlplr_units):
         for task, seed in us:
             c = unit_checks(bench, task, seed)
             rows.append(dict(bench=bench, task=task, seed=seed, complete=c["trajectories_present"], checks_pass=c["pass"],
+                             D_is_the_random_draw=c.get("D_is_the_random_draw"),
                              n_questions=c.get("n_questions"), failed_checks=[k for k, v in c.items() if v is False]))
     return rows
