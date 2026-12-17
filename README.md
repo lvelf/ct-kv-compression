@@ -63,9 +63,10 @@ the tables in `results/` from the raw outputs.
 - The code was moved into `experiments/` on 2026-12-17, after all results were produced. Manifests, plans and logs
   inside `results/` record the paths and file hashes of the layout at run time (last commit of that layout:
   `f66f578`).
-- After the move, every analysis script was run again and reproduced the tracked tables and predictions without a
-  content change, and the end-to-end plan (demonstration selections for all 308 task × seed units) was rebuilt
-  identically.
+- After the move, all 22 CPU-only analysis and job-building scripts were run again. They reproduced the tracked tables,
+  job lists and predictions byte for byte, except two generated reports whose text names code paths. The plans of the
+  end-to-end run (demonstration selections for all 308 task × seed units), the BBH-27 run and the Boolean run were
+  rebuilt identically. No GPU run was repeated.
 - Pinned inputs were not edited, so the hashes recorded in the results still verify: `experiments/bbh_kit/` (its
   `checksums.sha256` passes), `docs/experiment_guideline/ctkv_bbh27_head_selection.json` and
   `experiments/ctkv_boolean_posttraining/boolgen.py`. Paths written inside them refer to the layout at run time.
