@@ -1,0 +1,49 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 12.19it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.10it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.94it/s]
+LlamaModel is using LlamaSdpaAttention, but `torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to the manual attention implementation, but specifying the manual implementation will be required from Transformers version v5.0.0 onwards. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+probe salient_translation_error_detection s0: 554s (fits 500s)  round accuracy untuned 0.050 -> tuned 0.187
+final salient_translation_error_detection s0 H_post: {'0': 51.5, '16': 32.0}  switch: train
+final salient_translation_error_detection s0 R_post: {'0': 51.5, '16': 32.0}  (reused H_post)
+final salient_translation_error_detection s0 G_post: {'0': 50.5, '16': 42.0}
+final salient_translation_error_detection s0 H_pre: {'0': 51.0, '16': 47.5}
+probe hyperbaton s0: 163s (fits 135s)  round accuracy untuned 0.704 -> tuned 0.700
+final hyperbaton s0 H_post: {'0': 62.5, '16': 71.5}  switch: do not train
+final hyperbaton s0 R_post: {'0': 62.5, '16': 71.5}  (reused H_post)
+final hyperbaton s0 G_post: {'0': 63.0, '16': 81.0}
+final hyperbaton s0 H_pre: {'0': 65.5, '16': 79.0}
+probe object_counting s0: 167s (fits 144s)  round accuracy untuned 0.475 -> tuned 0.450
+final object_counting s0 H_post: {'0': 43.5, '16': 53.5}  switch: do not train
+final object_counting s0 R_post: {'0': 43.5, '16': 53.5}  (reused H_post)
+final object_counting s0 G_post: {'0': 44.5, '16': 47.5}
+final object_counting s0 H_pre: {'0': 45.5, '16': 51.5}
+probe formal_fallacies s0: 311s (fits 283s)  round accuracy untuned 0.483 -> tuned 0.533
+final formal_fallacies s0 H_post: {'0': 53.5, '16': 51.5}  switch: train
+final formal_fallacies s0 R_post: {'0': 53.5, '16': 51.5}  (reused H_post)
+final formal_fallacies s0 G_post: {'0': 57.5, '16': 54.5}
+final formal_fallacies s0 H_pre: {'0': 58.5, '16': 53.5}
+probe temporal_sequences s0: 414s (fits 369s)  round accuracy untuned 0.212 -> tuned 0.938
+final temporal_sequences s0 H_post: {'0': 26.0, '16': 100.0}  switch: train
+final temporal_sequences s0 R_post: {'0': 32.0, '16': 99.5}
+final temporal_sequences s0 G_post: {'0': 24.5, '16': 100.0}
+final temporal_sequences s0 H_pre: {'0': 40.5, '16': 99.5}
+probe dyck_languages s0: 180s (fits 157s)  round accuracy untuned 0.163 -> tuned 0.350
+final dyck_languages s0 H_post: {'0': 14.5, '16': 60.5}  switch: train
+final dyck_languages s0 R_post: {'0': 14.5, '16': 60.5}  (reused H_post)
+final dyck_languages s0 G_post: {'0': 18.5, '16': 61.5}
+final dyck_languages s0 H_pre: {'0': 11.5, '16': 62.5}
+probe movie_recommendation s0: 204s (fits 174s)  round accuracy untuned 0.675 -> tuned 0.838
+final movie_recommendation s0 H_post: {'0': 74.0, '16': 95.0}  switch: train
+final movie_recommendation s0 R_post: {'0': 65.0, '16': 94.5}
+final movie_recommendation s0 G_post: {'0': 68.5, '16': 92.0}
+final movie_recommendation s0 H_pre: {'0': 67.0, '16': 94.0}
+probe ruin_names s0: 206s (fits 176s)  round accuracy untuned 0.662 -> tuned 0.746
+final ruin_names s0 H_post: {'0': 61.5, '16': 86.5}  switch: train
+final ruin_names s0 R_post: {'0': 61.0, '16': 80.0}
+final ruin_names s0 G_post: {'0': 57.0, '16': 74.0}
+final ruin_names s0 H_pre: {'0': 58.5, '16': 80.5}
+probe snarks s0: 191s (fits 161s)  round accuracy untuned 0.475 -> tuned 0.642
+final snarks s0 H_post: {'0': 61.7, '16': 70.3}  switch: train
+final snarks s0 R_post: {'0': 61.7, '16': 70.3}  (reused H_post)
+final snarks s0 G_post: {'0': 60.2, '16': 53.1}
+final snarks s0 H_pre: {'0': 57.0, '16': 69.5}
+SEED DONE 0
+ALL DONE

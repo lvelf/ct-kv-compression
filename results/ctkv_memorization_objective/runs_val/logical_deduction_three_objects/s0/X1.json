@@ -1,0 +1,6703 @@
+{
+ "task": "logical_deduction_three_objects",
+ "seed": 0,
+ "name": "X1",
+ "demo_ids": [
+  48,
+  88,
+  203,
+  29,
+  62,
+  40,
+  102,
+  59,
+  26,
+  165
+ ],
+ "val_ids": [
+  10,
+  17,
+  37,
+  38,
+  41,
+  56,
+  63,
+  67,
+  73,
+  75,
+  82,
+  86,
+  106,
+  110,
+  111,
+  112,
+  114,
+  124,
+  132,
+  133,
+  137,
+  141,
+  142,
+  147,
+  156,
+  171,
+  202,
+  227,
+  234,
+  236
+ ],
+ "prompt_prefix_sha256": "b9457504c051cf5582965b5bbf86b4f115d2250f9393b402e4f4c7f438e214bf",
+ "labels": [
+  "(A)",
+  "(C)",
+  "(B)",
+  "(A)",
+  "(C)",
+  "(B)",
+  "(B)",
+  "(B)",
+  "(A)",
+  "(A)"
+ ],
+ "fit": {
+  "steps": 16,
+  "optimizer_seed": 0,
+  "loss_per_step": [
+   0.5831998586654663,
+   0.19379942119121552,
+   0.11535360664129257,
+   0.05061431974172592,
+   0.09640970826148987,
+   0.2380768209695816,
+   0.14941267669200897,
+   0.00611290754750371,
+   0.3317965269088745,
+   0.002037124475464225,
+   0.3530890643596649,
+   0.2112094759941101,
+   0.4164540767669678,
+   0.09166435152292252,
+   0.0023855974432080984,
+   0.16242200136184692
+  ],
+  "grad_norm_per_step": [
+   4.25,
+   0.98828125,
+   0.67578125,
+   0.447265625,
+   0.197265625,
+   0.3046875,
+   0.1611328125,
+   0.09375,
+   0.314453125,
+   0.033447265625,
+   0.396484375,
+   0.2314453125,
+   0.40625,
+   0.201171875,
+   0.042724609375,
+   0.24609375
+  ],
+  "n_prefix_tokens": 1073,
+  "n_instruction_tokens": 31,
+  "trainable_kv_heads": 256,
+  "trainable_numel": 70320128,
+  "frozen_bitwise_equal": true,
+  "trainable_heads_changed": 256,
+  "update_l2": {
+   "key": 6.724389561526483,
+   "value": 19.394733015318984
+  },
+  "seconds": {
+   "prefill": 0.09638195903971791,
+   "adaptation": 5.533613445004448,
+   "checkpoint_evaluation": 23.245371103985235
+  },
+  "peak_gpu_bytes": 19355339776,
+  "peak_gpu_bytes_after_step0_eval": 16540727296,
+  "cache_bytes": 140640256
+ },
+ "checkpoints": {
+  "0": {
+   "val": {
+    "scores": {
+     "n_scored": 30,
+     "n_correct": 20,
+     "accuracy": 0.6666666666666666,
+     "n_invalid": 0,
+     "n_pred_true": null,
+     "n_gold_true": null,
+     "accuracy_true": null,
+     "n_gold_false": null,
+     "accuracy_false": null
+    },
+    "rows": [
+     {
+      "row_id": 10,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 17,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 37,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 38,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 41,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 56,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 63,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 67,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 73,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 75,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 82,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 86,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 106,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 110,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 111,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 112,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 114,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 124,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 132,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 133,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 137,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 141,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 142,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 147,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 156,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 171,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 202,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 227,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 234,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 236,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     }
+    ],
+    "seconds": 1.4925094130448997
+   },
+   "test": {
+    "scores": {
+     "n_scored": 200,
+     "n_correct": 120,
+     "accuracy": 0.6,
+     "n_invalid": 0,
+     "n_pred_true": null,
+     "n_gold_true": null,
+     "accuracy_true": null,
+     "n_gold_false": null,
+     "accuracy_false": null
+    },
+    "rows": [
+     {
+      "row_id": 151,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 68,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 187,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 179,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 198,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 146,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 127,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 5,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 42,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 19,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 8,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 169,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 139,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 7,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 235,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 180,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 104,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 135,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 39,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 28,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 21,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 242,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 186,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 157,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 46,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 140,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 229,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 23,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 208,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 94,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 103,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 54,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 74,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 190,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 2,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 230,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 215,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 172,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 45,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 164,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 107,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 239,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 155,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 98,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 80,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 181,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 6,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 27,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 204,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 33,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 191,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 223,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 20,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 113,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 212,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 79,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 121,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 175,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 22,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 61,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 57,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 167,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 182,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 30,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 93,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 158,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 247,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 71,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 50,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 166,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 116,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 92,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 58,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 244,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 199,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 240,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 218,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 51,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 150,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 207,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 233,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 184,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 36,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 246,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 118,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 237,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 129,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 115,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 192,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 148,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 162,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 201,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 211,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 14,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 70,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 177,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 173,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 96,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 238,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 183,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 194,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 122,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 25,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 108,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 222,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 176,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 245,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 95,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 225,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 9,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 216,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 126,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 213,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 136,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 35,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 87,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 231,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 44,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 89,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 214,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 69,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 221,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 12,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 1,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 49,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 163,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 16,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 99,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 161,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 76,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 55,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 91,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 205,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 174,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 149,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 217,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 130,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 178,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 189,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 248,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 206,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 241,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 125,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 159,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 168,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 43,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 72,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 152,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 97,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 11,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 52,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 185,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 224,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 232,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 220,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 32,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 15,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 66,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 78,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 131,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 195,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 144,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 200,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 85,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 100,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 123,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 47,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 197,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 196,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 128,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 109,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 209,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 193,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 24,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 84,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 138,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 153,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 18,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 170,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 243,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 60,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 188,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 228,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 31,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 13,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 105,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 81,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 143,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 160,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 120,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 77,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 226,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 117,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 3,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 119,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 83,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 90,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 101,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 64,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 154,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     }
+    ],
+    "seconds": 9.44864662992768
+   },
+   "val_nll": [
+    0.05857397119204203,
+    0.43630170822143555,
+    0.12799984216690063,
+    0.4567549228668213,
+    0.05330036083857218,
+    0.28217679262161255,
+    1.285078763961792,
+    0.175278107325236,
+    1.408023198445638,
+    0.11667460203170776,
+    0.6632285515467325,
+    0.6144344011942545,
+    0.8527932167053223,
+    0.2883593837420146,
+    0.3627475102742513,
+    0.11127228538195293,
+    0.10218917330106099,
+    0.10107516249020894,
+    0.06197519600391388,
+    0.44299407800038654,
+    0.14415917793909708,
+    0.34685854117075604,
+    0.31503792603810626,
+    0.19380003213882446,
+    0.08160256842772166,
+    0.18415828545888266,
+    0.06282319625218709,
+    0.2786037524541219,
+    0.32256730397542316,
+    0.11631298065185547
+   ]
+  },
+  "16": {
+   "val": {
+    "scores": {
+     "n_scored": 30,
+     "n_correct": 23,
+     "accuracy": 0.7666666666666667,
+     "n_invalid": 0,
+     "n_pred_true": null,
+     "n_gold_true": null,
+     "accuracy_true": null,
+     "n_gold_false": null,
+     "accuracy_false": null
+    },
+    "rows": [
+     {
+      "row_id": 10,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 17,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 37,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 38,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 41,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 56,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 63,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 67,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 73,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 75,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 82,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 86,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 106,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 110,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 111,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 112,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 114,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 124,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 132,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 133,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 137,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 141,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 142,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 147,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 156,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 171,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 202,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 227,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 234,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 236,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     }
+    ],
+    "seconds": 1.4494148469530046
+   },
+   "test": {
+    "scores": {
+     "n_scored": 200,
+     "n_correct": 139,
+     "accuracy": 0.695,
+     "n_invalid": 0,
+     "n_pred_true": null,
+     "n_gold_true": null,
+     "accuracy_true": null,
+     "n_gold_false": null,
+     "accuracy_false": null
+    },
+    "rows": [
+     {
+      "row_id": 151,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 68,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 187,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 179,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 198,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 146,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 127,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 5,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 42,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 19,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 8,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 169,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 139,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 7,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 235,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 180,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 104,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 135,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 39,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 28,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 21,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 242,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 186,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 157,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 46,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 140,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 229,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 23,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 208,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 94,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 103,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 54,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 74,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 190,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 2,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 230,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 215,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 172,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 45,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 164,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 107,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 239,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 155,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 98,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 80,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 181,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 6,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 27,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 204,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 33,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 191,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 223,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 20,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 113,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 212,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 79,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 121,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 175,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 22,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 61,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 57,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 167,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 182,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 30,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 93,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 158,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 247,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 71,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 50,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 166,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 116,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 92,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 58,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 244,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 199,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 240,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 218,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 51,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 150,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 207,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 233,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 184,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 36,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 246,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 118,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 237,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 129,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 115,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 192,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 148,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 162,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 201,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 211,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 14,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 70,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 177,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 173,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 96,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 238,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 183,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 194,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 122,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 25,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 108,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 222,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 176,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 245,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 95,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 225,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 9,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 216,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 126,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 213,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 136,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 35,
+      "gold": "(A)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 87,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 231,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 44,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 89,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 214,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 69,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 221,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 12,
+      "gold": "(B)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 1,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 49,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 163,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 16,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 99,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 161,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 76,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 55,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 91,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 205,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 174,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 149,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 217,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 130,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 178,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 189,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 248,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 206,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 241,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 125,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 159,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 168,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 43,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 72,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 152,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 97,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 11,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 52,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 185,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 224,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 232,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 220,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 32,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 15,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 66,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 78,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 131,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 195,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 144,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 200,
+      "gold": "(C)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 85,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 100,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 123,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 47,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 197,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 196,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 128,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 109,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 209,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 193,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 24,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 84,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 138,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 153,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 18,
+      "gold": "(C)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 170,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 243,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 60,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 188,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 228,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 31,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 13,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 105,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 81,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 143,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 160,
+      "gold": "(A)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 120,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 77,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 226,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 117,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 3,
+      "gold": "(B)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": false,
+      "valid_format": true,
+      "antecedent_exact_match": false
+     },
+     {
+      "row_id": 119,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 83,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 90,
+      "gold": "(C)",
+      "prediction": "(C)",
+      "raw_generated_text": " (C)\n\n",
+      "generated_token_ids": [
+       320,
+       34,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 101,
+      "gold": "(A)",
+      "prediction": "(A)",
+      "raw_generated_text": " (A)\n\n",
+      "generated_token_ids": [
+       320,
+       32,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 64,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     },
+     {
+      "row_id": 154,
+      "gold": "(B)",
+      "prediction": "(B)",
+      "raw_generated_text": " (B)\n\n",
+      "generated_token_ids": [
+       320,
+       33,
+       696
+      ],
+      "exact_match": true,
+      "valid_format": true,
+      "antecedent_exact_match": true
+     }
+    ],
+    "seconds": 9.445582516025752
+   },
+   "val_nll": [
+    0.0007557211599002281,
+    0.010059750328461329,
+    0.4698597192764282,
+    1.8069710731506348,
+    0.0007189665921032429,
+    0.07756452262401581,
+    0.10535438855489095,
+    0.001369196145484845,
+    0.5141883691151937,
+    0.0013605960023899872,
+    0.25631938378016156,
+    1.9194421768188477,
+    0.03577945629755656,
+    0.020551731189092,
+    0.040239175160725914,
+    0.19307810068130493,
+    0.0013781455345451832,
+    0.0021934877149760723,
+    0.008476713672280312,
+    1.1789342562357585,
+    0.09673970937728882,
+    0.8237481911977133,
+    0.13162865241368613,
+    0.0008603541646152735,
+    0.000737605926891168,
+    0.01281320055325826,
+    0.0005027889662111799,
+    0.011009419957796732,
+    1.0582903226216633,
+    0.0031846600274244943
+   ]
+  }
+ },
+ "env": {
+  "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "model_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+  "torch": "2.7.1+cu128",
+  "transformers": "4.47.1",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "dtype": "torch.bfloat16",
+  "attention": "sdpa (eager when attention maps are requested)"
+ }
+}

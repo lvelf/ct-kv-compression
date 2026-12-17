@@ -1,0 +1,1817 @@
+{
+ "task": "boolean_expressions",
+ "seed": 0,
+ "arm": "O",
+ "n": 200,
+ "accuracy": 0.895,
+ "no_answer": 0.0,
+ "hit_cap": 0,
+ "mean_tokens": 134.025,
+ "prefix_tokens": 483,
+ "n_demos": 3,
+ "segmentation_mismatches_in_first_20": 0,
+ "prefix_sha256": "cfc398d17b9da69b232766133c0df0304ac71dfa68251d560263a91a0bca9aec",
+ "seconds": 33.41784993908368,
+ "rows": [
+  {
+   "question": 151,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or ( True and False ) or False = A or B\" where \"A = not True\" and \"B = True and False or False\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = True and False or False = False or False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 144,
+   "hit_cap": false
+  },
+  {
+   "question": 68,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or ( not ( True ) ) = A or B\" where \"A = True\" and \"B = not ( True )\".\nLet's evaluate B: B = not ( True ) = not True = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 126,
+   "hit_cap": false
+  },
+  {
+   "question": 187,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or not True or not not True = A or B\" where \"A = True or not True\" and \"B = not not True\".\nLet's evaluate A: A = True or not True = True or False = True.\nLet's evaluate B: B = not not True = not (not True) = not False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 151,
+   "hit_cap": false
+  },
+  {
+   "question": 179,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( not False ) and not False = A and B\" where \"A = not ( not False )\" and \"B = not False\".\nLet's evaluate A: A = not ( not False ) = not True = False.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A and B = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 140,
+   "hit_cap": false
+  },
+  {
+   "question": 198,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or False or not True and True = A or B\" where \"A = True or False\" and \"B = not True and True\".\nLet's evaluate A: A = True or False = True.\nLet's evaluate B: B = not True and True = not (True and True) = not (True) = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 150,
+   "hit_cap": false
+  },
+  {
+   "question": 146,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and not ( True or False ) = A and B\" where \"A = True\" and \"B = not ( True or False )\".\nLet's evaluate B: B = not ( True or False ) = not (True or False) = not True = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 137,
+   "hit_cap": false
+  },
+  {
+   "question": 127,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( False ) or B\" where \"B = not True and False\".\nLet's evaluate B: B = not True and False = not (True and False) = not False = True.\nPlugging in B, we get: Z = ( False ) or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 120,
+   "hit_cap": false
+  },
+  {
+   "question": 5,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or not not not False and True = A or B\" where \"A = False\" and \"B = not not not False and True\".\nLet's evaluate B: B = not not not False and True = not not (not False) and True = not (not False) and True = not False and True = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 149,
+   "hit_cap": false
+  },
+  {
+   "question": 42,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not True and not False or True = A or B\" where \"A = not not True\" and \"B = not False or True\".\nLet's evaluate A: A = not not True = not not True = True.\nLet's evaluate B: B = not False or True = not False and True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 147,
+   "hit_cap": false
+  },
+  {
+   "question": 19,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( A )\" where \"A = False and not False\".\nLet's evaluate A: A = False and not False = False and True = False.\nPlugging in A, we get: Z = False or ( A ) = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 113,
+   "hit_cap": false
+  },
+  {
+   "question": 8,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or ( False and True ) = A or B\" where \"A = not True\" and \"B = False and True\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = False and True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 169,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and not not not not not True = A and B\" where \"A = True\" and \"B = not not not not not True\".\nLet's evaluate B: B = not not not not not True = not (not (not (not (not True)))) = not (not (not (not False))) = not (not (not True)) = not (True) = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 162,
+   "hit_cap": false
+  },
+  {
+   "question": 139,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and True and ( not False ) = A and B\" where \"A = False and True\" and \"B = not False\".\nLet's evaluate A: A = False and True = False.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A and B = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 7,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and not False or ( True ) = A or B\" where \"A = True and not False\" and \"B = ( True )\".\nLet's evaluate A: A = True and not False = True and True = True.\nLet's evaluate B: B = ( True ) = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 235,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( ( not True and True ) ) = A\" where \"A = not True and True\".\nLet's evaluate A: A = not True and True = not True and True = False and True = True. So the answer is True.\n\n",
+   "n_tokens": 102,
+   "hit_cap": false
+  },
+  {
+   "question": 180,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or True and not False or True = A or B\" where \"A = False or True\" and \"B = not False or True\".\nLet's evaluate A: A = False or True = True.\nLet's evaluate B: B = not False or True = True or True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 104,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and ( A )\" where \"A = True and not False\".\nLet's evaluate A: A = True and not False = True and True = True.\nPlugging in A, we get: Z = False and ( A ) = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 113,
+   "hit_cap": false
+  },
+  {
+   "question": 135,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( not ( False ) ) = A or B\" where \"A = False\" and \"B = not ( False )\".\nLet's evaluate B: B = not ( False ) = not False = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 126,
+   "hit_cap": false
+  },
+  {
+   "question": 39,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( False ) or A\" where \"A = False and not True\".\nLet's evaluate A: A = False and not True = False.\nPlugging in A, we get: Z = ( False ) or A = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 110,
+   "hit_cap": false
+  },
+  {
+   "question": 28,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and not True or False or True = A or B\" where \"A = True and not True\" and \"B = False or True\".\nLet's evaluate A: A = True and not True = False.\nLet's evaluate B: B = False or True = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 21,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not ( True ) and not False = A and B\" where \"A = not not ( True )\" and \"B = not False\".\nLet's evaluate A: A = not not ( True ) = not not True = True.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 141,
+   "hit_cap": false
+  },
+  {
+   "question": 242,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not False ) or not not False = A or B\" where \"A = not False\" and \"B = not not False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = not not False = not (not False) = not True = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 186,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not not False and True and False = A and B and C\" where \"A = not not not False\", \"B = True\", and \"C = False\".\nLet's evaluate A: A = not not not False = not not True = True.\nLet's evaluate B: B = True.\nLet's evaluate C: C = False.\nPlugging in A, B, and C, we get: Z = A and B and C = True and True and False = False. So the answer is False.\n\n",
+   "n_tokens": 159,
+   "hit_cap": false
+  },
+  {
+   "question": 157,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not not True ) or not False = A or B\" where \"A = not not True\" and \"B = not False\".\nLet's evaluate A: A = not not True = not (not True) = not False = True.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 46,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( ( not True ) or True ) = A or B\" where \"A = not True\" and \"B = True\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 140,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( ( True ) ) or not False = A or B\" where \"A = ( True )\" and \"B = not False\".\nLet's evaluate A: A = ( True ) = True.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 229,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or False and not ( True ) = A or B\" where \"A = True\" and \"B = False and not ( True )\".\nLet's evaluate B: B = False and not ( True ) = False and not (True) = False and False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 23,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( True ) or False or True = A or B\" where \"A = not ( True )\" and \"B = False or True\".\nLet's evaluate A: A = not ( True ) = not True = False.\nLet's evaluate B: B = False or True = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 141,
+   "hit_cap": false
+  },
+  {
+   "question": 208,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( True ) and ( False ) = A and B\" where \"A = not ( True ) = False\" and \"B = ( False ) = False\".\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 115,
+   "hit_cap": false
+  },
+  {
+   "question": 94,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or not False or False or False = A or B\" where \"A = False or not False\" and \"B = False or False\".\nLet's evaluate A: A = False or not False = False or True = True.\nLet's evaluate B: B = False or False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 103,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False and not True and not False = A and B\" where \"A = not False\" and \"B = not True and not False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = not True and not False = not True and True = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 54,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( False ) and not False and True = A and B\" where \"A = ( False ) and not False\" and \"B = True\".\nLet's evaluate A: A = ( False ) and not False = False and True = False.\nLet's evaluate B: B = True.\nPlugging in A and B, we get: Z = A and B = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 140,
+   "hit_cap": false
+  },
+  {
+   "question": 74,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not False or True ) and True = A and True\" where \"A = not False or True\".\nLet's evaluate A: A = not False or True = True or True = True.\nPlugging in A, we get: Z = A and True = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 119,
+   "hit_cap": false
+  },
+  {
+   "question": 190,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and True or ( not False ) = A or B\" where \"A = False and True\" and \"B = not False\".\nLet's evaluate A: A = False and True = False.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 2,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or False or ( False ) = A or B\" where \"A = not True\" and \"B = False or ( False )\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = False or ( False ) = False or False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 230,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( False ) and ( True ) = A and B\" where \"A = not ( False )\" and \"B = ( True )\".\nLet's evaluate A: A = not ( False ) = not False = True.\nLet's evaluate B: B = ( True ) = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 140,
+   "hit_cap": false
+  },
+  {
+   "question": 215,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and False or not True and True = A or B\" where \"A = False and False\" and \"B = not True and True\".\nLet's evaluate A: A = False and False = False.\nLet's evaluate B: B = not True and True = not (True and True) = not (True) = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 150,
+   "hit_cap": false
+  },
+  {
+   "question": 172,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or ( False and not True and False ) = A or B\" where \"A = True\" and \"B = False and not True and False\".\nLet's evaluate B: B = False and not True and False = False and False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 45,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not False and False and False ) = A and B\" where \"A = not False\" and \"B = False and False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = False and False = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 164,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or not ( not False ) = A or B\" where \"A = not False\" and \"B = not ( not False )\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = not ( not False ) = not (True) = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 107,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( True or not not not False ) = A or B\" where \"A = True\" and \"B = not not not False\".\nLet's evaluate B: B = not not not False = not (not not False) = not (True) = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 135,
+   "hit_cap": false
+  },
+  {
+   "question": 239,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and False and not ( True ) = A and B\" where \"A = False and False\" and \"B = not ( True )\".\nLet's evaluate A: A = False and False = False.\nLet's evaluate B: B = not ( True ) = not True = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 141,
+   "hit_cap": false
+  },
+  {
+   "question": 155,
+   "gold": "True",
+   "answer": "False",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( False or not not not False ) = A or B\" where \"A = False\" and \"B = not not not False\".\nLet's evaluate B: B = not not not False = not (not False) = not True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 132,
+   "hit_cap": false
+  },
+  {
+   "question": 98,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or ( True or not True ) = A or B\" where \"A = True\" and \"B = True or not True\".\nLet's evaluate B: B = True or not True = True or False = True.\nPlugging in B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 125,
+   "hit_cap": false
+  },
+  {
+   "question": 80,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and ( False ) or not False = A or B\" where \"A = True and ( False )\" and \"B = not False\".\nLet's evaluate A: A = True and ( False ) = False.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 137,
+   "hit_cap": false
+  },
+  {
+   "question": 181,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not not not True and True ) = ( A and True )\" where \"A = not not not True\".\nLet's evaluate A: A = not not not True = not (not True) = not False = True.\nPlugging in A, we get: Z = ( A and True ) = ( True and True ) = True. So the answer is True.\n\n",
+   "n_tokens": 130,
+   "hit_cap": false
+  },
+  {
+   "question": 6,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True and ( False or True ) = A and B\" where \"A = not True\" and \"B = False or True\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = False or True = True.\nPlugging in A and B, we get: Z = A and B = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 27,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not False or not False or True = A or B\" where \"A = not not False\" and \"B = not False or True\".\nLet's evaluate A: A = not not False = not False = True.\nLet's evaluate B: B = not False or True = not False or True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 146,
+   "hit_cap": false
+  },
+  {
+   "question": 204,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or not not not not True = A or B\" where \"A = not False\" and \"B = not not not not True\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = not not not not True = not (not (not (not True))) = not (not (not False)) = not (False) = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 161,
+   "hit_cap": false
+  },
+  {
+   "question": 33,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or A\" where \"A = False and False and False\".\nLet's evaluate A: A = False and False and False = False.\nPlugging in A, we get: Z = not True or A = not True or False = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 115,
+   "hit_cap": false
+  },
+  {
+   "question": 191,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and not False and ( False ) = A and B\" where \"A = False and not False\" and \"B = ( False )\".\nLet's evaluate A: A = False and not False = False.\nLet's evaluate B: B = ( False ) = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 223,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or True or False and False = A or B\" where \"A = not False\" and \"B = False and False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = False and False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 20,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and False or ( not True ) = A or B\" where \"A = True and False\" and \"B = not True\".\nLet's evaluate A: A = True and False = False.\nLet's evaluate B: B = not True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 113,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and False and not ( False ) = A and B\" where \"A = False and False\" and \"B = not ( False )\".\nLet's evaluate A: A = False and False = False.\nLet's evaluate B: B = not ( False ) = not False = True.\nPlugging in A and B, we get: Z = A and B = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 141,
+   "hit_cap": false
+  },
+  {
+   "question": 212,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or not False and not True = A or B\" where \"A = not True\" and \"B = not False and not True\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = not False and not True = True and not True = not True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 146,
+   "hit_cap": false
+  },
+  {
+   "question": 79,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not not True and not False ) = A and B\" where \"A = not not True\" and \"B = not False\".\nLet's evaluate A: A = not not True = not (not True) = not False = True.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 121,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or ( A )\" where \"A = True or True\".\nLet's evaluate A: A = True or True = True.\nPlugging in A, we get: Z = not False or ( A ) = not False or True = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 114,
+   "hit_cap": false
+  },
+  {
+   "question": 175,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False and False or False or False = A or B\" where \"A = not False and False\" and \"B = False or False\".\nLet's evaluate A: A = not False and False = True and False = False.\nLet's evaluate B: B = False or False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 22,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or ( A ) \" where \"A = ( True ) and True\".\nLet's evaluate A: A = ( True ) and True = True.\nPlugging in A, we get: Z = not False or ( A ) = not False or True = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 119,
+   "hit_cap": false
+  },
+  {
+   "question": 61,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or not ( ( False ) ) = A or B\" where \"A = True\" and \"B = not ( False )\".\nLet's evaluate B: B = not ( False ) = not False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 126,
+   "hit_cap": false
+  },
+  {
+   "question": 57,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or not ( False ) or True = A or B\" where \"A = False\" and \"B = not ( False ) or True\".\nLet's evaluate B: B = not ( False ) or True = not (False) or True = True or True = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 167,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or False or not True or True = A or B\" where \"A = True or False\" and \"B = not True or True\".\nLet's evaluate A: A = True or False = True.\nLet's evaluate B: B = not True or True = not (True) or True = True or True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 149,
+   "hit_cap": false
+  },
+  {
+   "question": 182,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and not ( True ) or True = A or B\" where \"A = False and not ( True )\" and \"B = True\".\nLet's evaluate A: A = False and not ( True ) = False and False = False.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 130,
+   "hit_cap": false
+  },
+  {
+   "question": 30,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and ( not False ) or False = A or False\" where \"A = False and ( not False )\".\nLet's evaluate A: A = False and ( not False ) = False and True = False.\nPlugging in A, we get: Z = A or False = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 123,
+   "hit_cap": false
+  },
+  {
+   "question": 93,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not ( False or not True ) = not not ( A )\" where \"A = False or not True\".\nLet's evaluate A: A = False or not True = False or True = True.\nPlugging in A, we get: Z = not not ( A ) = not not (True) = not not False = True. So the answer is True.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 158,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or not ( ( True ) ) = A or B\" where \"A = True\" and \"B = not ( True )\".\nLet's evaluate B: B = not ( True ) = not True = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 126,
+   "hit_cap": false
+  },
+  {
+   "question": 247,
+   "gold": "True",
+   "answer": "False",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( not not not not False ) = not ( not not A )\" where \"A = not not not False\".\nLet's evaluate A: A = not not not False = not (not False) = not True = False.\nPlugging in A, we get: Z = not ( not A ) = not (not False) = not True = False. So the answer is False.\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 71,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not not not not not not True = not not not not not not A\" where \"A = not True\".\nLet's evaluate A: A = not True = False.\nPlugging in A, we get: Z = not not not not not not A = not not not not not not False = not not not not not True = not not not not True = not not not True = not not False = not True = False. So the answer is False.\n\n",
+   "n_tokens": 148,
+   "hit_cap": false
+  },
+  {
+   "question": 50,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or False or ( False ) = A or B\" where \"A = not False\" and \"B = False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 166,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( True and not True and True ) = A\" where \"A = True and not True and True\".\nLet's evaluate A: A = True and not True and True = True and False and True = False. So the answer is False.\n\n",
+   "n_tokens": 103,
+   "hit_cap": false
+  },
+  {
+   "question": 116,
+   "gold": "True",
+   "answer": "False",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( True ) or not True = A or B\" where \"A = False\" and \"B = not True\".\nLet's evaluate A: A = False.\nLet's evaluate B: B = not True = not (True) = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 92,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not False ) or ( True ) = A or B\" where \"A = not False\" and \"B = True\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 58,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and not False and not not True = A and B\" where \"A = True and not False\" and \"B = not not True\".\nLet's evaluate A: A = True and not False = True and True = True.\nLet's evaluate B: B = not not True = not (not True) = not False = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 151,
+   "hit_cap": false
+  },
+  {
+   "question": 244,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or not False and ( False ) = A or B\" where \"A = True\" and \"B = not False and ( False )\".\nLet's evaluate B: B = not False and ( False ) = not False and False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 132,
+   "hit_cap": false
+  },
+  {
+   "question": 199,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or False or not True or False = A or B\" where \"A = False or False\" and \"B = not True or False\".\nLet's evaluate A: A = False or False = False.\nLet's evaluate B: B = not True or False = not (True) or False = False or False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 149,
+   "hit_cap": false
+  },
+  {
+   "question": 240,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( not False and False ) = A or B\" where \"A = False\" and \"B = not False and False\".\nLet's evaluate B: B = not False and False = not (False) and False = True and False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 218,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not not ( False ) and False = A and B\" where \"A = not not not ( False )\" and \"B = False\".\nLet's evaluate A: A = not not not ( False ) = not not (not False) = not not True = True.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 137,
+   "hit_cap": false
+  },
+  {
+   "question": 51,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not False or False and not True = A or B\" where \"A = not not False\" and \"B = False and not True\".\nLet's evaluate A: A = not not False = not False = True.\nLet's evaluate B: B = False and not True = False and False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 145,
+   "hit_cap": false
+  },
+  {
+   "question": 150,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True and False or False and False = A or B\" where \"A = not True and False\" and \"B = False and False\".\nLet's evaluate A: A = not True and False = not True and False = False.\nLet's evaluate B: B = False and False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 207,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( ( not False ) ) and True = A and True\" where \"A = not False\".\nLet's evaluate A: A = not False = True.\nPlugging in A, we get: Z = A and True = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 111,
+   "hit_cap": false
+  },
+  {
+   "question": 233,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( ( not False ) and False ) = A and B\" where \"A = not False\" and \"B = False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 184,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( not not True ) or False = A or False\" where \"A = not ( not not True )\".\nLet's evaluate A: A = not ( not not True ) = not (not True) = not False = True.\nPlugging in A, we get: Z = A or False = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 36,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or True or B\" where \"B = False and not False\".\nLet's evaluate B: B = False and not False = False and True = False.\nPlugging in B, we get: Z = False or True or B = False or True or False = True. So the answer is True.\n\n",
+   "n_tokens": 116,
+   "hit_cap": false
+  },
+  {
+   "question": 246,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( A or B ) = ( True and not True ) or ( False and True ) = A or B\" where \"A = True and not True\" and \"B = False and True\".\nLet's evaluate A: A = True and not True = False.\nLet's evaluate B: B = False and True = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 148,
+   "hit_cap": false
+  },
+  {
+   "question": 118,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or False or not True or False = A or B\" where \"A = True or False\" and \"B = not True or False\".\nLet's evaluate A: A = True or False = True.\nLet's evaluate B: B = not True or False = not True or False = False or False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 147,
+   "hit_cap": false
+  },
+  {
+   "question": 237,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( False or False and False ) = not ( A )\" where \"A = False or False and False\".\nLet's evaluate A: A = False or False and False = False or False = False.\nPlugging in A, we get: Z = not ( A ) = not False = True. So the answer is True.\n\n",
+   "n_tokens": 122,
+   "hit_cap": false
+  },
+  {
+   "question": 129,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( True ) or A\" where \"A = True and not True\".\nLet's evaluate A: A = True and not True = False.\nPlugging in A, we get: Z = ( True ) or A = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 110,
+   "hit_cap": false
+  },
+  {
+   "question": 115,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( True or False ) or True = A or B\" where \"A = not ( True or False )\" and \"B = True\".\nLet's evaluate A: A = not ( True or False ) = not (True or False) = not True = False.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 192,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( ( False and True ) ) = not ( A )\" where \"A = False and True\".\nLet's evaluate A: A = False and True = False.\nPlugging in A, we get: Z = not ( A ) = not False = True. So the answer is True.\n\n",
+   "n_tokens": 113,
+   "hit_cap": false
+  },
+  {
+   "question": 148,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( True and True ) or False = A or False\" where \"A = not ( True and True )\".\nLet's evaluate A: A = not ( True and True ) = not True = False.\nPlugging in A, we get: Z = A or False = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 122,
+   "hit_cap": false
+  },
+  {
+   "question": 162,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and not True and False and True = A and B\" where \"A = False and not True\" and \"B = False and True\".\nLet's evaluate A: A = False and not True = False.\nLet's evaluate B: B = False and True = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 201,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not ( True or False ) ) = ( not A )\" where \"A = True or False\".\nLet's evaluate A: A = True or False = True.\nPlugging in A, we get: Z = ( not A ) = ( not True ) = False. So the answer is False.\n\n",
+   "n_tokens": 115,
+   "hit_cap": false
+  },
+  {
+   "question": 211,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True and False or False and True = A or B\" where \"A = not True and False\" and \"B = False and True\".\nLet's evaluate A: A = not True and False = not True and False = False.\nLet's evaluate B: B = False and True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 14,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not True and not True or True = A or B\" where \"A = not not True\" and \"B = not True or True\".\nLet's evaluate A: A = not not True = not (not True) = not False = True.\nLet's evaluate B: B = not True or True = not True or True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 152,
+   "hit_cap": false
+  },
+  {
+   "question": 70,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or not True and True or True = A or B\" where \"A = False or not True\" and \"B = True or True\".\nLet's evaluate A: A = False or not True = False or True = True.\nLet's evaluate B: B = True or True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 177,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and not not False and not False = A and B\" where \"A = True\" and \"B = not not False and not False\".\nLet's evaluate B: B = not not False and not False = not False and not False = False and False = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 137,
+   "hit_cap": false
+  },
+  {
+   "question": 173,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( False or False or True ) = not ( A )\" where \"A = False or False or True\".\nLet's evaluate A: A = False or False or True = True (because at least one of the three conditions is True).\nPlugging in A, we get: Z = not ( A ) = not True = False. So the answer is False.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 96,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( False ) or not True = A or B\" where \"A = False or False\" and \"B = not True\".\nLet's evaluate A: A = False or False = False.\nLet's evaluate B: B = not True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 238,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and not ( not not True ) = A and B\" where \"A = False\" and \"B = not ( not not True )\".\nLet's evaluate B: B = not ( not not True ) = not (not not True) = not True = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 137,
+   "hit_cap": false
+  },
+  {
+   "question": 183,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not True and False or True ) = A or B\" where \"A = not True and False\" and \"B = True\".\nLet's evaluate A: A = not True and False = False and False = False.\nLet's evaluate B: B = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 194,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( A or B )\" where \"A = False and not False\" and \"B = False and True\".\nLet's evaluate A: A = False and not False = False.\nLet's evaluate B: B = False and True = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 130,
+   "hit_cap": false
+  },
+  {
+   "question": 122,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( False or ( False ) ) = not ( A )\" where \"A = False or ( False )\".\nLet's evaluate A: A = False or ( False ) = False.\nPlugging in A, we get: Z = not ( A ) = not False = True. So the answer is True.\n\n",
+   "n_tokens": 117,
+   "hit_cap": false
+  },
+  {
+   "question": 25,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( False or not False or False ) = A or B\" where \"A = False or not False\" and \"B = False\".\nLet's evaluate A: A = False or not False = False or True = True.\nLet's evaluate B: B = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 108,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and ( False or not False ) = A and B\" where \"A = False\" and \"B = False or not False\".\nLet's evaluate B: B = False or not False = False or True = True.\nPlugging in A and B, we get: Z = A and B = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 127,
+   "hit_cap": false
+  },
+  {
+   "question": 222,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( False or not False ) = A or B\" where \"A = False\" and \"B = False or not False\".\nLet's evaluate B: B = False or not False = False or True = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 127,
+   "hit_cap": false
+  },
+  {
+   "question": 176,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not True ) and ( False ) = A and B\" where \"A = not True\" and \"B = False\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 245,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not ( False ) ) or False = A or B\" where \"A = not ( False ) = True\" and \"B = False\".\nLet's evaluate A and B: A = True and B = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 126,
+   "hit_cap": false
+  },
+  {
+   "question": 95,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or not False and ( False ) = A or B\" where \"A = False\" and \"B = not False and ( False )\".\nLet's evaluate B: B = not False and ( False ) = not False and False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 132,
+   "hit_cap": false
+  },
+  {
+   "question": 225,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False and False or True or False = A or B\" where \"A = not False and False\" and \"B = True or False\".\nLet's evaluate A: A = not False and False = True and False = False.\nLet's evaluate B: B = True or False = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 9,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or ( True or False ) = A or B\" where \"A = not True\" and \"B = True or False\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = True or False = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 216,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not False or False and True ) = ( A or B )\" where \"A = not False\" and \"B = False and True\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = False and True = False.\nPlugging in A and B, we get: Z = ( A or B ) = ( True or False ) = True. So the answer is True.\n\n",
+   "n_tokens": 139,
+   "hit_cap": false
+  },
+  {
+   "question": 126,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( True or False or True ) = not ( A )\" where \"A = True or False or True\".\nLet's evaluate A: A = True or False or True = True.\nPlugging in A, we get: Z = not ( A ) = not True = False. So the answer is False.\n\n",
+   "n_tokens": 117,
+   "hit_cap": false
+  },
+  {
+   "question": 213,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or False or ( True and True ) = A or B\" where \"A = not True or False\" and \"B = True and True\".\nLet's evaluate A: A = not True or False = True or False = True.\nLet's evaluate B: B = True and True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 144,
+   "hit_cap": false
+  },
+  {
+   "question": 136,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True and True and not not False = A and B\" where \"A = not True and True\" and \"B = not not False\".\nLet's evaluate A: A = not True and True = not True and True = False or True = True.\nLet's evaluate B: B = not not False = not False = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 150,
+   "hit_cap": false
+  },
+  {
+   "question": 35,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or not False and not False = A or B\" where \"A = not True\" and \"B = not False and not False\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = not False and not False = not False = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 141,
+   "hit_cap": false
+  },
+  {
+   "question": 87,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and not ( False or False ) = A and B\" where \"A = False\" and \"B = not ( False or False )\".\nLet's evaluate B: B = not ( False or False ) = not (True) = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 132,
+   "hit_cap": false
+  },
+  {
+   "question": 231,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and not ( ( True ) ) = A and B\" where \"A = False\" and \"B = not ( True )\".\nLet's evaluate B: B = not ( True ) = not True = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 126,
+   "hit_cap": false
+  },
+  {
+   "question": 44,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or True or not False or False = A or B\" where \"A = True or True\" and \"B = not False or False\".\nLet's evaluate A: A = True or True = True.\nLet's evaluate B: B = not False or False = not (False) or False = True or False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 149,
+   "hit_cap": false
+  },
+  {
+   "question": 89,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or not False or ( True and True ) = A or B\" where \"A = False or not False\" and \"B = True and True\".\nLet's evaluate A: A = False or not False = False or True = True.\nLet's evaluate B: B = True and True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 144,
+   "hit_cap": false
+  },
+  {
+   "question": 214,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True and True and False and True = A and B\" where \"A = not True and True\" and \"B = False and True\".\nLet's evaluate A: A = not True and True = not (True) and True = False and True = True.\nLet's evaluate B: B = False and True = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 149,
+   "hit_cap": false
+  },
+  {
+   "question": 69,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( False or A )\" where \"A = True and not True\".\nLet's evaluate A: A = True and not True = False.\nPlugging in A, we get: Z = ( False or A ) = ( False or False ) = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 115,
+   "hit_cap": false
+  },
+  {
+   "question": 221,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( False or B )\" where \"B = not False and False\".\nLet's evaluate B: B = not False and False = not (True and False) = not False = True.\nPlugging in B, we get: Z = ( False or B ) = ( False or True ) = True. So the answer is True.\n\n",
+   "n_tokens": 121,
+   "hit_cap": false
+  },
+  {
+   "question": 12,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or False or not not True = A or B\" where \"A = not True or False\" and \"B = not not True\".\nLet's evaluate A: A = not True or False = True or False = True.\nLet's evaluate B: B = not not True = not (not True) = not False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 151,
+   "hit_cap": false
+  },
+  {
+   "question": 1,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and not not ( not False ) = A and B\" where \"A = True\" and \"B = not not ( not False )\".\nLet's evaluate B: B = not not ( not False ) = not not (True) = not not True = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 137,
+   "hit_cap": false
+  },
+  {
+   "question": 49,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( not False ) and True = A or B\" where \"A = False\" and \"B = ( not False ) and True\".\nLet's evaluate B: B = ( not False ) and True = not False and True = True and True = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 163,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not True and True and not True = A and B\" where \"A = not not True\" and \"B = True and not True\".\nLet's evaluate A: A = not not True = not (not True) = not False = True.\nLet's evaluate B: B = True and not True = not True.\nPlugging in A and B, we get: Z = A and B = True and not True = False. So the answer is False.\n\n",
+   "n_tokens": 149,
+   "hit_cap": false
+  },
+  {
+   "question": 16,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not False and not not not False = A and B\" where \"A = not not False\" and \"B = not not not False\".\nLet's evaluate A: A = not not False = not False = True.\nLet's evaluate B: B = not not not False = not (not False) = not True = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 150,
+   "hit_cap": false
+  },
+  {
+   "question": 99,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and not False and True or True = A or B\" where \"A = True and not False and True\" and \"B = True\".\nLet's evaluate A: A = True and not False and True = True and True and True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 161,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or not not ( not False ) = A or B\" where \"A = True\" and \"B = not not ( not False )\".\nLet's evaluate B: B = not not ( not False ) = not not (not False) = not (not False) = not False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 76,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or A\" where \"A = True and not not not False\".\nLet's evaluate A: A = True and not not not False = True and not not True = True and True = True.\nPlugging in A, we get: Z = False or A = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 120,
+   "hit_cap": false
+  },
+  {
+   "question": 55,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( True ) and False or not False = A or B\" where \"A = True and False\" and \"B = not False\".\nLet's evaluate A: A = True and False = False.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 91,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( False ) or B\" where \"B = not False or True\".\nLet's evaluate B: B = not False or True = not False or True = True or True = True.\nPlugging in B, we get: Z = ( False ) or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 119,
+   "hit_cap": false
+  },
+  {
+   "question": 205,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and ( not ( True ) ) = A and B\" where \"A = True\" and \"B = not ( True )\".\nLet's evaluate B: B = not ( True ) = not True = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 126,
+   "hit_cap": false
+  },
+  {
+   "question": 174,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or True or ( True and False ) = A or B\" where \"A = not False\" and \"B = True and False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = True and False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 149,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or B\" where \"B = not True and not not False\".\nLet's evaluate B: B = not True and not not False = not True and not (not False) = not True and False = False.\nPlugging in B, we get: Z = False or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 124,
+   "hit_cap": false
+  },
+  {
+   "question": 217,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( A or B ) or C\" where \"A = True or False\", \"B = not True\".\nLet's evaluate A: A = True or False = True.\nLet's evaluate B: B = not True = False.\nPlugging in A and B, we get: Z = ( A or B ) or C = (True or False) or False = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 140,
+   "hit_cap": false
+  },
+  {
+   "question": 130,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and False and not True and False = A and B\" where \"A = False and False\" and \"B = not True and False\".\nLet's evaluate A: A = False and False = False.\nLet's evaluate B: B = not True and False = not (True and False) = not (False) = True.\nPlugging in A and B, we get: Z = A and B = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 150,
+   "hit_cap": false
+  },
+  {
+   "question": 178,
+   "gold": "True",
+   "answer": "False",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( not not False ) and True = A and True\" where \"A = not ( not False )\".\nLet's evaluate A: A = not ( not False ) = not (True) = False.\nPlugging in A, we get: Z = A and True = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 122,
+   "hit_cap": false
+  },
+  {
+   "question": 189,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False and ( False or False ) = A and B\" where \"A = not False\" and \"B = False or False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = False or False = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 248,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and ( not True or False ) = A and B\" where \"A = True\" and \"B = not True or False\".\nLet's evaluate B: B = not True or False = not True or True = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 206,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and False and not True or False = A or B\" where \"A = True and False and not True\" and \"B = False\".\nLet's evaluate A: A = True and False and not True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 127,
+   "hit_cap": false
+  },
+  {
+   "question": 241,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( not not not True ) = A or B\" where \"A = False\" and \"B = not not not True\".\nLet's evaluate B: B = not not not True = not (not not True) = not True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 125,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or A\" where \"A = False and not not not False\".\nLet's evaluate A: A = False and not not not False = False and not not True = False and True = False.\nPlugging in A, we get: Z = False or A = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 120,
+   "hit_cap": false
+  },
+  {
+   "question": 159,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( False ) and False or not False = A or B\" where \"A = False and False\" and \"B = not False\".\nLet's evaluate A: A = False and False = False.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 168,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or A\" where \"A = True and False and False\".\nLet's evaluate A: A = True and False and False = False.\nPlugging in A, we get: Z = not True or A = not True or False = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 115,
+   "hit_cap": false
+  },
+  {
+   "question": 43,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or ( A and B )\" where \"A = True and not True\" and \"B = not not True\".\nLet's evaluate A: A = True and not True = False.\nLet's evaluate B: B = not not True = not (not True) = not False = True.\nPlugging in A and B, we get: Z = not False or ( A and B ) = True or (False and True) = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 155,
+   "hit_cap": false
+  },
+  {
+   "question": 72,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not False ) and False or True = A or B\" where \"A = ( not False ) and False\" and \"B = True\".\nLet's evaluate A: A = ( not False ) and False = True and False = False.\nLet's evaluate B: B = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 140,
+   "hit_cap": false
+  },
+  {
+   "question": 152,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not ( False ) and False ) = A and B\" where \"A = not ( False )\" and \"B = False\".\nLet's evaluate A: A = not ( False ) = not False = True.\nLet's evaluate B: B = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 135,
+   "hit_cap": false
+  },
+  {
+   "question": 97,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or ( False and True and True ) = A or B\" where \"A = not True\" and \"B = False and True and True\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = False and True and True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 140,
+   "hit_cap": false
+  },
+  {
+   "question": 11,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or ( A )\" where \"A = True and False and False\".\nLet's evaluate A: A = True and False and False = False.\nPlugging in A, we get: Z = not False or A = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 111,
+   "hit_cap": false
+  },
+  {
+   "question": 52,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or ( ( not True ) ) = A or B\" where \"A = True\" and \"B = ( not True )\".\nLet's evaluate B: B = ( not True ) = not True = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 126,
+   "hit_cap": false
+  },
+  {
+   "question": 185,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not False ) or ( False ) = A or B\" where \"A = not False\" and \"B = False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 224,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or ( not False ) or True = A or B\" where \"A = True\" and \"B = not False\".\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 119,
+   "hit_cap": false
+  },
+  {
+   "question": 232,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or ( not not False ) = A or B\" where \"A = not False\" and \"B = not not False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = not not False = not False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 137,
+   "hit_cap": false
+  },
+  {
+   "question": 220,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and not True and True or False = A or B\" where \"A = False and not True and True\" and \"B = False\".\nLet's evaluate A: A = False and not True and True = False and False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 131,
+   "hit_cap": false
+  },
+  {
+   "question": 32,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( True ) and True or not True = A or B\" where \"A = True and True\" and \"B = not True\".\nLet's evaluate A: A = True and True = True.\nLet's evaluate B: B = not True = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 15,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not not ( True and False ) = not not ( A )\" where \"A = not ( True and False )\".\nLet's evaluate A: A = not ( True and False ) = not (True and False) = not True and not False = True and False = False.\nPlugging in A, we get: Z = not not ( A ) = not not (False) = not False = True. So the answer is True.\n\n",
+   "n_tokens": 144,
+   "hit_cap": false
+  },
+  {
+   "question": 66,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( False ) or not not True = A or B\" where \"A = not ( False ) = True\" and \"B = not not True = not (not True) = True\".\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 121,
+   "hit_cap": false
+  },
+  {
+   "question": 78,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not True ) and True and False = A and B\" where \"A = not True\" and \"B = True and False\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = True and False = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 131,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( True ) and not True or True = A or B\" where \"A = True and not True\" and \"B = True\".\nLet's evaluate A: A = True and not True = False.\nLet's evaluate B: B = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 132,
+   "hit_cap": false
+  },
+  {
+   "question": 195,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False and not not True and True = A and B and C\" where \"A = not False\", \"B = not not True\", and \"C = True\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = not not True = not (not True) = not False = True.\nLet's evaluate C: C = True.\nPlugging in A, B, and C, we get: Z = A and B and C = True and True and True = True. So the answer is True.\n\n",
+   "n_tokens": 166,
+   "hit_cap": false
+  },
+  {
+   "question": 144,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or ( not False and True ) or True = A or B\" where \"A = True\" and \"B = not False and True\".\nLet's evaluate B: B = not False and True = not (False) and True = True and True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 200,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or False or ( A )\" where \"A = True and not False\".\nLet's evaluate A: A = True and not False = True and True = True.\nPlugging in A, we get: Z = False or False or A = False or False or True = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 121,
+   "hit_cap": false
+  },
+  {
+   "question": 85,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not ( False and not False ) = not not ( A )\" where \"A = False and not False\".\nLet's evaluate A: A = False and not False = False and True = False.\nPlugging in A, we get: Z = not not ( A ) = not not (False) = not False = True. So the answer is True.\n\n",
+   "n_tokens": 127,
+   "hit_cap": false
+  },
+  {
+   "question": 100,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or not False or not not True = A or B\" where \"A = False or not False\" and \"B = not not True\".\nLet's evaluate A: A = False or not False = False or True = True.\nLet's evaluate B: B = not not True = not (not True) = not False = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 151,
+   "hit_cap": false
+  },
+  {
+   "question": 123,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( True or True ) and True = A and B\" where \"A = not ( True or True )\" and \"B = True\".\nLet's evaluate A: A = not ( True or True ) = not True = False.\nPlugging in A and B, we get: Z = A and B = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 129,
+   "hit_cap": false
+  },
+  {
+   "question": 47,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not ( not False or True ) = not not ( A )\" where \"A = not False or True\".\nLet's evaluate A: A = not False or True = True or True = True.\nPlugging in A, we get: Z = not not ( A ) = not not (True) = not not False = True. So the answer is True.\n\n",
+   "n_tokens": 128,
+   "hit_cap": false
+  },
+  {
+   "question": 197,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True or False and True or False = A or B\" where \"A = not True\" and \"B = False and True or False\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = False and True or False = (False and True) or False = False or False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 150,
+   "hit_cap": false
+  },
+  {
+   "question": 196,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( A or B )\" where \"A = True and True\" and \"B = False and not True\".\nLet's evaluate A: A = True and True = True.\nLet's evaluate B: B = False and not True = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 130,
+   "hit_cap": false
+  },
+  {
+   "question": 128,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and True and not not not False = A and B\" where \"A = True and True\" and \"B = not not not False\".\nLet's evaluate A: A = True and True = True.\nLet's evaluate B: B = not not not False = not (not (not False)) = not (not True) = True.\nPlugging in A and B, we get: Z = A and B = True and True = True. So the answer is True.\n\n",
+   "n_tokens": 152,
+   "hit_cap": false
+  },
+  {
+   "question": 109,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or not True or True and False = A or B\" where \"A = False or not True\" and \"B = True and False\".\nLet's evaluate A: A = False or not True = False or False = False.\nLet's evaluate B: B = True and False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 209,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or ( not False and False and False ) = True or B\" where \"B = not False and False and False\".\nLet's evaluate B: B = not False and False and False = False and False and False = False.\nPlugging in B, we get: Z = True or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 127,
+   "hit_cap": false
+  },
+  {
+   "question": 193,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( not False ) and False = A or B\" where \"A = False\" and \"B = ( not False ) and False\".\nLet's evaluate B: B = ( not False ) and False = not False and False = False and False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 24,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( True and not not not True ) = ( A ) \" where \"A = True and not not not True\".\nLet's evaluate A: A = True and not not not True = True and not not True = True and not True = False.\nPlugging in A, we get: Z = ( A ) = (False) = False. So the answer is False.\n\n",
+   "n_tokens": 130,
+   "hit_cap": false
+  },
+  {
+   "question": 84,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or ( ( False ) ) = A or B\" where \"A = not False\" and \"B = ( False )\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = ( False ) = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 138,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( not True ) and True or True = A or B\" where \"A = ( not True ) and True\" and \"B = True\".\nLet's evaluate A: A = ( not True ) and True = not True and True = False.\nLet's evaluate B: B = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 141,
+   "hit_cap": false
+  },
+  {
+   "question": 153,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or ( A )\" where \"A = True and not True\".\nLet's evaluate A: A = True and not True = False.\nPlugging in A, we get: Z = False or ( A ) = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 109,
+   "hit_cap": false
+  },
+  {
+   "question": 18,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and False and False or not False = A or B\" where \"A = False and False and False\" and \"B = not False\".\nLet's evaluate A: A = False and False and False = False.\nLet's evaluate B: B = not False = True.\nPlugging in A and B, we get: Z = A or B = False or True = True. So the answer is True.\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 170,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True and ( False ) and False = A and B\" where \"A = not True\" and \"B = False and False\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = False and False = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 243,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False and False and True or False = A or B\" where \"A = not False and False and True\" and \"B = False\".\nLet's evaluate A: A = not False and False and True = True and False and True = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 60,
+   "gold": "False",
+   "answer": "True",
+   "correct": false,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not ( False and not True ) = not not ( A )\" where \"A = False and not True\".\nLet's evaluate A: A = False and not True = False and False = False.\nPlugging in A, we get: Z = not not ( A ) = not not (False) = not False = True. So the answer is True.\n\n",
+   "n_tokens": 127,
+   "hit_cap": false
+  },
+  {
+   "question": 188,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or not not False and False = A or B\" where \"A = not False\" and \"B = not not False and False\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = not not False and False = not False and False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 228,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and not True and True and False = A and B\" where \"A = False and not True\" and \"B = True and False\".\nLet's evaluate A: A = False and not True = False.\nLet's evaluate B: B = True and False = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 31,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not not not ( not False ) = not not not ( A )\" where \"A = not ( not False )\".\nLet's evaluate A: A = not ( not False ) = not (not False) = not True = False.\nPlugging in A, we get: Z = not not not ( A ) = not not not (False) = not not True = not False = True. So the answer is True.\n\n",
+   "n_tokens": 141,
+   "hit_cap": false
+  },
+  {
+   "question": 13,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True and True and False and not True = A and B\" where \"A = True and True and False\" and \"B = not True\".\nLet's evaluate A: A = True and True and False = False.\nLet's evaluate B: B = not True = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 105,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False or ( False ) or True = A or B\" where \"A = not False\" and \"B = False or True\".\nLet's evaluate A: A = not False = True.\nLet's evaluate B: B = False or True = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 81,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not not not False or False and False = A or B\" where \"A = not not not False\" and \"B = False and False\".\nLet's evaluate A: A = not not not False = not not True = True.\nLet's evaluate B: B = False and False = False.\nPlugging in A and B, we get: Z = A or B = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 143,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( True or True or not False ) = A\" where \"A = True or True or not False\".\nLet's evaluate A: A = True or True = True.\nPlugging in A, we get: Z = A = True. So the answer is True.\n\n",
+   "n_tokens": 108,
+   "hit_cap": false
+  },
+  {
+   "question": 160,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False and True or ( True ) = A or B\" where \"A = not False and True\" and \"B = ( True )\".\nLet's evaluate A: A = not False and True = True and True = True.\nLet's evaluate B: B = ( True ) = True.\nPlugging in A and B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 120,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True and True or True and False = A or B\" where \"A = not True and True\" and \"B = True and False\".\nLet's evaluate A: A = not True and True = not True and True = False.\nLet's evaluate B: B = True and False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 77,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( True ) and True and not True = A and B\" where \"A = ( True ) and True\" and \"B = not True\".\nLet's evaluate A: A = ( True ) and True = True.\nLet's evaluate B: B = not True = False.\nPlugging in A and B, we get: Z = A and B = True and False = False. So the answer is False.\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 226,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False and not ( not not False ) = A and B\" where \"A = False\" and \"B = not ( not not False )\".\nLet's evaluate B: B = not ( not not False ) = not ( not False ) = not True = False.\nPlugging in A and B, we get: Z = A and B = False and False = False. So the answer is False.\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 117,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or A\" where \"A = False and False or not True\".\nLet's evaluate A: A = False and False = False.\nPlugging in A, we get: Z = False or A = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 107,
+   "hit_cap": false
+  },
+  {
+   "question": 3,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = False or not ( True ) and False = A or B\" where \"A = False\" and \"B = not ( True ) and False\".\nLet's evaluate B: B = not ( True ) and False = not True and False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 132,
+   "hit_cap": false
+  },
+  {
+   "question": 119,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not True and ( True and True ) = A and B\" where \"A = not True\" and \"B = True and True\".\nLet's evaluate A: A = not True = False.\nLet's evaluate B: B = True and True = True.\nPlugging in A and B, we get: Z = A and B = False and True = False. So the answer is False.\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 83,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = True or ( True or not False ) = A or B\" where \"A = True\" and \"B = True or not False\".\nLet's evaluate B: B = True or not False = True or True = True.\nPlugging in B, we get: Z = A or B = True or True = True. So the answer is True.\n\n",
+   "n_tokens": 125,
+   "hit_cap": false
+  },
+  {
+   "question": 90,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False and False and False or False = A or B\" where \"A = not False and False and False\" and \"B = False\".\nLet's evaluate A: A = not False and False and False = not False and False = True and False = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 101,
+   "gold": "True",
+   "answer": "True",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = ( A or B ) or C\" where \"A = True or not False\", \"B = False\", and \"C = False\".\nLet's evaluate A: A = True or not False = True or True = True.\nPlugging in A, B, and C, we get: Z = ( A or B ) or C = (True or False) or False = True or False = True. So the answer is True.\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 64,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not ( True or True or False ) = not ( A )\" where \"A = True or True or False\".\nLet's evaluate A: A = True or True or False = True or (True or False) = True or True = True.\nPlugging in A, we get: Z = not ( A ) = not True = False. So the answer is False.\n\n",
+   "n_tokens": 129,
+   "hit_cap": false
+  },
+  {
+   "question": 154,
+   "gold": "False",
+   "answer": "False",
+   "correct": true,
+   "text": "Remember that (i) expressions inside brackets are always evaluated first and that (ii) the order of operations from highest priority to lowest priority is \"not\", \"and\", \"or\", respectively.\nWe first simplify this expression \"Z\" as follows: \"Z = not False and not True or not True = A or B\" where \"A = not False and not True\" and \"B = not True\".\nLet's evaluate A: A = not False and not True = True and False = False.\nLet's evaluate B: B = not True = not (True) = False.\nPlugging in A and B, we get: Z = A or B = False or False = False. So the answer is False.\n\n",
+   "n_tokens": 147,
+   "hit_cap": false
+  }
+ ]
+}

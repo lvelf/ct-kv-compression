@@ -1,0 +1,1817 @@
+{
+ "task": "logical_deduction_seven_objects",
+ "seed": 0,
+ "arm": "S",
+ "n": 200,
+ "accuracy": 0.475,
+ "no_answer": 0.01,
+ "hit_cap": 2,
+ "mean_tokens": 164.69,
+ "prefix_tokens": 2901,
+ "n_demos": 9,
+ "segmentation_mismatches_in_first_20": 0,
+ "prefix_sha256": "e3c668a6e45194bdf6fc92f15c818ae8beaa3f216fe18435779e21387ecdbb68",
+ "seconds": 215.80893358192407,
+ "rows": [
+  {
+   "question": 5,
+   "gold": "(B)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "Ada finished above Mya, so Mya is 6th or 7th.\nAda finished second-to-last, so Ada is 6th.\nEli finished below Joe, so Joe is 4th or 5th.\nEli finished above Eve, so Eve is 5th or 6th.\nMel finished third, so Mel is 3rd.\nRob finished fourth, so Rob is 4th.\nNow, we have the order: 1st - ?, 2nd - ?, 3rd - Mel, 4th - Rob, 5th - Eve, 6th - Ada, 7th - Mya. Since Eli finished below Joe, Eli is 5th or 6th. Since Eli finished above Eve, Eli is 5th. So the answer is (E).\n\n",
+   "n_tokens": 170,
+   "hit_cap": false
+  },
+  {
+   "question": 42,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "The apples are the cheapest.\nThe loquats are less expensive than the oranges.\nThe oranges are the third-most expensive.\nThe kiwis are more expensive than the pears.\nThe mangoes are more expensive than the watermelons.\nThe loquats are more expensive than the kiwis.\nSo the answer is (E).",
+   "n_tokens": 67,
+   "hit_cap": false
+  },
+  {
+   "question": 19,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The green book is to the left of the gray book, so the order is: green, gray, ?.\nThe gray book is the third from the right, so the order is: green, gray, ?, ?, ?, ?, white.\nThe orange book is the second from the left, so the order is: green, orange, gray, ?, ?, ?, white.\nThe black book is to the right of the yellow book, so the order is: green, orange, gray, yellow, black, ?, white.\nThe black book is the third from the left, so the order is: green, orange, gray, yellow, black, ?, white. So the answer is (A).\n\n",
+   "n_tokens": 139,
+   "hit_cap": false
+  },
+  {
+   "question": 8,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The convertible is the second-oldest, so it's not the oldest.\nThe tractor is the fourth-newest, so it's not the oldest.\nThe minivan is older than the truck, so the truck is not the oldest.\nThe truck is older than the limousine, so the limousine is not the oldest.\nThe hatchback is the third-oldest, so it's not the oldest.\nThe bus is newer than the limousine, so the limousine is not the oldest.\nSo, the oldest is either the minivan or the truck. But the minivan is older than the truck, so the minivan is the oldest. So the answer is (C).\n\n",
+   "n_tokens": 143,
+   "hit_cap": false
+  },
+  {
+   "question": 139,
+   "gold": "(E)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "Eli finished first, so he is the first.\nMya finished below Joe, so Mya is 6th.\nJoe finished second-to-last, so Joe is 6th.\nRob finished third-to-last, so Rob is 5th.\nAna finished third, so Ana is 3rd.\nMel finished second, so Mel is 2nd.\nNow, we have the order: 1st - Eli, 2nd - Mel, 3rd - Ana, 4th - ?, 5th - Rob, 6th - Joe, 7th - Mya. So the answer is (F).\n\n",
+   "n_tokens": 129,
+   "hit_cap": false
+  },
+  {
+   "question": 7,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The peaches are the cheapest.\nThe apples are the second-cheapest.\nThe loquats are the third-cheapest.\nThe plums are the fourth-most expensive.\nThe kiwis are more expensive than the mangoes.\nThe oranges are less expensive than the mangoes.\nSo the order is: peaches, apples, loquats, oranges, mangoes, kiwis, plums. So the answer is (G).\n\n",
+   "n_tokens": 87,
+   "hit_cap": false
+  },
+  {
+   "question": 235,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "Amy finished last, so she is 7th.\nAna finished third-to-last, so she is 6th.\nAda finished above Mel, so Ada is 4th or 5th.\nDan finished above Ada, so Dan is 3rd.\nEve finished third, so Eve is 3rd.\nDan finished below Eli, so Eli is 1st or 2nd.\nSince Ada finished above Mel, Ada is 4th. So the order is: 1st - ?, 2nd - ?, 3rd - Eve, 4th - Ada, 5th - ?, 6th - Ana, 7th - Amy. Since Dan finished above Ada, Dan is 3rd. So the order is: 1st - ?, 2nd - ?, 3rd - Dan, 4th - Ada, 5th - ?, 6th - Ana, 7th - Amy. Since Eve finished third, Eve is 3rd. So the order is: 1st - ?, 2nd - ?, 3rd - Eve, 4th - Ada, 5th - ?, 6th - Ana, 7th - Amy. Since Dan finished below Eli, Eli is 1st. So the answer is (A).\n\n",
+   "n_tokens": 266,
+   "hit_cap": false
+  },
+  {
+   "question": 104,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The raven is to the left of the quail, so the raven is the first.\nThe blue jay is the second from the left, so the sequence is: raven, ?, blue jay.\nThe robin is the third from the left, so the sequence is: raven, ?, ?, blue jay.\nThe robin is to the right of the hummingbird, so the hummingbird is the second.\nThe falcon is to the right of the quail, so the quail is the fourth.\nThe cardinal is the third from the right, so the sequence is: ?, ?, ?, quail, ?, cardinal.\nSo the answer is (C).\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 135,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The plums are the cheapest.\nThe loquats are the third-cheapest.\nSo, the order is: loquats, ?, ?, ?, ?, ?, plums.\nThe watermelons are the third-most expensive.\nSo, the order is: loquats, ?, ?, watermelons, ?, ?, plums.\nThe apples are more expensive than the oranges.\nSo, the order is: loquats, ?, oranges, watermelons, ?, ?, plums.\nThe kiwis are the most expensive.\nSo, the order is: loquats, ?, oranges, watermelons, ?, kiwis, plums.\nThe apples are less expensive than the peaches.\nSo, the order is: loquats, ?, oranges, watermelons, apples, kiwis, plums.\nSo the answer is (D).\n\n",
+   "n_tokens": 171,
+   "hit_cap": false
+  },
+  {
+   "question": 28,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The minivan is the oldest.\nThe truck is older than the station wagon.\nThe truck is newer than the limousine.\nThe bus is newer than the convertible.\nThe bus is older than the tractor.\nThe limousine is newer than the tractor.\nSo, the order is: minivan, truck, station wagon, limousine, convertible, bus, tractor. So the answer is (G).\n\n",
+   "n_tokens": 83,
+   "hit_cap": false
+  },
+  {
+   "question": 21,
+   "gold": "(C)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "The cardinal is the second from the right, so the order is: ?, ?, ?, ?, ?, ?, cardinal.\nThe hawk is the rightmost, so the order is: ?, ?, ?, ?, ?, hawk, cardinal.\nThe owl is to the left of the hummingbird, so the order is: ?, ?, owl, hummingbird, ?, hawk, cardinal.\nThe robin is to the left of the quail, so the order is: ?, robin, owl, hummingbird, quail, hawk, cardinal.\nThe owl is to the right of the crow, so the robin is the fourth from the left, and the crow is the third from the left.\nSo, the order is: crow, robin, owl, hummingbird, quail, ?, hawk, cardinal. So the answer is (E).\n\n",
+   "n_tokens": 162,
+   "hit_cap": false
+  },
+  {
+   "question": 242,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The green book is to the left of the purple book, so the order is: green, purple, ?.\nThe white book is to the right of the orange book, so the order is: green, purple, orange, white, ?.\nThe green book is to the right of the brown book, so the order is: brown, green, purple, orange, white, ?.\nThe yellow book is to the right of the white book, so the order is: brown, green, purple, orange, white, yellow, ?.\nThe red book is to the right of the yellow book, so the order is: brown, green, purple, orange, white, yellow, red.\nThe brown book is to the right of the red book, so the order is: brown, green, purple, orange, white, yellow, red, brown.\nSo the answer is (F).\n\n",
+   "n_tokens": 181,
+   "hit_cap": false
+  },
+  {
+   "question": 186,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "Ana finished second-to-last, so she is either 6th or 7th.\nJoe finished above Ana, so Joe is either 1st, 2nd, 3rd, or 4th.\nMya finished fourth, so Joe is not 4th.\nDan finished third, so Joe is not 3rd.\nAda finished second, so Joe is not 2nd.\nSo, Joe is 1st. Ana is 6th or 7th. Eli finished third-to-last, so Eli is 5th.\nNow, we have the order: 1st - Joe, 2nd - Ada, 3rd - Dan, 4th - Mya, 5th - Eli, 6th - Ana, 7th - ?. So the answer is (G).\n\n",
+   "n_tokens": 168,
+   "hit_cap": false
+  },
+  {
+   "question": 157,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Ada finished below Amy, so Amy is either 2nd or 3rd. Amy finished third, so Amy is 3rd.\nDan finished below Ada, so Dan is either 4th or 5th. Dan finished below Ada, so Dan is 4th.\nJoe finished below Dan, so Joe is either 5th or 6th. Mel finished third-to-last, so Mel is 6th.\nRob finished below Mya, so Mya is either 5th or 6th. Since Mel is 6th, Mya is 5th.\nNow, we have the order: 1st - ?, 2nd - ?, 3rd - Amy, 4th - Dan, 5th - Mya, 6th - Mel, 7th - ?. So the answer is (A).\n\n",
+   "n_tokens": 174,
+   "hit_cap": false
+  },
+  {
+   "question": 46,
+   "gold": "(D)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Ana finished last, so she is 7th.\nMya finished above Rob, so Mya is 4th or 5th.\nDan finished above Mya, so Dan is 3rd or 5th.\nRob finished fourth, so Rob is 4th.\nEli finished second, so Eli is 2nd.\nMel finished above Ada, so Mel is 1st or 6th.\nSince Ana is 7th, Mel cannot be 1st. So Mel is 6th.\nSo the order is: 1st - ?, 2nd - Eli, 3rd - Dan, 4th - Rob, 5th - Mya, 6th - Mel, 7th - Ana. So the answer is (A).\n\n",
+   "n_tokens": 160,
+   "hit_cap": false
+  },
+  {
+   "question": 140,
+   "gold": "(E)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The blue jay is the third from the left. The falcon is the fourth from the left. So, the sequence so far is: [blank, blank, blue jay, falcon, ?].\nThe hummingbird is to the left of the owl. So, the sequence so far is: [blank, hummingbird, blue jay, falcon, owl, ?].\nThe robin is the rightmost. So, the sequence is: [blank, hummingbird, blue jay, falcon, owl, ?, robin].\nThe blue jay is to the left of the hawk. So, the sequence is: [blank, hummingbird, blue jay, falcon, owl, hawk, robin].\nThe cardinal is the second from the right. So, the sequence is: [blank, hummingbird, blue jay, falcon, owl, hawk, robin, cardinal].\nSo the answer is (A).\n\n",
+   "n_tokens": 190,
+   "hit_cap": false
+  },
+  {
+   "question": 229,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "The purple book is the leftmost.\nThe green book is to the left of the orange book.\nThe orange book is to the left of the gray book.\nSo, the order is: purple, green, orange, gray.\nThe black book is the third from the left, so it's the third in the sequence.\nThe green book is the third from the right, so it's the third from the end.\nSo, the order is: purple, green, orange, gray, black, ?, ?.\nThe brown book is to the right of the yellow book. So, the brown book is the last.\nSo, the order is: purple, green, orange, gray, black, yellow, brown. So the answer is (E).\n\n",
+   "n_tokens": 151,
+   "hit_cap": false
+  },
+  {
+   "question": 23,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "The mangoes are the cheapest.\nThe kiwis are the third-cheapest.\nSo, the order is: mangoes, kiwis, ?, ?, ?, ?, ?.\nThe oranges are more expensive than the peaches. So, the peaches are the second-most expensive.\nThe peaches are the second-most expensive. So, the order is: mangoes, kiwis, ?, peaches, ?, ?, ?.\nThe cantaloupes are the fourth-most expensive. So, the order is: mangoes, kiwis, ?, peaches, cantaloupes, ?, ?.\nThe pears are less expensive than the cantaloupes. So, the order is: mangoes, kiwis, pears, peaches, cantaloupes, ?, ?.\nThe watermelons are the last. So, the order is: mangoes, kiwis, pears, peaches, cantaloupes, oranges, watermelons. So the answer is (E).\n\n",
+   "n_tokens": 202,
+   "hit_cap": false
+  },
+  {
+   "question": 208,
+   "gold": "(E)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Eve finished above Amy, so Eve is either 1st or 2nd. Dan finished second, so Eve must be 1st. Amy finished third, so Amy is 3rd. Ana finished third-to-last, so Ana is 5th. Mel finished last, so Mel is 7th. Ada finished below Ana, so Ada is 6th. Now, we have the order: 1st - Eve, 2nd - Dan, 3rd - Amy, 4th - ?, 5th - Ana, 6th - Ada, 7th - Mel. Since Dan finished second, Dan cannot be 4th. So the answer is (A).\n\n",
+   "n_tokens": 144,
+   "hit_cap": false
+  },
+  {
+   "question": 94,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "Rob finished second, so he is not last.\nRob finished above Eve, so Eve is not second.\nJoe finished above Ada, so Ada is not second.\nJoe finished below Eve, so Eve is not first.\nAda finished above Ana, so Ana is not second.\nEli finished third-to-last, so Eli is 6th.\nNow, we have the order: 1st - ?, 2nd - Rob, 3rd - ?, 4th - ?, 5th - ?, 6th - Eli, 7th - ?.\nSince Rob finished second, Rob cannot be first. So the answer is (D).\n\n",
+   "n_tokens": 130,
+   "hit_cap": false
+  },
+  {
+   "question": 103,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The red book is the leftmost.\nThe green book is to the left of the blue book.\nThe purple book is the fourth from the left.\nThe brown book is the third from the left.\nThe gray book is the third from the right.\nThe orange book is the rightmost.\nSo, the order is: red, green, blue, ?, ?, ?, orange.\nThe purple book is the fourth from the left, so it's the fourth in the sequence.\nThe brown book is the third from the left, so it's the third in the sequence.\nSo, the order is: red, green, blue, brown, purple, ?, orange.\nThe gray book is the third from the right, so it's the third from the end.\nSo, the order is: red, green, blue, brown, purple, gray, orange. So the answer is (G).\n\n",
+   "n_tokens": 178,
+   "hit_cap": false
+  },
+  {
+   "question": 54,
+   "gold": "(B)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Amy finished last, so she is 7th.\nAna finished third-to-last, so Ana is 6th.\nAda finished above Mel, so Ada is 4th or 5th.\nDan finished above Ada, so Dan is 3rd or 5th.\nDan finished below Eli, so Eli is 1st or 2nd.\nEve finished third, so Eve is 3rd.\nNow, we have the order: 1st - ?, 2nd - ?, 3rd - Eve, 4th - ?, 5th - Dan, 6th - Ana, 7th - Amy. Since Dan finished above Ada, Dan cannot be 4th. So the answer is (A).\n\n",
+   "n_tokens": 150,
+   "hit_cap": false
+  },
+  {
+   "question": 74,
+   "gold": "(A)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The station wagon is the fourth-newest, so it's not the newest.\nThe motorcyle is newer than the truck, so the motorcyle is not the oldest.\nThe station wagon is older than the hatchback, so the hatchback is newer than the station wagon.\nThe minivan is newer than the hatchback, so the minivan is newer than the station wagon.\nThe bus is newer than the minivan, so the bus is newer than the station wagon.\nThe truck is newer than the limousine, so the truck is not the oldest.\nSo, the order is: ?, ?, ?, station wagon, hatchback, minivan, bus. The motorcyle is newer than the truck, so the motorcyle is not the oldest. The truck is newer than the limousine, so the limousine is the oldest. So the answer is (G).\n\n",
+   "n_tokens": 181,
+   "hit_cap": false
+  },
+  {
+   "question": 2,
+   "gold": "(A)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "The blue jay is the leftmost.\nThe owl is the third from the left.\nThe cardinal is the fourth from the left.\nThe robin is to the left of the cardinal.\nSo, the order is: blue jay, owl, ?, cardinal, robin, ?, ?.\nThe hummingbird is to the left of the quail.\nSo, the order is: blue jay, owl, hummingbird, quail, cardinal, robin, ?.\nThe raven is the third from the right.\nSo, the order is: blue jay, owl, hummingbird, quail, cardinal, robin, raven. So the answer is (E).\n\n",
+   "n_tokens": 135,
+   "hit_cap": false
+  },
+  {
+   "question": 230,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The peaches are the cheapest.\nThe apples are the second-cheapest.\nThe loquats are the third-cheapest.\nSo, the order is: peaches, apples, loquats, ?, ?, ?, ?.\nThe kiwis are more expensive than the mangoes.\nThe oranges are less expensive than the mangoes.\nSo, the order is: peaches, apples, loquats, oranges, kiwis, mangoes, ?.\nThe plums are the fourth-most expensive.\nSo, the order is: peaches, apples, loquats, oranges, kiwis, mangoes, plums. So the answer is (F).\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 215,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The sedan is the oldest.\nThe station wagon is newer than the truck.\nThe truck is the fourth-newest.\nSo, the order is: sedan, ?, ?, ?, ?, ?, ?.\nThe station wagon is older than the tractor.\nSo, the order is: sedan, ?, ?, ?, tractor, ?, ?.\nThe convertible is the second-newest.\nSo, the order is: sedan, ?, convertible, ?, tractor, ?, ?.\nThe bus is newer than the hatchback.\nSo, the order is: sedan, ?, convertible, ?, tractor, bus, ?.\nThe truck is the fourth-newest.\nSo, the order is: sedan, ?, convertible, ?, tractor, bus, truck. So the answer is (D).\n\n",
+   "n_tokens": 148,
+   "hit_cap": false
+  },
+  {
+   "question": 172,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "Rob finished third, so he is not last.\nDan finished second-to-last, so he is 6th.\nAmy finished above Dan, so Amy is 5th.\nMel finished below Rob, so Mel is 4th.\nEve finished above Amy, so Eve is 3rd.\nJoe finished fourth, so the answer is (A).\n\n",
+   "n_tokens": 71,
+   "hit_cap": false
+  },
+  {
+   "question": 45,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The black book is the second from the left. So the black book is not the leftmost.\nThe purple book is the third from the left. So the purple book is not the leftmost.\nThe yellow book is the third from the right. So the yellow book is not the rightmost.\nThe orange book is the second from the right. So the orange book is not the rightmost.\nThe black book is to the right of the brown book. So the brown book is to the left of the black book.\nThe white book is to the right of the orange book. So the white book is not the leftmost.\nThe blue book is not mentioned in the statements, so we can't determine its position.\nSo, the order is: ?, purple, ?, black, brown, orange, white, ?.\nThe yellow book is the third from the right. So the yellow book is the last.\nSo, the order is: ?, purple, ?, black, brown, orange, white, yellow.\nThe black book is the second from the left. So the black book is the second.\nSo, the order is: ?, purple, ?, black, brown, orange, white, yellow.\nThe purple book is the third from the left. So the purple book is the third.\nSo, the order is: ?, purple, brown, black, ?, orange, white, yellow.\nThe orange book is the second from the right. So the orange book is the fifth.\nSo, the order is: ?, purple, brown, black, ?, orange, white, yellow.\nThe white book is to the right of the orange book. So the white book is the sixth.\nSo, the order is: ?, purple, brown, black, ?, orange, white, yellow.\nThe brown book is to the left of the black book. So the brown book is the fourth.\nSo, the order is: ?, purple, brown, black, orange, white, yellow.\nThe blue book is not mentioned in the statements, so we can't determine its position.\nSo, the answer is (G).\n\n",
+   "n_tokens": 422,
+   "hit_cap": false
+  },
+  {
+   "question": 164,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The minivan is the oldest.\nThe motorcyle is older than the truck.\nThe station wagon is older than the hatchback.\nThe motorcyle is newer than the hatchback.\nThe bus is the second-newest.\nThe limousine is older than the station wagon.\nSo, the order is: minivan, ?, ?, ?, ?, ?, ?.\nThe motorcyle is older than the truck, so the motorcyle is the second-oldest.\nThe station wagon is older than the hatchback, so the station wagon is the third-oldest.\nSo the answer is (A).\n\n",
+   "n_tokens": 123,
+   "hit_cap": false
+  },
+  {
+   "question": 107,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The robin is the second from the left. So the sequence so far is: [blank, robin, blank, blank, blank, blank, blank].\nThe raven is the fourth from the left. So the sequence so far is: [blank, blank, robin, blank, raven, blank, blank].\nThe cardinal is to the left of the raven. So the sequence so far is: [blank, blank, robin, cardinal, raven, blank, blank].\nThe falcon is to the left of the robin. So the sequence so far is: [blank, falcon, robin, cardinal, raven, blank, blank].\nThe crow is to the right of the blue jay. So the sequence so far is: [blank, falcon, robin, cardinal, raven, blue jay, crow].\nThe hawk is the second from the right. So the sequence so far is: [blank, falcon, robin, cardinal, raven, blue jay, hawk]. So the answer is (C).\n\n",
+   "n_tokens": 213,
+   "hit_cap": false
+  },
+  {
+   "question": 155,
+   "gold": "(E)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The truck is the oldest.\nThe tractor is older than the minivan.\nThe minivan is the third-newest.\nThe limousine is the fourth-newest.\nThe station wagon is newer than the hatchback.\nThe bus is the second-oldest.\nSo, the order is: truck, bus, ?, ?, ?, ?, ?.\nThe tractor is older than the minivan, so the tractor is the second-oldest.\nThe minivan is the third-newest, so the minivan is the fourth.\nThe limousine is the fourth-newest, so the limousine is the fifth.\nThe station wagon is newer than the hatchback, so the station wagon is the sixth.\nThe bus is the second-oldest, so the bus is the second.\nThe truck is the oldest, so the truck is the first.\nSo the answer is (F).\n\n",
+   "n_tokens": 178,
+   "hit_cap": false
+  },
+  {
+   "question": 80,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "Amy finished third, so she is not last.\nJoe finished last, so he is 7th.\nAmy finished above Rob, so Rob is 4th.\nEve finished fourth, so Eve is 4th.\nMya finished above Dan, so Mya is 2nd.\nAda finished third-to-last, so Ada is 5th.\nNow, we have the order: 1st - ?, 2nd - Mya, 3rd - Amy, 4th - Eve, 5th - Ada, 6th - ?, 7th - Joe. Since Amy finished third, Amy cannot be 2nd. So the answer is (A).\n\n",
+   "n_tokens": 139,
+   "hit_cap": false
+  },
+  {
+   "question": 6,
+   "gold": "(E)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "Eve finished first, so she is 1st.\nDan finished last, so he is 7th.\nJoe finished third, so he is 3rd.\nMel finished below Rob, so Mel is 5th or 6th.\nAda finished above Joe, so Ada is 2nd.\nRob finished third-to-last, so Rob is 4th or 5th.\nNow, we have the order: 1st - Eve, 2nd - Ada, 3rd - Joe, 4th - Rob, 5th - ?, 6th - ?, 7th - Dan. Since Mel finished below Rob, Mel must be 5th. So the answer is (F).\n\n",
+   "n_tokens": 146,
+   "hit_cap": false
+  },
+  {
+   "question": 27,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Ada finished above Rob, so Ada is either 1st or 2nd. Eve finished below Rob, so Eve is either 3rd or 4th. Ana finished third, so Ana is 3rd. Eli finished second, so Eli is 2nd. So, the order is: Ada, Eli, Ana, ?, Rob, ?, ?.\nAda finished below Dan, so Dan is 4th. Mel finished above Eli, so Mel is 5th. So, the order is: Ada, Eli, Ana, Dan, Mel, Rob, ?. So the answer is (A).\n\n",
+   "n_tokens": 124,
+   "hit_cap": false
+  },
+  {
+   "question": 204,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The truck is the oldest, so it's the first.\nThe tractor is older than the minivan, so the tractor is the second.\nThe minivan is the third-newest, so the minivan is the fifth.\nThe limousine is the fourth-newest, so the limousine is the sixth.\nThe station wagon is newer than the hatchback, so the hatchback is the last.\nThe bus is the second-oldest, so the bus is the third. So the answer is (A).\n\n",
+   "n_tokens": 105,
+   "hit_cap": false
+  },
+  {
+   "question": 33,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "Ada finished third, so she is not last.\nDan finished last, so he is 7th.\nRob finished second, so he is 2nd.\nAmy finished below Rob, so Amy is 3rd or 4th.\nAna finished fourth, so Amy must be 3rd.\nEli finished below Amy, so Eli is 5th or 6th.\nNow, we have the order: 1st - ?, 2nd - Rob, 3rd - Amy, 4th - Ana, 5th - Eli, 6th - ?, 7th - Dan. Since Ada finished third, Ada is Amy. So the answer is (A).\n\n",
+   "n_tokens": 140,
+   "hit_cap": false
+  },
+  {
+   "question": 191,
+   "gold": "(E)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "The plums are the cheapest.\nThe loquats are the third-cheapest.\nSo, the order is: loquats, plums, ?, ?, ?, ?, ?.\nThe watermelons are the third-most expensive.\nThe kiwis are the most expensive.\nSo, the order is: loquats, plums, ?, ?, watermelons, kiwis, ?.\nThe apples are more expensive than the oranges.\nThe apples are less expensive than the peaches.\nSo, the order is: loquats, plums, oranges, apples, watermelons, kiwis, peaches. So the answer is (C).\n\n",
+   "n_tokens": 131,
+   "hit_cap": false
+  },
+  {
+   "question": 223,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The cardinal is the second from the right, so the cardinal is the 6th.\nThe hawk is the rightmost, so the hawk is the 7th.\nThe owl is to the left of the hummingbird, so the owl is the 4th.\nThe robin is to the left of the quail, so the robin is the 5th.\nThe owl is to the right of the crow, so the crow is the 3rd.\nThe robin is the 4th from the left, so the sequence is: [blank, blank, crow, robin, quail, hummingbird, owl, hawk]. So the answer is (G).\n\n",
+   "n_tokens": 135,
+   "hit_cap": false
+  },
+  {
+   "question": 20,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The raven is the second from the left. So the sequence so far is: [raven, blank, blank, blank, blank, blank, blank].\nThe owl is the second from the right. So the sequence so far is: [blank, blank, blank, blank, blank, owl, blank].\nThe cardinal is the fourth from the left. So the sequence so far is: [raven, blank, blank, cardinal, blank, blank, blank].\nThe falcon is to the left of the blue jay. So the sequence so far is: [raven, blank, falcon, cardinal, blank, blank, blank].\nThe quail is to the left of the falcon. So the sequence so far is: [raven, quail, falcon, cardinal, blank, blank, blank].\nThe robin is to the left of the quail. So the sequence so far is: [raven, robin, quail, falcon, cardinal, blank, blank].\nThe blue jay is the last. So the sequence is: [raven, robin, quail, falcon, cardinal, owl, blue jay]. So the answer is (D).\n\n",
+   "n_tokens": 246,
+   "hit_cap": false
+  },
+  {
+   "question": 113,
+   "gold": "(B)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "The cardinal is the second from the right, so the cardinal is the sixth.\nThe hawk is the rightmost, so the hawk is the seventh.\nThe owl is to the left of the hummingbird, so the owl is the fifth.\nThe robin is to the left of the quail, so the robin is the fourth.\nThe owl is to the right of the crow, so the crow is the third.\nThe robin is the fourth from the left, so the sequence is: [blank, blank, crow, robin, owl, hummingbird, hawk]. So the answer is (E).\n\n",
+   "n_tokens": 120,
+   "hit_cap": false
+  },
+  {
+   "question": 212,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "Amy finished second, so she is 2nd.\nRob finished below Dan, so Rob is 5th.\nDan finished fourth, so Dan is 4th.\nAna finished second-to-last, so Ana is 6th.\nMya finished above Eli, so Mya is 3rd.\nEve finished below Rob, so Eve is 6th.\nNow, we have the order: 1st - ?, 2nd - Amy, 3rd - Mya, 4th - Dan, 5th - Rob, 6th - Eve, 7th - Ana. Since Amy finished second, Amy cannot be 1st. So the answer is (G).\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 79,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "The orange book is the leftmost.\nThe blue book is to the right of the black book. So the black book is the second from the left.\nThe black book is the third from the right. So the black book is the fourth from the left.\nThe red book is to the left of the green book. So the green book is the last.\nThe white book is the second from the right. So the white book is the fifth from the left.\nThe red book is to the right of the yellow book. So the yellow book is the third from the left.\nNow, we have the order: orange, black, ?, yellow, ?, white, green. Since the black book is the fourth from the left, the yellow book must be the third from the left. So the answer is (B).\n\n",
+   "n_tokens": 164,
+   "hit_cap": false
+  },
+  {
+   "question": 121,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "Ada finished below Amy, so Amy is 3rd or 4th.\nJoe finished below Dan, so Dan is 2nd or 3rd.\nDan finished below Ada, so Ada is 4th or 5th.\nMel finished third-to-last, so Mel is 6th or 7th.\nAmy finished third, so Amy is 3rd.\nSo, the order is: 1st - ?, 2nd - ?, 3rd - Amy, 4th - ?, 5th - ?, 6th - Mel, 7th - ?.\nRob finished below Mya, so Mya is 1st or 2nd.\nSince Dan finished below Ada, and Ada finished below Amy, Dan must be 4th.\nSo, the order is: 1st - Mya, 2nd - ?, 3rd - Amy, 4th - Dan, 5th - ?, 6th - Mel, 7th - ?.\nSince Joe finished below Dan, Joe must be 5th.\nSo, the order is: 1st - Mya, 2nd - ?, 3rd - Amy, 4th - Dan, 5th - Joe, 6th - Mel, 7th - ?.\nSince Mel finished third-to-last, Mel must be 6th.\nSo, the order is: 1st - Mya, 2nd - ?, 3rd - Amy, 4th - Dan, 5th - Joe, 6th - Mel, 7th - ?.\nSince Rob finished below Mya, Rob must be 2nd.\nSo, the order is: 1st - Mya, 2nd - Rob, 3rd - Amy, 4th - Dan, 5th - Joe, 6th - Mel, 7th - ?.\nSince Ada finished below Amy, Ada must be 5th.\nSo, the order is: 1st - Mya, 2nd - Rob, 3rd - Amy, 4th - Dan, 5th - Ada, 6th - Mel, 7th - ?.\nSince Mel finished third-to-last, Mel must be 6th.\nSo, the order is: 1st - Mya, 2nd - Rob, 3rd - Amy, 4th - Dan, 5th - Ada, 6th - Mel, 7th - ?.\nSince Mel finished third-to-last, Mel must be 6th.\nSo, the order is: 1st - Mya, 2nd - Rob, 3rd - Amy, 4th - Dan, 5th - Ada, 6th - Mel, 7th - ?.\nSince Mel finished third-to-last, Mel must be 6th.\nSo, the answer is (G).\n\n",
+   "n_tokens": 600,
+   "hit_cap": false
+  },
+  {
+   "question": 175,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The crow is the rightmost.\nThe owl is the third from the right. So, the order is: ?, ?, ?, ?, ?, ?, crow.\nThe robin is to the left of the owl. So, the order is: ?, ?, robin, ?, ?, ?, crow.\nThe hummingbird is the fourth from the left. So, the order is: ?, raven, blue jay, robin, ?, ?, crow.\nThe blue jay is to the left of the robin. So, the order is: ?, raven, blue jay, robin, owl, ?, crow.\nThe raven is the second from the left. So, the order is: ?, raven, blue jay, robin, owl, hummingbird, crow. So the answer is (G).\n\n",
+   "n_tokens": 158,
+   "hit_cap": false
+  },
+  {
+   "question": 22,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The falcon is to the left of the crow. So the falcon and crow are together, somewhere in the sequence.\nThe quail is to the right of the cardinal. So the quail is after the cardinal, in the sequence.\nThe hummingbird is to the right of the quail. So the hummingbird is after the quail, in the sequence.\nThe falcon is the second from the right. So the sequence so far is: [blank, blank, falcon, crow, quail, hummingbird, hawk].\nThe owl is the third from the left. So the sequence so far is: [owl, blank, blank, falcon, crow, quail, hummingbird, hawk]. So the answer is (A).\n\n",
+   "n_tokens": 153,
+   "hit_cap": false
+  },
+  {
+   "question": 61,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The gray book is the second from the left. So the sequence so far is: [gray, blank, blank, blank, blank, blank, blank].\nThe purple book is to the left of the green book. So the sequence so far is: [gray, purple, green, blank, blank, blank, blank].\nThe red book is to the left of the purple book. So the sequence so far is: [gray, red, purple, green, blank, blank, blank].\nThe red book is to the right of the orange book. So the sequence so far is: [gray, orange, red, purple, green, blank, blank].\nThe blue book is the fourth from the left. So the sequence so far is: [gray, orange, red, purple, blue, green, blank].\nThe green book is to the left of the white book. So the sequence so far is: [gray, orange, red, purple, blue, green, white].\nThe sequence is: gray, orange, red, purple, blue, green, white. So the answer is (F).\n\n",
+   "n_tokens": 225,
+   "hit_cap": false
+  },
+  {
+   "question": 57,
+   "gold": "(F)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The cardinal is to the right of the crow, so the cardinal is not the first.\nThe quail is the third from the left, so the sequence is: [blank, blank, quail, ?].\nThe cardinal is the second from the left, so the sequence is: [blank, cardinal, quail, ?].\nThe owl is to the right of the robin, so the sequence is: [blank, cardinal, quail, robin, owl, ?].\nThe hummingbird is to the right of the blue jay, so the sequence is: [blank, cardinal, quail, robin, owl, blue jay, ?].\nThe owl is the third from the right, so the sequence is: [blank, ?, quail, robin, owl, blue jay, ?].\nThe cardinal is the second from the left, so the sequence is: [blank, cardinal, quail, robin, owl, blue jay, ?].\nSo the answer is (G).\n\n",
+   "n_tokens": 202,
+   "hit_cap": false
+  },
+  {
+   "question": 182,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Eli finished first, so he is the first.\nJoe finished second-to-last, so he is either 6th or 7th. Since Mya finished below Joe, Mya is either 5th or 6th. Since Rob finished third-to-last, Rob is either 5th or 6th. Since Ana finished third, Ana is either 3rd or 4th. Since Mel finished second, Mel is either 2nd or 3rd. So the order is: Eli, ?, ?, ?, ?, ?, ?. Since Ana finished third, Ana is 3rd. Since Mel finished second, Mel is 2nd. So the order is: Eli, Mel, ?, ?, ?, ?, ?. Since Joe finished second-to-last, Joe is 6th. Since Rob finished third-to-last, Rob is 5th. So the order is: Eli, Mel, Ana, Rob, Mya, Joe. So the answer is (A).\n\n",
+   "n_tokens": 198,
+   "hit_cap": false
+  },
+  {
+   "question": 30,
+   "gold": "(C)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The minivan is the oldest.\nThe motorcyle is older than the truck.\nThe motorcyle is newer than the hatchback.\nSo, the order is: minivan, ?, ?, ?, ?, ?, ?.\nThe station wagon is older than the hatchback.\nSo, the order is: minivan, ?, station wagon, ?, ?, ?, ?.\nThe bus is the second-newest.\nSo, the order is: minivan, ?, station wagon, bus, ?, ?, ?.\nThe limousine is older than the station wagon.\nSo, the order is: minivan, ?, limousine, station wagon, bus, ?, ?.\nThe truck is the newest.\nSo, the answer is (G).\n\n",
+   "n_tokens": 146,
+   "hit_cap": false
+  },
+  {
+   "question": 93,
+   "gold": "(G)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "The purple book is to the left of the yellow book. So the purple book and yellow book are together, somewhere in the sequence.\nThe green book is to the left of the white book. So the green book and white book are together, somewhere in the sequence.\nThe brown book is to the right of the yellow book. So the brown book is after the yellow book, in the sequence.\nThe white book is the fourth from the left. So the sequence so far is: [blank, blank, green, white, blank, brown, ?].\nThe green book is to the right of the orange book. So the orange book is before the green book, in the sequence.\nThe black book is the second from the left. So the sequence is: [black, blank, green, white, blank, brown, ?].\nThe purple book is to the left of the yellow book. So the sequence is: [black, purple, green, white, orange, brown, yellow]. So the answer is (D).\n\n",
+   "n_tokens": 207,
+   "hit_cap": false
+  },
+  {
+   "question": 158,
+   "gold": "(B)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "The crow is the rightmost.\nThe owl is the third from the right. So, the order is: ?, ?, ?, owl, crow.\nThe robin is to the left of the owl. So, the order is: ?, robin, owl, crow.\nThe blue jay is to the left of the robin. So, the order is: ?, blue jay, robin, owl, crow.\nThe hummingbird is the fourth from the left. So, the order is: ?, ?, blue jay, robin, owl, crow.\nThe raven is the second from the left. So, the order is: raven, ?, blue jay, robin, owl, crow.\nSo the answer is (C).\n\n",
+   "n_tokens": 146,
+   "hit_cap": false
+  },
+  {
+   "question": 247,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The red book is the second from the left, so the sequence is: [blank, red, blank, blank, blank, blank, blank].\nThe red book is to the left of the green book, so the sequence is: [blank, red, blank, blank, blank, green, blank].\nThe black book is the second from the right, so the sequence is: [blank, blank, blank, blank, blank, green, black].\nThe gray book is the third from the right, so the sequence is: [blank, blank, blank, gray, green, black].\nThe yellow book is the third from the left, so the sequence is: [blank, red, yellow, blank, blank, green, black].\nThe white book is the fourth from the left, so the sequence is: [blank, red, yellow, white, blank, green, black]. So the answer is (A).\n\n",
+   "n_tokens": 187,
+   "hit_cap": false
+  },
+  {
+   "question": 71,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The white book is the leftmost.\nThe gray book is the fourth from the left.\nThe orange book is the second from the right.\nThe black book is the rightmost.\nThe red book is to the right of the blue book.\nThe gray book is to the right of the red book.\nSo, the order is: white, ?, ?, ?, ?, ?, black.\nThe gray book is the fourth from the left, so it's the fourth in the sequence.\nThe orange book is the second from the right, so it's the fifth in the sequence.\nThe red book is to the right of the blue book, so the blue book is the sixth.\nThe gray book is to the right of the red book, so the red book is the seventh.\nSo, the order is: white, gray, ?, ?, blue, red, black. So the answer is (A).\n\n",
+   "n_tokens": 178,
+   "hit_cap": false
+  },
+  {
+   "question": 50,
+   "gold": "(F)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "The loquats are the second-cheapest, so they are either the first or second in the list.\nThe mangoes are the fourth-most expensive, so they are either the third, fourth, fifth, or sixth in the list.\nThe plums are more expensive than the mangoes, so the mangoes are before the plums in the list.\nThe watermelons are more expensive than the loquats, so the loquats are before the watermelons in the list.\nThe plums are less expensive than the peaches, so the peaches are after the plums in the list.\nThe peaches are less expensive than the cantaloupes, so the cantaloupes are after the peaches in the list.\nThe apples are the only fruit left, so they must be the second-cheapest.\nSo the answer is (E).\n\n",
+   "n_tokens": 176,
+   "hit_cap": false
+  },
+  {
+   "question": 166,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The loquats are less expensive than the oranges.\nThe oranges are the third-most expensive.\nSo, the order is: loquats, ?, oranges.\nThe apples are the cheapest.\nSo, the order is: apples, loquats, ?, oranges.\nThe kiwis are more expensive than the pears.\nSo, the order is: apples, loquats, pears, kiwis, ?, oranges.\nThe mangoes are more expensive than the watermelons.\nSo, the order is: apples, loquats, pears, kiwis, watermelons, mangoes, oranges.\nSo the answer is (C).\n\n",
+   "n_tokens": 131,
+   "hit_cap": false
+  },
+  {
+   "question": 116,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The minivan is newer than the limousine, so the limousine is the oldest.\nThe tractor is the second-newest, so the minivan is the third-newest.\nThe truck is older than the sedan, so the truck is the second-oldest.\nThe minivan is older than the truck, so the minivan is the third-newest.\nThe hatchback is newer than the tractor, so the hatchback is the fourth-newest.\nThe motorcyle is the fourth-newest, so the answer is (D).\n\n",
+   "n_tokens": 111,
+   "hit_cap": false
+  },
+  {
+   "question": 92,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The yellow book is the rightmost.\nThe blue book is to the right of the orange book. So the blue book is not the rightmost.\nThe green book is to the right of the white book. So the green book is not the rightmost.\nThe blue book is to the right of the green book. So the blue book is not the rightmost.\nThe black book is the fourth from the left. So the black book is not the rightmost.\nThe brown book is the third from the right. So the brown book is not the rightmost.\nSo the answer is (D).\n\n",
+   "n_tokens": 121,
+   "hit_cap": false
+  },
+  {
+   "question": 58,
+   "gold": "(D)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "The oranges are the second-cheapest, so they are either 1st or 2nd.\nThe mangoes are the third-cheapest, so they are either 3rd or 4th.\nThe mangoes are more expensive than the cantaloupes, so the cantaloupes are 1st or 2nd.\nThe watermelons are the second-most expensive, so they are either 2nd or 3rd.\nThe loquats are the third-most expensive, so they are either 3rd or 4th.\nThe apples are less expensive than the pears, so the pears are 5th or 6th.\nThe mangoes are the third-cheapest, so they are either 3rd or 4th.\nSo, the order is: cantaloupes, oranges, watermelons, loquats, apples, pears, mangoes. So the answer is (B).\n\n",
+   "n_tokens": 193,
+   "hit_cap": false
+  },
+  {
+   "question": 244,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The mangoes are the cheapest.\nThe kiwis are the third-cheapest.\nThe pears are less expensive than the cantaloupes.\nThe peaches are the second-most expensive.\nThe cantaloupes are the fourth-most expensive.\nThe oranges are more expensive than the peaches.\nSo, the order is: mangoes, kiwis, pears, cantaloupes, peaches, oranges, watermelons. So the answer is (C).\n\n",
+   "n_tokens": 95,
+   "hit_cap": false
+  },
+  {
+   "question": 199,
+   "gold": "(D)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "The black book is the second from the left. So the sequence is: [blank, black, blank, blank, blank, blank, blank].\nThe white book is to the right of the orange book. So the sequence is: [blank, black, blank, orange, white, blank, blank].\nThe black book is to the right of the brown book. So the sequence is: [blank, brown, black, orange, white, blank, blank].\nThe yellow book is the third from the right. So the sequence is: [blank, brown, black, orange, white, yellow, blank].\nThe purple book is the third from the left. So the sequence is: [purple, blank, blank, brown, black, orange, white, yellow].\nNow, we have the order: purple, blank, brown, black, orange, white, yellow. So the answer is (E).\n\n",
+   "n_tokens": 184,
+   "hit_cap": false
+  },
+  {
+   "question": 240,
+   "gold": "(E)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The minivan is the oldest.\nThe truck is older than the station wagon.\nThe truck is newer than the limousine.\nThe bus is newer than the convertible.\nThe bus is older than the tractor.\nThe limousine is newer than the tractor.\nSo, the order is: minivan, truck, station wagon, limousine, bus, tractor, convertible. So the answer is (G).\n\n",
+   "n_tokens": 83,
+   "hit_cap": false
+  },
+  {
+   "question": 218,
+   "gold": "(D)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The motorcyle is older than the tractor, so the tractor is the newest.\nThe hatchback is older than the limousine, so the limousine is the second-newest.\nThe hatchback is newer than the truck, so the truck is the third-newest.\nThe truck is newer than the tractor, so the truck is the third-newest.\nThe minivan is the second-newest, so the minivan is the second-newest.\nThe sedan is the third-newest, so the sedan is the third-newest.\nSo the order is: tractor, limousine, minivan, sedan, hatchback, truck, motorcyle. So the answer is (G).\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 207,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The plums are the cheapest.\nThe loquats are the third-cheapest, so they are more expensive than the plums.\nThe loquats are less expensive than the kiwis, so the kiwis are more expensive than the loquats.\nThe apples are more expensive than the loquats, so the apples are more expensive than the kiwis.\nThe watermelons are the second-most expensive, so they are more expensive than the apples.\nThe apples are less expensive than the cantaloupes, so the cantaloupes are more expensive than the watermelons.\nThe pears are not mentioned in the statements, so we can't determine their position.\nSo the answer is (A).\n\n",
+   "n_tokens": 145,
+   "hit_cap": false
+  },
+  {
+   "question": 233,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The station wagon is the oldest.\nThe sedan is the third-oldest, so it's not the newest.\nThe tractor is newer than the motorcyle, so the motorcyle is older.\nThe bus is older than the motorcyle, so the bus is older than the tractor.\nThe bus is newer than the hatchback, so the hatchback is older than the bus.\nThe minivan is the newest, so it's the last.\nSo, the order is: station wagon, sedan, bus, motorcyle, tractor, hatchback, minivan. So the answer is (A).\n\n",
+   "n_tokens": 124,
+   "hit_cap": false
+  },
+  {
+   "question": 184,
+   "gold": "(D)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The loquats are the third-cheapest, so they are the 4th in the list.\nThe loquats are less expensive than the kiwis, so the kiwis are the 5th in the list.\nThe apples are more expensive than the loquats, so the apples are the 6th in the list.\nThe watermelons are the second-most expensive, so they are the 3rd in the list.\nThe apples are less expensive than the cantaloupes, so the cantaloupes are the 2nd in the list.\nThe plums are the cheapest, so they are the 1st in the list. So the answer is (A).\n\n",
+   "n_tokens": 142,
+   "hit_cap": false
+  },
+  {
+   "question": 36,
+   "gold": "(F)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The raven is the second from the left.\nThe owl is the second from the right. So the sequence is: [raven, blank, blank, blank, blank, blank, owl].\nThe cardinal is the fourth from the left. So the sequence is: [raven, blank, blank, cardinal, blank, blank, owl].\nThe falcon is to the left of the blue jay. So the sequence is: [raven, blank, falcon, cardinal, blank, blue jay, owl].\nThe quail is to the left of the falcon. So the sequence is: [raven, quail, falcon, cardinal, blank, blue jay, owl].\nThe robin is to the left of the quail. So the sequence is: [raven, robin, quail, falcon, cardinal, blue jay, owl]. So the answer is (A).\n\n",
+   "n_tokens": 187,
+   "hit_cap": false
+  },
+  {
+   "question": 246,
+   "gold": "(D)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The cardinal is the second from the right, so the cardinal is 6th or 7th.\nThe hawk is the rightmost, so the hawk is 7th.\nThe owl is to the left of the hummingbird, so the owl is 4th or 5th.\nThe robin is to the left of the quail, so the robin is 3rd or 4th.\nThe owl is to the right of the crow, so the crow is 2nd or 3rd.\nThe robin is the fourth from the left, so the robin is 4th.\nSo, the order is: ?, ?, crow, robin, owl, hummingbird, hawk. So the answer is (F).\n\n",
+   "n_tokens": 147,
+   "hit_cap": false
+  },
+  {
+   "question": 118,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The robin is the second from the left. So the sequence so far is: [robin, blank, blank, blank, blank, blank, blank].\nThe raven is the fourth from the left. So the sequence so far is: [robin, blank, blank, raven, blank, blank, blank].\nThe cardinal is to the left of the raven. So the sequence so far is: [robin, blank, cardinal, raven, blank, blank, blank].\nThe falcon is to the left of the robin. So the sequence so far is: [falcon, robin, blank, cardinal, raven, blank, blank, blank].\nThe crow is to the right of the blue jay. So the sequence so far is: [falcon, robin, blank, cardinal, raven, blue jay, crow].\nThe hawk is the second from the right. So the sequence so far is: [falcon, robin, blank, cardinal, raven, blue jay, hawk, crow]. So the answer is (G).\n\n",
+   "n_tokens": 220,
+   "hit_cap": false
+  },
+  {
+   "question": 237,
+   "gold": "(A)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "The truck is the third-newest, so it's the fourth in the sequence.\nThe hatchback is the second-newest, so it's the third in the sequence.\nThe tractor is older than the limousine, so the tractor is the first in the sequence.\nThe minivan is older than the tractor, so the minivan is the second in the sequence.\nThe motorcyle is newer than the limousine, so the motorcyle is the last in the sequence.\nThe hatchback is older than the sedan, so the sedan is the last in the sequence.\nSo the answer is (D).\n\n",
+   "n_tokens": 125,
+   "hit_cap": false
+  },
+  {
+   "question": 129,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The loquats are less expensive than the peaches, so the peaches are the last.\nThe pears are the third-cheapest, so they are the second-cheapest.\nThe oranges are less expensive than the cantaloupes, so the oranges are the first two in the list.\nThe loquats are more expensive than the watermelons, so the watermelons are the last two.\nThe peaches are less expensive than the oranges, so the peaches are the last.\nThe kiwis are the second-most expensive, so the kiwis are the third.\nSo the answer is (A).\n\n",
+   "n_tokens": 125,
+   "hit_cap": false
+  },
+  {
+   "question": 115,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "The red book is the second from the left. So the sequence is: [blank, red book, blank, blank, blank, blank, blank].\nThe yellow book is the third from the left. So the sequence is: [blank, red book, yellow book, blank, blank, blank, blank].\nThe white book is the fourth from the left. So the sequence is: [blank, red book, yellow book, white book, blank, blank, blank].\nThe black book is the second from the right. So the sequence is: [blank, blank, blank, blank, blank, black book, blank].\nThe gray book is the third from the right. So the sequence is: [blank, blank, blank, blank, gray book, black book, blank].\nThe red book is to the left of the green book. So the sequence is: [blank, red book, yellow book, white book, blank, gray book, black book, green book]. So the answer is (E).\n\n",
+   "n_tokens": 206,
+   "hit_cap": false
+  },
+  {
+   "question": 192,
+   "gold": "(E)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Joe finished above Ana, so Joe is either 1st or 3rd. Ana finished second-to-last, so Ana is 6th or 7th. Since Joe finished above Ana, Joe is 1st or 3rd, and Ana is 6th or 7th, Joe cannot be 1st. So Joe is 3rd.\nDan finished third, so Dan is 3rd.\nAda finished second, so Ada is 2nd.\nEli finished third-to-last, so Eli is 5th.\nMya finished fourth, so Mya is 4th.\nNow, we have the order: 1st - ?, 2nd - Ada, 3rd - Joe, 4th - Mya, 5th - Eli, 6th - Ana, 7th - ?. So the answer is (A).\n\n",
+   "n_tokens": 179,
+   "hit_cap": false
+  },
+  {
+   "question": 148,
+   "gold": "(E)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "The watermelons are the cheapest.\nThe kiwis are the third-cheapest.\nSo, the order is: kiwis, watermelons, ?, ?, ?, ?, ?.\nThe peaches are more expensive than the mangoes.\nThe cantaloupes are the second-most expensive.\nThe oranges are more expensive than the cantaloupes.\nThe peaches are less expensive than the plums.\nSo, the order is: kiwis, watermelons, mangoes, peaches, cantaloupes, oranges, plums. So the answer is (B).\n\n",
+   "n_tokens": 117,
+   "hit_cap": false
+  },
+  {
+   "question": 162,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The tractor is the second-oldest.\nThe hatchback is the second-newest, so it's the third-newest.\nThe station wagon is the fourth-newest, so it's the fourth.\nThe minivan is newer than the limousine, so the limousine is the fifth.\nThe convertible is older than the limousine, so the convertible is the sixth.\nThe bus is older than the hatchback, so the bus is the seventh.\nSo the answer is (F).\n\n",
+   "n_tokens": 101,
+   "hit_cap": false
+  },
+  {
+   "question": 201,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The limousine is the newest, so it's the last.\nThe bus is the third-newest, so it's the second-to-last.\nThe bus is older than the convertible, so the convertible is the second-to-second-to-last.\nThe sedan is the third-oldest, so it's the second.\nThe station wagon is older than the truck, so the truck is the third.\nThe hatchback is the oldest, so it's the first. So the answer is (G).\n\n",
+   "n_tokens": 100,
+   "hit_cap": false
+  },
+  {
+   "question": 211,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The plums are the cheapest, so they are the first.\nThe loquats are less expensive than the kiwis, so the loquats are before the kiwis.\nThe loquats are the fourth-most expensive, so the order is: plums, loquats, ?, ?, ?, ?, ?.\nThe peaches are less expensive than the oranges, so the peaches are before the oranges.\nThe peaches are more expensive than the kiwis, so the peaches are after the kiwis.\nThe apples are the second-cheapest, so the apples are after the plums.\nSo, the order is: plums, loquats, apples, peaches, kiwis, ?, ?. So the answer is (C).\n\n",
+   "n_tokens": 151,
+   "hit_cap": false
+  },
+  {
+   "question": 14,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The raven is the second from the left.\nThe owl is the second from the right. So the sequence is: [raven, blank, blank, blank, blank, blank, owl].\nThe cardinal is the fourth from the left. So the sequence is: [raven, blank, blank, cardinal, blank, blank, owl].\nThe falcon is to the left of the blue jay. So the sequence is: [raven, blank, falcon, cardinal, blank, blue jay, owl].\nThe quail is to the left of the falcon. So the sequence is: [raven, quail, falcon, cardinal, blank, blue jay, owl].\nThe robin is to the left of the quail. So the sequence is: [raven, robin, quail, falcon, cardinal, blue jay, owl]. So the answer is (A).\n\n",
+   "n_tokens": 187,
+   "hit_cap": false
+  },
+  {
+   "question": 70,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "The owl is the second from the left.\nThe robin is to the right of the owl, so the robin is the third from the left.\nThe hummingbird is to the left of the falcon, so the hummingbird is the second from the right.\nThe quail is to the right of the falcon, so the quail is the last.\nThe blue jay is the third from the right, so the blue jay is the fourth from the left.\nSo the answer is (B).\n\n",
+   "n_tokens": 102,
+   "hit_cap": false
+  },
+  {
+   "question": 177,
+   "gold": "(F)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "The cardinal is the second from the right, so the sequence is: [blank, cardinal, blank, blank, blank, blank, crow].\nThe quail is the third from the right, so the sequence is: [blank, cardinal, quail, blank, blank, blank, crow].\nThe falcon is to the left of the robin, so the sequence is: [hummingbird, falcon, blank, blank, blank, blank, crow].\nThe owl is the second from the left, so the sequence is: [owl, hummingbird, falcon, blank, blank, blank, crow].\nSo the answer is (B).\n\n",
+   "n_tokens": 132,
+   "hit_cap": false
+  },
+  {
+   "question": 173,
+   "gold": "(E)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "Ana finished first, so she is 1st.\nEli finished third, so he is 3rd.\nAmy finished second-to-last, so she is 6th.\nAmy finished below Joe, so Joe is 7th.\nDan finished above Mya, so Dan is 2nd.\nMya finished fourth, so she is 4th. So the answer is (D).\n\n",
+   "n_tokens": 80,
+   "hit_cap": false
+  },
+  {
+   "question": 96,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The watermelons are the second-most expensive, so they are either the second or third most expensive.\nThe loquats are the third-cheapest, so they are either the third, fourth, or fifth most expensive.\nThe loquats are less expensive than the kiwis, so the kiwis are more expensive than the loquats.\nThe apples are more expensive than the loquats, so the apples are more expensive than the kiwis.\nThe apples are less expensive than the cantaloupes, so the cantaloupes are more expensive than the apples.\nThe watermelons are more expensive than the cantaloupes, so the watermelons are the most expensive.\nThe plums are the cheapest, so they are the first.\nThe loquats are the third-cheapest, so they are the fourth.\nThe kiwis are more expensive than the loquats, so they are the fifth.\nThe apples are more expensive than the loquats, so they are the sixth.\nThe cantaloupes are more expensive than the apples, so they are the seventh.\nThe watermelons are the most expensive, so they are the second.\nSo the answer is (G).\n\n",
+   "n_tokens": 245,
+   "hit_cap": false
+  },
+  {
+   "question": 238,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The brown book is the rightmost.\nThe blue book is the third from the right.\nSo, the order is: ?, ?, ?, ?, ?, ?, brown.\nThe black book is to the right of the white book. So, the order is: ?, white, black, ?, ?, ?, brown.\nThe gray book is the third from the left. So, the order is: gray, ?, white, black, ?, ?, brown.\nThe orange book is to the right of the gray book. So, the order is: gray, ?, white, black, orange, ?, brown.\nThe orange book is to the left of the green book. So, the order is: gray, orange, white, black, ?, ?, brown.\nSo the answer is (F).\n\n",
+   "n_tokens": 154,
+   "hit_cap": false
+  },
+  {
+   "question": 183,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "Ada finished third, so she is not last.\nDan finished last, so he is 7th.\nRob finished second, so he is 2nd.\nAmy finished below Rob, so Amy is 3rd.\nEli finished below Amy, so Eli is 4th.\nAna finished fourth, so Ana is 4th. So the answer is (B).\n\n",
+   "n_tokens": 75,
+   "hit_cap": false
+  },
+  {
+   "question": 194,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The blue jay is the second from the right, so the sequence is: [blank, blank, blank, blue jay, blank, blank, blank].\nThe blue jay is to the left of the falcon, so the falcon is the last.\nThe raven is to the left of the robin, so the robin is after the raven.\nThe owl is the third from the right, so the sequence is: [blank, blank, owl, blue jay, blank, blank, falcon].\nThe hummingbird is to the left of the quail, so the quail is after the hummingbird.\nThe raven is the third from the left, so the sequence is: [blank, blank, blank, raven, robin, owl, blue jay, falcon]. So the answer is (G).\n\n",
+   "n_tokens": 171,
+   "hit_cap": false
+  },
+  {
+   "question": 122,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The pears are the third-cheapest, so they are the first three in the list.\nThe peaches are the second-cheapest, so they are the first two in the list.\nThe pears are more expensive than the plums, so the plums are the fourth.\nThe oranges are less expensive than the kiwis, so the oranges are the fifth.\nThe mangoes are the third-most expensive, so they are the sixth.\nThe kiwis are the second-most expensive, so they are the last. So the answer is (C).\n\n",
+   "n_tokens": 111,
+   "hit_cap": false
+  },
+  {
+   "question": 25,
+   "gold": "(A)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "The falcon is the second from the left. So the sequence is: [blank, falcon, blank, blank, blank, blank, crow].\nThe crow is the rightmost. So the sequence is: [blank, falcon, blank, blank, blank, hummingbird, crow].\nThe hummingbird is to the right of the blue jay. So the sequence is: [blank, falcon, blank, blue jay, hummingbird, crow].\nThe hawk is to the right of the hummingbird. So the sequence is: [blank, falcon, blank, blue jay, hummingbird, hawk, crow].\nThe blue jay is to the right of the owl. So the sequence is: [owl, falcon, blank, blue jay, hummingbird, hawk, crow].\nThe raven is to the left of the falcon. So the sequence is: [raven, owl, falcon, blank, blue jay, hummingbird, hawk, crow]. So the answer is (E).\n\n",
+   "n_tokens": 212,
+   "hit_cap": false
+  },
+  {
+   "question": 108,
+   "gold": "(C)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "Joe finished first, so he is 1st.\nMel finished second-to-last, so he is 6th or 7th. Since Rob finished above Eve, Rob is 3rd or 4th. Since Eve finished fourth, Rob is 4th.\nSince Rob finished below Ada, Ada is 3rd.\nSince Mel finished above Eli, Eli is 5th.\nNow, we have the order: 1st - Joe, 2nd - ?, 3rd - Ada, 4th - Rob, 5th - Eli, 6th - Mel, 7th - Ana. Since Joe finished first, Joe cannot be 2nd. So the answer is (B).\n\n",
+   "n_tokens": 146,
+   "hit_cap": false
+  },
+  {
+   "question": 222,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The motorcyle is older than the tractor, so the motorcyle is the oldest.\nThe hatchback is older than the limousine, so the hatchback is the second-oldest.\nThe hatchback is newer than the truck, so the truck is the third-oldest.\nThe truck is newer than the tractor, so the tractor is the fourth-oldest.\nThe minivan is the second-newest, so the minivan is the fifth.\nThe sedan is the third-newest, so the sedan is the sixth.\nThe limousine is the newest, so the limousine is the seventh.\nSo the answer is (C).\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 245,
+   "gold": "(A)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "Rob finished first, so he is the first.\nEve finished last, so she is the last.\nDan finished above Ada, so Dan is 4th and Ada is 5th.\nMel finished above Mya, so Mel is 3rd and Mya is 6th.\nJoe finished second-to-last, so Joe is 6th.\nMya finished third, so Mya is 3rd. So the answer is (C).\n\n",
+   "n_tokens": 92,
+   "hit_cap": false
+  },
+  {
+   "question": 95,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "1. The watermelons are less expensive than the plums.\n2. The watermelons are more expensive than the oranges.\n3. The kiwis are less expensive than the oranges.\n4. The apples are more expensive than the loquats.\n5. The plums are less expensive than the mangoes.\n6. The mangoes are the third-most expensive.\nFrom statement 2, we know that the watermelons are more expensive than the oranges.\nFrom statement 3, we know that the kiwis are less expensive than the oranges.\nSo, the order is: kiwis, oranges, watermelons.\nFrom statement 5, we know that the plums are less expensive than the mangoes.\nFrom statement 6, we know that the mangoes are the third-most expensive.\nSo, the order is: kiwis, oranges, watermelons, plums, mangoes.\nFrom statement 1, we know that the watermelons are less expensive than the plums.\nSo, the order is: kiwis, oranges, watermelons, loquats, plums, mangoes.\nFrom statement 4, we know that the apples are more expensive than the loquats.\nSo, the order is: kiwis, oranges, watermelons, loquats, plums, mangoes, apples. So the answer is (A).\n\n",
+   "n_tokens": 283,
+   "hit_cap": false
+  },
+  {
+   "question": 225,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The gray book is the third from the left. So the sequence so far is: [gray, blank, blank, blank, blank, blank, blank].\nThe purple book is to the left of the white book. So the sequence so far is: [gray, blank, blank, purple, white, blank, blank].\nThe white book is the second from the right. So the sequence so far is: [gray, blank, blank, purple, white, blank, brown].\nThe black book is the third from the right. So the sequence so far is: [gray, blank, blank, purple, white, black, brown].\nThe brown book is to the right of the green book. So the sequence so far is: [gray, blank, blank, purple, white, black, green, brown].\nThe red book is not mentioned, so it must be the first book. So the sequence is: [red, gray, blank, blank, purple, white, black, green, brown]. So the answer is (F).\n\n",
+   "n_tokens": 212,
+   "hit_cap": false
+  },
+  {
+   "question": 9,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "The purple book is the rightmost.\nThe yellow book is the leftmost.\nThe orange book is the second from the right.\nThe brown book is to the left of the green book.\nThe brown book is to the right of the black book.\nThe white book is the fourth from the left.\nSo, the order is: yellow, ?, ?, ?, ?, ?, purple.\nThe brown book is to the left of the green book, so the brown book is the second.\nThe brown book is to the right of the black book, so the black book is the first.\nThe white book is the fourth from the left, so the order is: yellow, black, brown, white, ?, ?, purple.\nThe orange book is the second from the right, so the order is: yellow, black, brown, white, green, orange, purple. So the answer is (B).\n\n",
+   "n_tokens": 178,
+   "hit_cap": false
+  },
+  {
+   "question": 216,
+   "gold": "(D)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The falcon is to the left of the crow. So the falcon and crow are together, somewhere in the sequence.\nThe quail is to the right of the cardinal. So the quail is after the cardinal, in the sequence.\nThe hummingbird is to the right of the quail. So the hummingbird is after the quail, in the sequence.\nThe falcon is the second from the right. So the sequence so far is: [blank, blank, falcon, crow, quail, hummingbird, hawk].\nThe hummingbird is to the left of the hawk. So the sequence is: [blank, blank, falcon, crow, quail, hummingbird, hawk].\nThe owl is the third from the left. So the sequence is: [owl, blank, blank, falcon, crow, quail, hummingbird, hawk]. So the answer is (A).\n\n",
+   "n_tokens": 185,
+   "hit_cap": false
+  },
+  {
+   "question": 213,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The pears are the second-cheapest, so they are either 1st or 3rd.\nThe peaches are more expensive than the cantaloupes, so the cantaloupes are the cheapest.\nThe peaches are less expensive than the mangoes, so the mangoes are the second-most expensive.\nThe cantaloupes are more expensive than the kiwis, so the kiwis are the second-cheapest.\nThe oranges are the fourth-most expensive, so they are either 4th or 5th.\nThe watermelons are the second-most expensive, so they are either 2nd or 6th.\nSo, the order is: cantaloupes, kiwis, pears, oranges, watermelons, peaches, mangoes. So the answer is (F).\n\n",
+   "n_tokens": 166,
+   "hit_cap": false
+  },
+  {
+   "question": 136,
+   "gold": "(B)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "Rob finished second, so he is not first.\nRob finished above Eve, so Eve is not first.\nJoe finished above Ada, so Ada is not first.\nJoe finished below Eve, so Eve is not first.\nAda finished above Ana, so Ana is not first.\nEli finished third-to-last, so he is either 5th or 6th.\nNow, we have the order: 1st - ?, 2nd - Rob, 3rd - ?, 4th - ?, 5th - Eli, 6th - ?, 7th - Ana.\nSince Rob finished second, Rob cannot be first. So the answer is (F).\n\n",
+   "n_tokens": 135,
+   "hit_cap": false
+  },
+  {
+   "question": 35,
+   "gold": "(A)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The gray book is the second from the left.\nThe blue book is the fourth from the left. So, the sequence is: [gray, blank, blank, blue, blank, blank, blank].\nThe purple book is to the left of the green book. So, the sequence is: [gray, purple, green, blue, blank, blank, blank].\nThe red book is to the left of the purple book. So, the sequence is: [gray, red, purple, green, blue, blank, blank].\nThe red book is to the right of the orange book. So, the sequence is: [gray, orange, red, purple, green, blue, blank].\nThe green book is to the left of the white book. So, the sequence is: [gray, orange, red, purple, green, white, blue]. So the answer is (F).\n\n",
+   "n_tokens": 180,
+   "hit_cap": false
+  },
+  {
+   "question": 87,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The minivan is the oldest.\nThe motorcyle is older than the truck.\nThe station wagon is older than the hatchback.\nThe motorcyle is newer than the hatchback.\nThe bus is the second-newest.\nThe limousine is older than the station wagon.\nSo, the order is: minivan, ?, ?, ?, ?, ?, ?.\nThe motorcyle is older than the truck, so the motorcyle is the second.\nThe station wagon is older than the hatchback, so the station wagon is the third.\nThe motorcyle is newer than the hatchback, so the hatchback is the fourth.\nThe bus is the second-newest, so the bus is the fifth.\nThe limousine is older than the station wagon, so the limousine is the sixth.\nThe truck is the last, so the answer is (D).\n\n",
+   "n_tokens": 177,
+   "hit_cap": false
+  },
+  {
+   "question": 231,
+   "gold": "(F)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The falcon is to the left of the crow. So the falcon and crow are together, somewhere in the sequence.\nThe quail is to the right of the cardinal. So the quail is after the cardinal, in the sequence.\nThe hummingbird is to the right of the quail. So the hummingbird is after the quail, in the sequence.\nThe falcon is the second from the right. So the sequence so far is: [blank, blank, falcon, crow, quail, hummingbird, hawk].\nThe owl is the third from the left. So the sequence so far is: [owl, blank, blank, falcon, crow, quail, hummingbird, hawk].\nThe hummingbird is to the left of the hawk. So the sequence is: [owl, blank, falcon, crow, quail, hummingbird, hawk]. So the answer is (A).\n\n",
+   "n_tokens": 187,
+   "hit_cap": false
+  },
+  {
+   "question": 44,
+   "gold": "(A)",
+   "answer": null,
+   "correct": false,
+   "text": "The motorcyle is older than the minivan, so the motorcyle is the oldest.\nThe minivan is older than the tractor, so the minivan is the second oldest.\nThe tractor is older than the sedan, so the tractor is the third oldest.\nThe bus is newer than the truck, so the truck is the oldest.\nThe station wagon is the third-newest, so the station wagon is the fourth.\nThe sedan is older than the truck, so the sedan is the fifth.\nThe bus is newer than the truck, so the bus is the sixth.\nThe minivan is older than the tractor, so the minivan is the second oldest.\nThe tractor is older than the sedan, so the tractor is the third oldest.\nThe station wagon is the third-newest, so the station wagon is the fourth.\nThe bus is newer than the truck, so the truck is the oldest.\nThe sedan is older than the truck, so the sedan is the fifth.\nThe bus is newer than the truck, so the bus is the sixth.\nThe minivan is older than the tractor, so the minivan is the second oldest.\nThe tractor is older than the sedan, so the tractor is the third oldest.\nThe station wagon is the third-newest, so the station wagon is the fourth.\nThe bus is newer than the truck, so the truck is the oldest.\nThe sedan is older than the truck, so the sedan is the fifth.\nThe bus is newer than the truck, so the bus is the sixth.\nThe minivan is older than the tractor, so the minivan is the second oldest.\nThe tractor is older than the sedan, so the tractor is the third oldest.\nThe station wagon is the third-newest, so the station wagon is the fourth.\nThe bus is newer than the truck, so the truck is the oldest.\nThe sedan is older than the truck, so the sedan is the fifth.\nThe bus is newer than the truck, so the bus is the sixth.\nThe minivan is older than the tractor, so the minivan is the second oldest.\nThe tractor is older than the sedan, so the tractor is the third oldest.\nThe station wagon is the third-newest, so the station wagon is the fourth.\nThe bus is newer than the truck, so the truck is the oldest.\nThe sedan is older than the truck, so the sedan is the fifth.\nThe bus is newer than the truck, so the bus is the sixth.\nThe minivan is older than the tractor, so the minivan is the second oldest.\nThe tractor is older than the sedan, so the tractor is the third oldest.\nThe station wagon is the third-newest, so the station wagon is the fourth.\nThe bus is newer than the truck, so the truck is the oldest.\nThe sedan is older than the truck, so the sedan is the fifth.\nThe bus is newer than the truck, so the bus is the sixth.\nThe minivan is older than the tractor, so the minivan is the second oldest.\nThe tractor is older than the sedan, so the tractor is the third oldest.\nThe station wagon is the third-newest, so the station wagon is the fourth.\nThe bus is newer than the truck, so the truck is the oldest.\nThe sedan is older than the truck, so the sedan is the fifth.\nThe bus is newer than the truck, so the bus is the sixth.\nThe minivan is older than the tractor, so the minivan is the second oldest.\nThe tractor is older than the sedan, so the tractor is the third oldest.\nThe station wagon is the third-newest, so the station wagon is the fourth.\nThe bus is newer than the truck, so the truck is the oldest.\nThe sedan is older than the truck, so the",
+   "n_tokens": 768,
+   "hit_cap": true
+  },
+  {
+   "question": 89,
+   "gold": "(D)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The truck is the oldest.\nThe tractor is older than the minivan.\nThe minivan is the third-newest.\nThe limousine is the fourth-newest.\nThe station wagon is newer than the hatchback.\nThe bus is the second-oldest.\nSo, the order is: truck, bus, ?, ?, ?, ?, ?.\nThe tractor is older than the minivan, so the tractor is the second-oldest.\nThe minivan is the third-newest, so the minivan is the fourth.\nThe limousine is the fourth-newest, so the limousine is the fifth.\nThe station wagon is newer than the hatchback, so the station wagon is the sixth.\nThe bus is the second-oldest, so the bus is the second.\nThe truck is the oldest, so the truck is the first.\nSo the answer is (F).\n\n",
+   "n_tokens": 178,
+   "hit_cap": false
+  },
+  {
+   "question": 221,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "Eve finished third, so she is not second.\nMya finished above Joe, so Mya is either 1st or 2nd. Mya finished second, so Mya is 2nd.\nMel finished above Ada, so Mel is either 3rd or 4th. Mel finished below Joe, so Mel is 4th.\nMya finished above Rob, so Rob is 5th.\nAda finished second-to-last, so Ada is 6th.\nJoe finished last, so Joe is 7th.\nNow, we have the order: 1st - ?, 2nd - Mya, 3rd - Mel, 4th - ?, 5th - Rob, 6th - Ada, 7th - Joe. Since Eve finished third, Eve cannot be 2nd. So the answer is (B).\n\n",
+   "n_tokens": 176,
+   "hit_cap": false
+  },
+  {
+   "question": 12,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "Eve finished above Amy, so Eve is either 1st or 2nd. Dan finished second, so Eve must be 1st. Amy finished third, so Amy is 3rd. Ana finished third-to-last, so Ana is 5th. Mel finished last, so Mel is 7th. Ada finished below Ana, so Ada is 6th. Now, we have the order: 1st - Eve, 2nd - Dan, 3rd - Amy, 4th - ?, 5th - Ana, 6th - Ada, 7th - Mel. Since Dan finished second, Dan cannot be 4th. So the answer is (D).\n\n",
+   "n_tokens": 144,
+   "hit_cap": false
+  },
+  {
+   "question": 163,
+   "gold": "(E)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The quail is to the left of the hummingbird. So the quail and hummingbird are together, somewhere in the sequence.\nThe raven is to the right of the hummingbird. So the raven is after the hummingbird, in the sequence.\nThe cardinal is the second from the left. So the sequence so far is: [blank, cardinal, quail, hummingbird, raven].\nThe owl is to the left of the cardinal. So the sequence so far is: [owl, cardinal, quail, hummingbird, raven].\nThe raven is the third from the right. So the sequence is: [blank, blank, raven, falcon].\nThe falcon is the rightmost. So the sequence is: [blank, blank, raven, falcon].\nThe hawk is not mentioned in the sequence, so it cannot be the leftmost. So the answer is (F).\n\n",
+   "n_tokens": 188,
+   "hit_cap": false
+  },
+  {
+   "question": 16,
+   "gold": "(B)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "The plums are the cheapest.\nThe loquats are the third-cheapest.\nThe apples are more expensive than the loquats.\nSo, the order is: plums, loquats, ?, apples.\nThe loquats are less expensive than the kiwis.\nSo, the order is: plums, loquats, kiwis, apples.\nThe watermelons are the second-most expensive.\nSo, the order is: plums, loquats, kiwis, apples, watermelons.\nThe apples are less expensive than the cantaloupes.\nSo, the order is: plums, loquats, kiwis, apples, watermelons, cantaloupes.\nThe pears are not mentioned, so they must be the most expensive.\nSo the answer is (D).\n\n",
+   "n_tokens": 167,
+   "hit_cap": false
+  },
+  {
+   "question": 99,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The motorcyle is older than the minivan, so the motorcyle is the oldest.\nThe minivan is older than the tractor, so the minivan is the second-oldest.\nThe tractor is older than the sedan, so the tractor is the third-oldest.\nThe bus is newer than the truck, so the truck is the oldest of the newer vehicles.\nThe station wagon is the third-newest, so it is the newest of the older vehicles.\nThe sedan is older than the truck, so the sedan is the second-newest.\nNow, we have the order: motorcyle, minivan, tractor, sedan, station wagon, bus, truck. So the answer is (D).\n\n",
+   "n_tokens": 145,
+   "hit_cap": false
+  },
+  {
+   "question": 161,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "Eve finished third, so she is not first or second.\nMya finished above Joe, so Mya is either 1st or 2nd. Mya finished second, so Mya is 2nd.\nMel finished above Ada, so Mel is either 3rd or 4th. Mel finished below Joe, so Mel is 4th.\nMya finished above Rob, so Rob is 5th.\nAda finished second-to-last, so Ada is 6th.\nNow, we have the order: 1st - ?, 2nd - Mya, 3rd - Eve, 4th - Mel, 5th - Rob, 6th - Ada, 7th - Joe. So the answer is (A).\n\n",
+   "n_tokens": 156,
+   "hit_cap": false
+  },
+  {
+   "question": 76,
+   "gold": "(A)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The purple book is the leftmost.\nThe green book is to the left of the orange book.\nThe orange book is to the left of the gray book.\nSo, the order is: purple, green, orange, gray.\nThe black book is the third from the left, so it's the third in the sequence.\nThe green book is the third from the right, so it's the third from the end.\nSo, the order is: purple, green, orange, gray, black, ?, ?.\nThe brown book is to the right of the yellow book. So, the brown book is the last.\nSo, the order is: purple, green, orange, gray, black, yellow, brown. So the answer is (G).\n\n",
+   "n_tokens": 151,
+   "hit_cap": false
+  },
+  {
+   "question": 55,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "The cardinal is the leftmost.\nThe hummingbird is the fourth from the left.\nThe raven is to the left of the robin.\nSo, the sequence so far is: [cardinal, raven, robin, ?, ?, ?, ?].\nThe blue jay is the third from the right. So, the sequence so far is: [cardinal, raven, robin, ?, ?, ?, ?], [?, ?, ?, ?, blue jay].\nThe hummingbird is to the left of the crow. So, the sequence so far is: [cardinal, raven, robin, hummingbird, crow, ?, ?].\nThe quail is to the right of the crow. So, the sequence so far is: [cardinal, raven, robin, hummingbird, crow, quail, ?].\nSo the answer is (E).\n\n",
+   "n_tokens": 173,
+   "hit_cap": false
+  },
+  {
+   "question": 91,
+   "gold": "(F)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The raven is to the left of the quail, so the raven is the first.\nThe blue jay is the second from the left, so the sequence is: raven, ?, blue jay.\nThe robin is the third from the left, so the sequence is: raven, ?, ?, blue jay.\nThe robin is to the right of the hummingbird, so the hummingbird is the second.\nThe falcon is to the right of the quail, so the quail is the fourth.\nThe cardinal is the third from the right, so the sequence is: ?, ?, ?, quail, ?, cardinal.\nSo the answer is (G).\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 205,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The owl is the second from the left.\nThe hummingbird is to the left of the falcon. So the hummingbird and falcon are together, somewhere in the sequence.\nThe cardinal is the second from the right. So the sequence so far is: [blank, blank, blank, cardinal].\nThe quail is the third from the right. So the sequence so far is: [blank, blank, quail, cardinal].\nThe crow is to the right of the cardinal. So the sequence so far is: [blank, blank, quail, cardinal, crow].\nThe falcon is to the left of the robin. So the sequence is: [owl, hummingbird/falcon, blank, quail, cardinal, crow, robin]. So the answer is (D).\n\n",
+   "n_tokens": 159,
+   "hit_cap": false
+  },
+  {
+   "question": 149,
+   "gold": "(F)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "The red book is to the right of the white book, so the order is: [white book, red book, ?].\nThe gray book is to the left of the orange book, so the order is: [gray book, orange book, ?].\nThe gray book is to the right of the blue book, so the order is: [blue book, gray book, orange book, ?].\nThe red book is the second from the right, so the order is: [?, ?, red book].\nThe black book is the fourth from the left, so the order is: [?, ?, ?, black book].\nNow, we have the order: [blue book, gray book, orange book, ?, ?, red book]. Since the red book is the second from the right, the last two books are the red book and the white book. So the answer is (B).\n\n",
+   "n_tokens": 177,
+   "hit_cap": false
+  },
+  {
+   "question": 217,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "The truck is the oldest, so it's the first.\nThe tractor is the newest, so it's the last.\nThe sedan is older than the station wagon, so the station wagon is the second-newest.\nThe station wagon is the third-newest, so the sedan is the fourth.\nThe bus is older than the convertible, so the convertible is the fifth.\nThe sedan is newer than the convertible, so the sedan is the fourth. So the answer is (B).\n\n",
+   "n_tokens": 96,
+   "hit_cap": false
+  },
+  {
+   "question": 130,
+   "gold": "(C)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "Eve finished third, so she is not last.\nMya finished above Joe, so Mya is either 1st or 2nd. Mya finished second, so Mya is 2nd.\nMel finished above Ada, so Mel is either 3rd or 4th. Mel finished below Joe, so Mel is 4th.\nMya finished above Rob, so Rob is 5th.\nAda finished second-to-last, so Ada is 6th.\nNow, we have the order: 1st - ?, 2nd - Mya, 3rd - Eve, 4th - Mel, 5th - Rob, 6th - Ada, 7th - ?. Since Eve finished third, Eve cannot be last. So the answer is (G).\n\n",
+   "n_tokens": 163,
+   "hit_cap": false
+  },
+  {
+   "question": 189,
+   "gold": "(B)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The green book is to the left of the purple book, so the order is: green, purple, ?.\nThe green book is to the right of the brown book, so the order is: brown, green, purple, ?.\nThe yellow book is to the right of the white book, so the order is: white, yellow, ?.\nThe red book is to the right of the yellow book, so the order is: white, yellow, red, ?.\nThe brown book is to the right of the red book, so the order is: white, yellow, red, brown, ?.\nThe orange book is to the right of the white book, so the order is: white, orange, yellow, red, brown, purple, ?.\nThe order is: brown, green, purple, white, orange, yellow, red. So the answer is (F).\n\n",
+   "n_tokens": 179,
+   "hit_cap": false
+  },
+  {
+   "question": 248,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The blue jay is the second from the right, so the sequence is: [blank, blue jay, blank, blank, blank, blank, ?].\nThe owl is the third from the right, so the sequence is: [blank, blank, owl, blue jay, blank, blank, ?].\nThe raven is to the left of the robin, so the sequence is: [raven, blank, owl, blue jay, blank, blank, ?].\nThe raven is the third from the left, so the sequence is: [raven, blank, blank, owl, blue jay, blank, ?].\nThe hummingbird is to the left of the quail, so the sequence is: [hummingbird, raven, blank, owl, blue jay, blank, ?].\nThe blue jay is to the left of the falcon, so the sequence is: [hummingbird, raven, owl, blue jay, falcon, blank, ?].\nSo the answer is (F).\n\n",
+   "n_tokens": 214,
+   "hit_cap": false
+  },
+  {
+   "question": 206,
+   "gold": "(B)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The apples are less expensive than the cantaloupes, so the apples are the first two in the list.\nThe apples are more expensive than the peaches, so the peaches are the last two.\nThe mangoes are the fourth-most expensive, so they are the 4th.\nThe pears are the third-most expensive, so they are the 3rd.\nThe loquats are the third-cheapest, so they are the 2nd.\nThe peaches are more expensive than the plums, so the plums are the 5th.\nThe cantaloupes are the most expensive, so they are the 7th. So the answer is (A).\n\n",
+   "n_tokens": 140,
+   "hit_cap": false
+  },
+  {
+   "question": 241,
+   "gold": "(G)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The hawk is the second from the right, so the order is: ?, ?, hawk, ?, ?, ?, ?.\nThe robin is to the left of the raven, so the order is: ?, robin, raven, ?, ?, ?, ?.\nThe raven is to the left of the crow, so the order is: ?, robin, raven, crow, ?, ?, ?.\nThe falcon is to the left of the cardinal, so the order is: ?, robin, raven, crow, falcon, cardinal, ?.\nThe hummingbird is the second from the left, so the order is: hummingbird, ?, robin, raven, crow, falcon, cardinal.\nThe falcon is the third from the right, so the order is: ?, ?, hawk, falcon, cardinal, ?, ?.\nSo the answer is (A).\n\n",
+   "n_tokens": 174,
+   "hit_cap": false
+  },
+  {
+   "question": 125,
+   "gold": "(G)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The owl is the second from the left, so the sequence is: [blank, owl, blank, blank, blank, blank, blank].\nThe robin is to the left of the owl, so the sequence is: [blank, robin, owl, blank, blank, blank, blank].\nThe robin is to the left of the hummingbird, so the sequence is: [blank, robin, owl, blank, hummingbird, blank, blank].\nThe hummingbird is to the left of the falcon, so the sequence is: [blank, robin, owl, blank, hummingbird, falcon, blank].\nThe quail is to the right of the falcon, so the sequence is: [blank, robin, owl, blank, hummingbird, falcon, quail].\nThe blue jay is the third from the right, so the sequence is: [blank, blank, blank, robin, owl, hummingbird, falcon, quail]. So the answer is (A).\n\n",
+   "n_tokens": 203,
+   "hit_cap": false
+  },
+  {
+   "question": 168,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The watermelons are the cheapest.\nThe kiwis are the third-cheapest.\nSo, the order is: kiwis, watermelons, ?, ?, ?, ?, ?.\nThe peaches are more expensive than the mangoes.\nThe cantaloupes are the second-most expensive.\nThe oranges are more expensive than the cantaloupes.\nThe peaches are less expensive than the plums.\nSo, the order is: kiwis, watermelons, mangoes, peaches, cantaloupes, oranges, plums. So the answer is (F).\n\n",
+   "n_tokens": 117,
+   "hit_cap": false
+  },
+  {
+   "question": 72,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The truck is the oldest.\nThe tractor is older than the minivan, so the tractor is the second-oldest.\nThe minivan is the third-newest, so the minivan is the fourth.\nThe limousine is the fourth-newest, so the limousine is the fifth.\nThe station wagon is newer than the hatchback, so the station wagon is the sixth.\nThe bus is the second-oldest, so the bus is the third.\nSo the answer is (F).\n\n",
+   "n_tokens": 102,
+   "hit_cap": false
+  },
+  {
+   "question": 97,
+   "gold": "(E)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Dan finished third, so he is not last.\nAmy finished last, so she is 7th.\nDan finished below Rob, so Rob is 4th.\nRob finished below Joe, so Joe is 5th.\nAna finished above Ada, so Ana is 2nd.\nEve finished below Ada, so Eve is 3rd.\nNow, we have the order: 1st - ?, 2nd - Ana, 3rd - Eve, 4th - Rob, 5th - Joe, 6th - ?, 7th - Amy. Since Dan finished third, Dan cannot be 2nd. So the answer is (A).\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 11,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The yellow book is the rightmost.\nThe blue book is to the left of the orange book.\nThe green book is to the right of the white book.\nThe blue book is to the right of the green book.\nSo, the order is: [blank, blank, blank, black, green, white, yellow].\nThe brown book is the third from the right. So, the order is: [blank, blank, brown, green, white, blue, yellow]. So the answer is (C).\n\n",
+   "n_tokens": 103,
+   "hit_cap": false
+  },
+  {
+   "question": 185,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The pears are the second-cheapest, so they are the first two in the list.\nThe peaches are more expensive than the cantaloupes, so the cantaloupes are the third.\nThe peaches are less expensive than the mangoes, so the mangoes are the fourth.\nThe cantaloupes are more expensive than the kiwis, so the kiwis are the fifth.\nThe oranges are the fourth-most expensive, so they are the sixth.\nThe watermelons are the second-most expensive, so they are the seventh. So the answer is (A).\n\n",
+   "n_tokens": 119,
+   "hit_cap": false
+  },
+  {
+   "question": 224,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "Ana finished first, so she is 1st.\nEli finished third, so he is 3rd.\nAmy finished second-to-last, so she is 6th or 7th.\nAmy finished below Joe, so Amy is 6th.\nMya finished fourth, so she is 4th.\nDan finished above Mya, so Dan is 5th.\nNow, we have the order: 1st - Ana, 2nd - ?, 3rd - Eli, 4th - Mya, 5th - Dan, 6th - Amy, 7th - Joe. So the answer is (D).\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 220,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The hummingbird is the second from the left.\nThe raven is the fourth from the left.\nThe raven is to the right of the hawk.\nSo, the order is: [hummingbird, blank, hawk, raven, blank, blank, ?].\nThe owl is to the right of the crow.\nSo, the order is: [hummingbird, blank, hawk, raven, crow, owl, ?].\nThe falcon is the rightmost.\nSo, the order is: [hummingbird, blank, hawk, raven, crow, owl, falcon].\nThe quail is the second from the right.\nSo, the order is: [blank, hummingbird, hawk, raven, crow, owl, quail]. So the answer is (G).\n\n",
+   "n_tokens": 163,
+   "hit_cap": false
+  },
+  {
+   "question": 32,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Amy finished last, so she is 7th.\nAna finished third-to-last, so Ana is 6th.\nAda finished above Mel, so Ada is 4th or 5th.\nDan finished above Ada, so Dan is 3rd.\nEve finished third, so Eve is 3rd.\nDan finished below Eli, so Eli is 1st or 2nd.\nSince Ada finished above Mel, Ada is 4th. So the order is: 1st - Eli, 2nd - ?, 3rd - Eve, 4th - Ada, 5th - ?, 6th - Ana, 7th - Amy. Since Dan finished above Ada, Dan is 3rd. So the answer is (A).\n\n",
+   "n_tokens": 156,
+   "hit_cap": false
+  },
+  {
+   "question": 78,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The owl is the second from the left, so the sequence is: [blank, owl, blank, blank, blank, blank, blank].\nThe robin is to the left of the hummingbird, so the sequence is: [blank, owl, robin, hummingbird, blank, blank, blank].\nThe hummingbird is to the left of the falcon, so the sequence is: [blank, owl, robin, hummingbird, falcon, blank, blank].\nThe quail is to the right of the falcon, so the sequence is: [blank, owl, robin, hummingbird, falcon, quail, blank].\nThe blue jay is the third from the right, so the sequence is: [blank, owl, robin, hummingbird, falcon, quail, blue jay]. So the answer is (A).\n\n",
+   "n_tokens": 173,
+   "hit_cap": false
+  },
+  {
+   "question": 131,
+   "gold": "(G)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "Rob finished second, so he is not last.\nRob finished above Eve, so Eve is not second.\nJoe finished above Ada, so Ada is not second.\nJoe finished below Eve, so Eve is not last.\nAda finished above Ana, so Ana is not second.\nEli finished third-to-last, so Eli is either 5th or 6th.\nNow, we have the order: 1st - ?, 2nd - Rob, 3rd - ?, 4th - ?, 5th - Eli, 6th - ?, 7th - ?.\nSince Rob finished second, Rob cannot be last. So the answer is (C).\n\n",
+   "n_tokens": 135,
+   "hit_cap": false
+  },
+  {
+   "question": 195,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The plums are the cheapest.\nThe loquats are the third-cheapest.\nSo, the order is: plums, loquats, ?, ?, ?, ?, ?.\nThe watermelons are the third-most expensive.\nThe kiwis are the most expensive.\nSo, the order is: plums, loquats, ?, ?, watermelons, kiwis, ?.\nThe apples are more expensive than the oranges.\nThe apples are less expensive than the peaches.\nSo, the order is: plums, loquats, oranges, apples, watermelons, kiwis, peaches. So the answer is (C).\n\n",
+   "n_tokens": 131,
+   "hit_cap": false
+  },
+  {
+   "question": 144,
+   "gold": "(E)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "Ada finished above Mya, so Mya is 5th or 6th.\nAda finished second-to-last, so Ada is 6th.\nEli finished below Joe, so Joe is 3rd or 4th.\nEli finished above Eve, so Eve is 5th or 6th.\nMel finished third, so Mel is 3rd.\nRob finished fourth, so Rob is 4th.\nNow, we have the order: 1st - ?, 2nd - ?, 3rd - Mel, 4th - Rob, 5th - Eve, 6th - Ada, 7th - ?. Since Ada finished second-to-last, Ada is 6th. So the answer is (G).\n\n",
+   "n_tokens": 153,
+   "hit_cap": false
+  },
+  {
+   "question": 200,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "The truck is the oldest, so it's the first.\nThe tractor is the newest, so it's the last.\nThe sedan is older than the station wagon, so the station wagon is the second-newest.\nThe station wagon is the third-newest, so the sedan is the fourth.\nThe bus is older than the convertible, so the convertible is the fifth.\nThe sedan is newer than the convertible, so the sedan is the fourth. So the answer is (E).\n\n",
+   "n_tokens": 96,
+   "hit_cap": false
+  },
+  {
+   "question": 85,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The plums are the cheapest.\nThe loquats are the third-cheapest.\nSo, the order is: loquats, ?, ?, ?, ?, ?, plums.\nThe watermelons are the third-most expensive.\nThe kiwis are the most expensive.\nSo, the order is: loquats, ?, ?, watermelons, apples, ?, kiwis.\nThe apples are more expensive than the oranges.\nSo, the order is: loquats, ?, oranges, watermelons, apples, ?, kiwis.\nThe apples are less expensive than the peaches.\nSo, the order is: loquats, ?, oranges, watermelons, apples, peaches, kiwis.\nSo the answer is (G).\n\n",
+   "n_tokens": 149,
+   "hit_cap": false
+  },
+  {
+   "question": 100,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The minivan is newer than the limousine, so the limousine is the oldest.\nThe tractor is the second-newest, so the minivan is the third-newest.\nThe truck is older than the sedan, so the truck is the second-oldest.\nThe minivan is older than the truck, so the minivan is the third-newest.\nThe hatchback is newer than the tractor, so the hatchback is the fourth-newest.\nThe motorcyle is the fourth-newest, so the motorcyle is the fourth-newest.\nSo the order is: limousine, truck, minivan, tractor, hatchback, motorcyle, sedan. So the answer is (A).\n\n",
+   "n_tokens": 147,
+   "hit_cap": false
+  },
+  {
+   "question": 47,
+   "gold": "(B)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The brown book is the rightmost.\nThe blue book is the third from the right. So the sequence is: [blank, blank, blue, blank, blank, brown].\nThe gray book is the third from the left. So the sequence is: [gray, blank, blank, blank, blank, blue, brown].\nThe orange book is to the right of the gray book. So the sequence is: [gray, blank, blank, orange, blank, blue, brown].\nThe orange book is to the left of the green book. So the sequence is: [gray, blank, orange, green, blank, blue, brown].\nThe black book is to the right of the white book. So the sequence is: [gray, blank, orange, green, white, black, blue, brown]. So the answer is (F).\n\n",
+   "n_tokens": 171,
+   "hit_cap": false
+  },
+  {
+   "question": 197,
+   "gold": "(E)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The tractor is the third-oldest, so it's the oldest of the three oldest vehicles.\nThe motorcyle is older than the truck, so the motorcyle is the second-oldest.\nThe sedan is the third-newest, so it's the newest of the three newest vehicles.\nThe station wagon is the newest, so it's the newest of the three newest vehicles.\nThe hatchback is newer than the truck, so the hatchback is the fourth newest.\nThe minivan is newer than the sedan, so the minivan is the fifth newest.\nThe truck is the oldest of the three oldest vehicles, so the order is: tractor, motorcyle, truck, sedan, minivan, hatchback, station wagon. So the answer is (G).\n\n",
+   "n_tokens": 157,
+   "hit_cap": false
+  },
+  {
+   "question": 196,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The quail is to the left of the hummingbird. So the quail and hummingbird are together, somewhere in the sequence.\nThe raven is to the right of the hummingbird. So the raven is after the hummingbird, in the sequence.\nThe cardinal is the second from the left. So the sequence so far is: [blank, cardinal, quail, hummingbird, raven].\nThe owl is to the left of the cardinal. So the sequence so far is: [owl, blank, cardinal, quail, hummingbird, raven].\nThe raven is the third from the right. So the sequence is: [blank, blank, owl, cardinal, quail, hummingbird, raven].\nThe falcon is the rightmost. So the sequence is: [blank, blank, owl, cardinal, quail, hummingbird, falcon]. So the answer is (D).\n\n",
+   "n_tokens": 187,
+   "hit_cap": false
+  },
+  {
+   "question": 128,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "The station wagon is the oldest.\nThe bus is older than the motorcyle.\nThe tractor is newer than the motorcyle.\nThe bus is newer than the hatchback.\nThe minivan is the newest.\nThe sedan is the third-oldest.\nSo the answer is (B).\n\n",
+   "n_tokens": 59,
+   "hit_cap": false
+  },
+  {
+   "question": 109,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The motorcyle is older than the tractor, so the motorcyle is the oldest.\nThe hatchback is older than the limousine, so the hatchback is the second-oldest.\nThe hatchback is newer than the truck, so the truck is the third-oldest.\nThe truck is newer than the tractor, so the tractor is the fourth-oldest.\nThe minivan is the second-newest, so the minivan is the fifth.\nThe sedan is the third-newest, so the sedan is the sixth.\nThe limousine is the newest, so the limousine is the seventh. So the answer is (A).\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 209,
+   "gold": "(G)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "Joe finished first, so he is the first.\nMel finished second-to-last, so he is the sixth.\nRob finished above Eve, so Rob is either 2nd or 3rd. Eve finished fourth, so Rob is 3rd.\nRob finished below Ada, so Ada is 2nd.\nMel finished above Eli, so Eli is 5th.\nNow, we have the order: 1st - Joe, 2nd - Ada, 3rd - Rob, 4th - Eve, 5th - Eli, 6th - Mel, 7th - Ana. So the answer is (D).\n\n",
+   "n_tokens": 130,
+   "hit_cap": false
+  },
+  {
+   "question": 193,
+   "gold": "(C)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The station wagon is the fourth-newest, so it's not the oldest or the second-newest.\nThe motorcyle is newer than the truck, so the truck is older.\nThe station wagon is older than the hatchback, so the hatchback is newer.\nThe minivan is newer than the hatchback, so the minivan is newer than the station wagon.\nThe bus is newer than the minivan, so the bus is the newest.\nThe truck is newer than the limousine, so the limousine is the oldest.\nSo, the order is: limousine, truck, station wagon, hatchback, minivan, bus. So the answer is (G).\n\n",
+   "n_tokens": 140,
+   "hit_cap": false
+  },
+  {
+   "question": 24,
+   "gold": "(D)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The raven is to the left of the quail, so the raven is the first.\nThe blue jay is the second from the left, so the blue jay is the second.\nThe robin is the third from the left, so the robin is the third.\nThe falcon is to the right of the quail, so the falcon is after the quail.\nThe robin is to the right of the hummingbird, so the hummingbird is before the robin.\nThe cardinal is the third from the right, so the cardinal is after the robin.\nSo the order is: raven, blue jay, robin, hummingbird, quail, falcon, cardinal. So the answer is (A).\n\n",
+   "n_tokens": 147,
+   "hit_cap": false
+  },
+  {
+   "question": 84,
+   "gold": "(B)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "Ana finished last, so she is 7th.\nMya finished above Rob, so Mya is 4th or 5th.\nDan finished above Mya, so Dan is 3rd or 5th.\nRob finished 4th, so Dan is 3rd.\nEli finished 2nd, so the order is: 1st - ?, 2nd - Eli, 3rd - Dan, 4th - Rob, 5th - Mya, 6th - ?, 7th - Ana.\nMel finished above Ada, so Mel is 5th or 6th.\nSince Mya is 4th, Mel is 6th. So the answer is (F).\n\n",
+   "n_tokens": 149,
+   "hit_cap": false
+  },
+  {
+   "question": 138,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The crow is the rightmost, so it's the last.\nThe hummingbird is to the right of the blue jay, so the blue jay is the second from the right.\nThe hawk is to the right of the hummingbird, so the hawk is the third from the right.\nThe blue jay is to the right of the owl, so the owl is the first.\nThe raven is to the left of the falcon, so the falcon is the second from the left.\nThe falcon is the second from the left, so the order is: owl, raven, falcon, ?, ?, ?, crow. So the answer is (G).\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 153,
+   "gold": "(F)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Amy finished last, so she is 7th.\nAna finished third-to-last, so she is 6th.\nAda finished above Mel, so Ada is 4th or 5th.\nDan finished above Ada, so Dan is 3rd.\nEve finished third, so Eve is 3rd.\nDan finished below Eli, so Eli is 1st or 2nd.\nSince Ada is 4th or 5th, and Dan is 3rd, Ada must be 5th. So the order is: 1st - Eli, 2nd - ?, 3rd - Eve, 4th - ?, 5th - Ada, 6th - Ana, 7th - Amy. Since Dan finished above Ada, Dan is 4th. So the answer is (A).\n\n",
+   "n_tokens": 169,
+   "hit_cap": false
+  },
+  {
+   "question": 18,
+   "gold": "(G)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "The tractor is the second-oldest, so it's either the second or third oldest.\nThe convertible is older than the station wagon, so the station wagon is the fourth-newest.\nThe minivan is the third-newest, so it's the fifth.\nThe truck is newer than the bus, so the bus is older than the truck.\nThe hatchback is older than the convertible, so the hatchback is the sixth.\nThe station wagon is the fourth-newest, so it's the seventh.\nSo the order is: tractor, ?, ?, ?, ?, hatchback, station wagon. Since the tractor is the second-oldest, it's the first. So the answer is (E).\n\n",
+   "n_tokens": 141,
+   "hit_cap": false
+  },
+  {
+   "question": 170,
+   "gold": "(A)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The robin is the second from the left. So the sequence so far is: [blank, robin, blank, blank, blank, blank, blank].\nThe raven is the fourth from the left. So the sequence so far is: [blank, blank, robin, blank, raven, blank, blank].\nThe cardinal is to the left of the raven. So the sequence so far is: [blank, blank, robin, cardinal, raven, blank, blank].\nThe falcon is to the left of the robin. So the sequence so far is: [blank, falcon, robin, cardinal, raven, blank, blank].\nThe crow is to the right of the blue jay. So the sequence so far is: [blank, falcon, robin, cardinal, raven, blue jay, crow].\nThe hawk is the second from the right. So the sequence so far is: [blank, falcon, robin, cardinal, raven, blue jay, hawk, crow].\nSo the answer is (F).\n\n",
+   "n_tokens": 215,
+   "hit_cap": false
+  },
+  {
+   "question": 243,
+   "gold": "(C)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "The blue jay is the third from the left. The falcon is the fourth from the left. So the sequence so far is: [blank, blank, blue jay, falcon, ?].\nThe hummingbird is to the left of the owl. So the sequence so far is: [blank, hummingbird, blue jay, falcon, owl, ?].\nThe robin is the rightmost. So the sequence is: [blank, hummingbird, blue jay, falcon, owl, ?, robin].\nThe cardinal is the second from the right. So the sequence is: [blank, hummingbird, blue jay, falcon, owl, cardinal, robin].\nThe blue jay is to the left of the hawk. So the sequence is: [blue jay, hummingbird, ?, falcon, owl, cardinal, robin].\nSo the answer is (B).\n\n",
+   "n_tokens": 182,
+   "hit_cap": false
+  },
+  {
+   "question": 60,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "Ada finished above Rob, so Ada is either 1st or 2nd. Eve finished below Rob, so Eve is either 3rd or 4th. Mel finished above Eli, so Mel is either 2nd or 3rd. Ana finished third, so Ana is 3rd. Eli finished second, so Eli is 2nd. So, the order is: Ada, Rob, Mel, Ana, Eve, ?, ?. Since Ada finished below Dan, Dan is 4th. So the answer is (G).\n\n",
+   "n_tokens": 110,
+   "hit_cap": false
+  },
+  {
+   "question": 228,
+   "gold": "(E)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The minivan is newer than the limousine, so the limousine is the oldest.\nThe tractor is the second-newest, so it's the second.\nThe truck is older than the sedan, so the truck is the third.\nThe minivan is older than the truck, so the minivan is the fourth.\nThe hatchback is newer than the tractor, so the hatchback is the fifth.\nThe motorcyle is the fourth-newest, so it's the sixth.\nSo the order is: limousine, ?, ?, ?, ?, ?, ?. So the answer is (G).\n\n",
+   "n_tokens": 121,
+   "hit_cap": false
+  },
+  {
+   "question": 31,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "Ada finished below Amy, so Amy is either 2nd or 3rd. Dan finished below Ada, so Dan is either 3rd or 4th. Joe finished below Dan, so Joe is either 4th or 5th. Mel finished third-to-last, so Mel is either 6th or 7th. Rob finished below Mya, so Mya is either 5th or 6th. Amy finished third, so Amy is 3rd. So the order is: 1st - ?, 2nd - ?, 3rd - Amy, 4th - ?, 5th - Mya, 6th - ?, 7th - Mel. Since Amy is 3rd, Amy cannot be 1st or 2nd. So the answer is (D).\n\n",
+   "n_tokens": 168,
+   "hit_cap": false
+  },
+  {
+   "question": 13,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The cardinal is the leftmost.\nThe hummingbird is the fourth from the left.\nThe raven is to the left of the robin.\nSo, the order is: cardinal, ?, ?, ?, ?, ?, ?.\nThe blue jay is the third from the right.\nSo, the order is: ?, ?, ?, ?, ?, blue jay, ?.\nThe hummingbird is to the left of the crow.\nThe quail is to the right of the crow.\nSo, the order is: cardinal, ?, hummingbird, crow, ?, ?, blue jay, ?.\nThe raven is to the left of the robin.\nSo, the order is: cardinal, raven, ?, hummingbird, crow, ?, blue jay, ?.\nThe robin is the second from the right.\nSo, the order is: cardinal, raven, robin, hummingbird, crow, ?, blue jay, ?.\nThe quail is to the right of the crow.\nSo, the order is: cardinal, raven, robin, hummingbird, crow, quail, blue jay. So the answer is (F).\n\n",
+   "n_tokens": 227,
+   "hit_cap": false
+  },
+  {
+   "question": 81,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The gray book is the third from the left.\nThe purple book is to the left of the white book.\nThe white book is the second from the right.\nThe black book is the third from the right.\nThe brown book is to the right of the green book.\nSo, the order is: [gray, blank, blank, purple, white, black, brown]. So the answer is (D).\n\n",
+   "n_tokens": 82,
+   "hit_cap": false
+  },
+  {
+   "question": 120,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The hummingbird is to the left of the crow. So the hummingbird and crow are together, somewhere in the sequence.\nThe quail is to the right of the crow. So the quail is after the crow, in the sequence.\nThe cardinal is to the right of the quail. So the cardinal is after the quail, in the sequence.\nThe blue jay is the fourth from the left. So the sequence so far is: [blank, blank, blue jay, blank, blank, quail, cardinal].\nThe robin is the second from the left. So the sequence so far is: [blank, robin, hummingbird/crow, blank, blank, quail, cardinal].\nThe raven is to the left of the robin. So the sequence is: [raven, robin, hummingbird/crow, blank, blank, quail, cardinal]. So the answer is (D).\n\n",
+   "n_tokens": 187,
+   "hit_cap": false
+  },
+  {
+   "question": 77,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The purple book is the rightmost.\nThe yellow book is the leftmost.\nThe orange book is the second from the right.\nThe brown book is to the left of the green book.\nThe brown book is to the right of the black book.\nThe white book is the fourth from the left.\nSo, the order is: yellow, ?, ?, ?, ?, ?, purple.\nThe brown book is to the left of the green book, so the brown book is the second from the left.\nThe brown book is to the right of the black book, so the black book is the third from the left.\nThe white book is the fourth from the left, so the order is: yellow, black, brown, white, ?, ?, purple.\nThe orange book is the second from the right, so the order is: yellow, black, brown, white, green, orange, purple. So the answer is (G).\n\n",
+   "n_tokens": 184,
+   "hit_cap": false
+  },
+  {
+   "question": 226,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "Rob finished first, so he is 1st.\nEve finished last, so she is 7th.\nDan finished above Ada, so Dan is 4th or 5th. Since Joe finished second-to-last, Joe is 6th.\nMel finished above Mya, so Mel is 3rd.\nMya finished third, so Mya is 3rd.\nNow, we have the order: 1st - Rob, 2nd - ?, 3rd - Mel, 4th - Dan, 5th - ?, 6th - Joe, 7th - Eve. Since Dan finished above Ada, Dan cannot be 5th. So the answer is (B).\n\n",
+   "n_tokens": 145,
+   "hit_cap": false
+  },
+  {
+   "question": 3,
+   "gold": "(A)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "The owl is the second from the left.\nThe hummingbird is to the left of the falcon. So the sequence so far is: [owl, ?, hummingbird, falcon, ?].\nThe cardinal is the second from the right. So the sequence so far is: [?, ?, ?, ?, ?, cardinal, crow].\nThe quail is the third from the right. So the sequence so far is: [?, ?, quail, ?, ?, cardinal, crow].\nThe falcon is to the left of the robin. So the sequence so far is: [owl, ?, hummingbird, falcon, robin, ?, ?].\nNow, we have the order: [owl, ?, hummingbird, falcon, robin, quail, cardinal, crow]. So the answer is (B).\n\n",
+   "n_tokens": 161,
+   "hit_cap": false
+  },
+  {
+   "question": 119,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "The tractor is the second-oldest, so it's the second in the sequence.\nThe hatchback is the second-newest, so it's the fifth in the sequence.\nThe station wagon is the fourth-newest, so it's the sixth in the sequence.\nThe minivan is newer than the limousine, so the minivan is the last.\nThe convertible is older than the limousine, so the convertible is before the limousine in the sequence.\nThe hatchback is older than the bus, so the bus is the last in the sequence.\nSo the answer is (E).\n\n",
+   "n_tokens": 122,
+   "hit_cap": false
+  },
+  {
+   "question": 83,
+   "gold": "(A)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "The truck is the oldest, so it's the first.\nThe tractor is the newest, so it's the last.\nThe sedan is older than the station wagon, so the station wagon is the second-newest.\nThe station wagon is the third-newest, so the sedan is the fourth.\nThe bus is older than the convertible, so the convertible is the fifth.\nThe sedan is newer than the convertible, so the sedan is the fourth. So the answer is (D).\n\n",
+   "n_tokens": 96,
+   "hit_cap": false
+  },
+  {
+   "question": 90,
+   "gold": "(F)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "Joe finished first, so he is 1st.\nMel finished second-to-last, so he is 6th or 7th. Since Rob finished above Eve, Rob is 3rd or 4th. Since Rob finished below Ada, Rob is 4th. So, the order is: 1st - Joe, 2nd - ?, 3rd - Rob, 4th - Eve, 5th - ?, 6th - Mel, 7th - ?.\nSince Eve finished fourth, Eve is 4th. So, the order is: 1st - Joe, 2nd - ?, 3rd - Rob, 4th - Eve, 5th - ?, 6th - Mel, 7th - ?.\nSince Mel finished above Eli, Mel is 6th. So, the order is: 1st - Joe, 2nd - ?, 3rd - Rob, 4th - Eve, 5th - ?, 6th - Mel, 7th - Ana.\nSince Rob finished below Ada, Rob is 4th. So, the order is: 1st - Joe, 2nd - ?, 3rd - ?, 4th - Rob, 5th - ?, 6th - Mel, 7th - Ana.\nSince Eve finished fourth, Eve is 4th. So, the order is: 1st - Joe, 2nd - ?, 3rd - ?, 4th - Eve, 5th - ?, 6th - Mel, 7th - Ana.\nSince Rob finished above Eve, Rob is 3rd. So, the order is: 1st - Joe, 2nd - ?, 3rd - Rob, 4th - Eve, 5th - ?, 6th - Mel, 7th - Ana.\nSo the answer is (A).\n\n",
+   "n_tokens": 395,
+   "hit_cap": false
+  },
+  {
+   "question": 101,
+   "gold": "(C)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "The purple book is the rightmost.\nThe yellow book is the leftmost.\nThe orange book is the second from the right.\nThe brown book is to the left of the green book.\nThe brown book is to the right of the black book.\nThe white book is the fourth from the left.\nSo, the order is: yellow, ?, ?, ?, ?, ?, purple.\nThe brown book is to the left of the green book, so the brown book is the third from the left.\nThe brown book is to the right of the black book, so the black book is the second from the left.\nSo, the order is: yellow, black, brown, ?, ?, ?, purple.\nThe white book is the fourth from the left, so the order is: yellow, black, brown, white, ?, ?, purple.\nThe orange book is the second from the right, so the order is: yellow, black, brown, white, green, orange, purple. So the answer is (B).\n\n",
+   "n_tokens": 201,
+   "hit_cap": false
+  },
+  {
+   "question": 64,
+   "gold": "(A)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "Ada finished below Amy, so Amy is either 2nd or 3rd. Amy finished third, so Amy is 3rd.\nDan finished below Ada, so Dan is either 4th or 5th. Dan finished below Ada, so Dan is 4th.\nJoe finished below Dan, so Joe is either 5th or 6th. Mel finished third-to-last, so Mel is either 6th or 7th. Since Dan is 4th, Joe is 5th. So, Mel is 6th.\nRob finished below Mya, so Mya is either 1st or 2nd. Since Amy is 3rd, Mya is 1st. So the order is: 1st - Mya, 2nd - ?, 3rd - Amy, 4th - Dan, 5th - Joe, 6th - Mel, 7th - ?. Since Dan is 4th, the answer is (G).\n\n",
+   "n_tokens": 205,
+   "hit_cap": false
+  },
+  {
+   "question": 154,
+   "gold": "(C)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "The orange book is the leftmost.\nThe blue book is to the right of the black book.\nThe black book is the third from the right.\nSo, the order is: orange, ?, ?, ?, ?, ?, black.\nThe red book is to the right of the yellow book.\nThe white book is the second from the right.\nSo, the order is: orange, ?, yellow, red, ?, ?, black.\nThe red book is to the left of the green book.\nSo, the order is: orange, ?, yellow, red, ?, green, black.\nSo the answer is (B).\n\n",
+   "n_tokens": 121,
+   "hit_cap": false
+  },
+  {
+   "question": 73,
+   "gold": "(E)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The pears are the second-cheapest, so they are either the first or second in the list.\nThe peaches are more expensive than the cantaloupes, so the cantaloupes are the first.\nThe peaches are less expensive than the mangoes, so the mangoes are the third.\nThe cantaloupes are more expensive than the kiwis, so the kiwis are the last two.\nThe oranges are the fourth-most expensive, so they are the fourth.\nThe watermelons are the second-most expensive, so they are the second.\nSo the answer is (F).\n\n",
+   "n_tokens": 122,
+   "hit_cap": false
+  },
+  {
+   "question": 134,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "Eve finished above Amy, so Eve is either 1st or 2nd. Dan finished second, so Eve must be 1st. Amy finished third, so Amy is 3rd. Ana finished third-to-last, so Ana is 5th. Mel finished last, so Mel is 7th. Ada finished below Ana, so Ada is 6th. Now, we have the order: 1st - Eve, 2nd - Dan, 3rd - Amy, 4th - ?, 5th - Ana, 6th - Ada, 7th - Mel. Since Dan finished second, Dan cannot be 4th. So the answer is (G).\n\n",
+   "n_tokens": 144,
+   "hit_cap": false
+  },
+  {
+   "question": 142,
+   "gold": "(D)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The raven is the second from the left. So the sequence so far is: [raven, blank, blank, blank, blank, blank, blank].\nThe falcon is the third from the left. So the sequence so far is: [raven, falcon, blank, blank, blank, blank, blank].\nThe hawk is to the left of the hummingbird. So the sequence so far is: [raven, falcon, hawk, hummingbird, blank, blank, blank].\nThe crow is to the right of the hummingbird. So the sequence so far is: [raven, falcon, hawk, hummingbird, crow, blank, blank].\nThe blue jay is to the right of the robin. So the sequence so far is: [raven, falcon, hawk, hummingbird, crow, robin, blue jay].\nThe robin is the second from the right. So the sequence so far is: [raven, falcon, hawk, hummingbird, crow, blue jay, robin].\nSo the answer is (A).\n\n",
+   "n_tokens": 221,
+   "hit_cap": false
+  },
+  {
+   "question": 37,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The mangoes are the third-cheapest, so they are either the second-cheapest or the cheapest.\nThe oranges are the second-cheapest, so the mangoes must be the cheapest.\nThe mangoes are more expensive than the cantaloupes, so the cantaloupes are the cheapest.\nThe watermelons are the second-most expensive, so they are either the second-cheapest or the most expensive.\nThe loquats are the third-most expensive, so they are either the second-cheapest or the most expensive.\nThe apples are less expensive than the pears, so the pears are the most expensive.\nSo the order is: cantaloupes, mangoes, oranges, ?, ?, ?, ?.\nThe watermelons are the second-most expensive, so they are the fourth.\nThe loquats are the third-most expensive, so they are the fifth.\nSo the order is: cantaloupes, mangoes, oranges, watermelons, loquats, ?, ?. So the answer is (C).\n\n",
+   "n_tokens": 210,
+   "hit_cap": false
+  },
+  {
+   "question": 34,
+   "gold": "(G)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The pears are the third-cheapest, so they are the first two in the list.\nThe peaches are the second-cheapest, so they are the third.\nThe pears are more expensive than the plums, so the plums are the fourth.\nThe oranges are less expensive than the kiwis, so the oranges are the fifth.\nThe mangoes are the third-most expensive, so they are the sixth.\nThe kiwis are the second-most expensive, so they are the seventh. So the answer is (A).\n\n",
+   "n_tokens": 107,
+   "hit_cap": false
+  },
+  {
+   "question": 133,
+   "gold": "(B)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "The blue jay is the leftmost.\nThe owl is the third from the left, so the sequence so far is: [blue jay, blank, blank, owl, ?].\nThe robin is to the left of the cardinal, so the sequence so far is: [blue jay, robin, blank, owl, ?].\nThe cardinal is the fourth from the left, so the sequence so far is: [blue jay, robin, blank, owl, cardinal, ?].\nThe hummingbird is to the left of the quail, so the sequence so far is: [blue jay, robin, hummingbird, owl, cardinal, quail, ?].\nThe raven is the third from the right, so the sequence is: [blue jay, robin, hummingbird, owl, cardinal, quail, raven]. So the answer is (C).\n\n",
+   "n_tokens": 179,
+   "hit_cap": false
+  },
+  {
+   "question": 29,
+   "gold": "(E)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "The gray book is the rightmost, so it's the last.\nThe purple book is to the left of the green book, so the order is: [blank, purple, green, yellow, blank, brown, gray].\nThe brown book is the second from the left, so the order is: [blank, brown, purple, green, yellow, blank, gray].\nThe blue book is to the right of the brown book, so the order is: [blank, brown, blue, purple, green, yellow, gray].\nThe purple book is to the right of the blue book, so the order is: [blank, brown, blue, purple, green, yellow, gray].\nThe orange book is not mentioned, so it's not in the sequence. So the answer is (C).\n\n",
+   "n_tokens": 162,
+   "hit_cap": false
+  },
+  {
+   "question": 53,
+   "gold": "(D)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "The tractor is the third-oldest, so it's the first three in the list.\nThe motorcyle is older than the truck, so the motorcyle is the first.\nThe hatchback is newer than the truck, so the truck is the second.\nThe sedan is the third-newest, so it's the fourth.\nThe minivan is newer than the sedan, so it's the fifth.\nThe station wagon is the newest, so it's the last.\nSo the answer is (B).\n\n",
+   "n_tokens": 103,
+   "hit_cap": false
+  },
+  {
+   "question": 10,
+   "gold": "(G)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "The watermelons are the cheapest.\nThe kiwis are the third-cheapest.\nSo, the order is: kiwis, watermelons, ?, ?, ?, ?, ?.\nThe peaches are more expensive than the mangoes.\nThe cantaloupes are the second-most expensive.\nThe oranges are more expensive than the cantaloupes.\nThe peaches are less expensive than the plums.\nSo, the order is: kiwis, watermelons, mangoes, peaches, cantaloupes, oranges, plums. So the answer is (D).\n\n",
+   "n_tokens": 117,
+   "hit_cap": false
+  },
+  {
+   "question": 17,
+   "gold": "(E)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The black book is the second from the left.\nThe green book is to the left of the white book.\nThe white book is the fourth from the left.\nSo, the order is: black, green, ?, ?, white, ?, ?.\nThe purple book is to the left of the yellow book.\nThe brown book is to the right of the yellow book.\nSo, the order is: black, green, ?, ?, white, purple, yellow, brown.\nThe green book is to the right of the orange book.\nSo, the order is: black, green, orange, ?, white, purple, yellow, brown.\nSo the answer is (A).\n\n",
+   "n_tokens": 133,
+   "hit_cap": false
+  },
+  {
+   "question": 137,
+   "gold": "(E)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The black book is the second from the left.\nThe purple book is the third from the left.\nSo, the order is: ?, purple, black, ?, ?, ?, ?.\nThe white book is to the right of the orange book.\nThe orange book is the second from the right.\nSo, the order is: ?, purple, black, ?, white, orange, ?.\nThe yellow book is the third from the right.\nSo, the order is: ?, purple, black, white, orange, yellow, ?.\nThe blue book is the last.\nSo, the order is: ?, purple, black, white, orange, yellow, blue. So the answer is (G).\n\n",
+   "n_tokens": 138,
+   "hit_cap": false
+  },
+  {
+   "question": 234,
+   "gold": "(B)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The tractor is the third-oldest, so it's not the oldest.\nThe motorcyle is older than the truck, so the motorcyle is the oldest.\nThe hatchback is newer than the truck, so the truck is older than the hatchback.\nThe sedan is the third-newest, so it's not the oldest, not the newest, and not the second-newest.\nThe minivan is newer than the sedan, so the sedan is older than the minivan.\nThe station wagon is the newest, so it's the last.\nSo, the order is: motorcyle, truck, hatchback, sedan, minivan, ?, ?. So the answer is (A).\n\n",
+   "n_tokens": 141,
+   "hit_cap": false
+  },
+  {
+   "question": 114,
+   "gold": "(G)",
+   "answer": null,
+   "correct": false,
+   "text": "The purple book is the third from the left.\nThe yellow book is to the right of the purple book.\nSo, the order is: [blank, blank, purple, yellow, blank, blank, blank].\nThe red book is the third from the right. So, the order is: [blank, blank, blank, blank, red, blank, blank].\nThe blue book is to the right of the red book. So, the order is: [blank, blank, blank, blank, red, blue, blank].\nThe blue book is to the left of the gray book. So, the order is: [blank, blank, blank, blank, red, blue, gray].\nThe white book is to the right of the orange book. So, the order is: [blank, blank, blank, blank, red, blue, gray, white, orange].\nThe yellow book is to the right of the purple book. So, the order is: [blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe red book is the third from the right. So, the order is: [blank, blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe blue book is to the right of the red book. So, the order is: [blank, blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe blue book is to the left of the gray book. So, the order is: [blank, blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe purple book is the third from the left. So, the order is: [blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe yellow book is to the right of the purple book. So, the order is: [blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe red book is the third from the right. So, the order is: [blank, blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe blue book is to the right of the red book. So, the order is: [blank, blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe blue book is to the left of the gray book. So, the order is: [blank, blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe purple book is the third from the left. So, the order is: [blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe yellow book is to the right of the purple book. So, the order is: [blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe red book is the third from the right. So, the order is: [blank, blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe blue book is to the right of the red book. So, the order is: [blank, blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe blue book is to the left of the gray book. So, the order is: [blank, blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe purple book is the third from the left. So, the order is: [blank, blank, purple, yellow, red, blue, gray, white, orange].\nThe yellow book is to the right of the purple book. So, the order is: [blank, blank, purple, yellow, red, blue",
+   "n_tokens": 768,
+   "hit_cap": true
+  },
+  {
+   "question": 111,
+   "gold": "(B)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The hawk is the second from the right, so the order is: [blank, blank, hawk, blank, blank, blank, blank].\nThe raven is the fourth from the left, so the order is: [blank, blank, blank, raven, blank, blank, blank].\nThe robin is the second from the left, so the order is: [robin, blank, blank, raven, blank, blank, blank].\nThe cardinal is to the left of the raven, so the order is: [robin, cardinal, blank, raven, blank, blank, blank].\nThe falcon is to the left of the robin, so the order is: [falcon, robin, cardinal, blank, raven, blank, blank].\nThe crow is to the right of the blue jay, so the order is: [falcon, robin, cardinal, blue jay, raven, blank, hawk].\nSo the answer is (F).\n\n",
+   "n_tokens": 200,
+   "hit_cap": false
+  },
+  {
+   "question": 171,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "The red book is the leftmost.\nThe green book is to the left of the blue book.\nThe purple book is the fourth from the left.\nThe brown book is the third from the left.\nThe gray book is the third from the right.\nThe orange book is the rightmost.\nSo the answer is (C).\n\n",
+   "n_tokens": 65,
+   "hit_cap": false
+  },
+  {
+   "question": 86,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The station wagon is the fourth-newest. So, the order is: ?, ?, ?, station wagon, ?, ?, ?.\nThe motorcyle is newer than the truck. So, the order is: ?, motorcyle, truck, ?, station wagon, ?, ?.\nThe station wagon is older than the hatchback. So, the order is: ?, motorcyle, truck, hatchback, station wagon, ?, ?.\nThe minivan is newer than the hatchback. So, the order is: ?, motorcyle, truck, hatchback, minivan, station wagon, ?.\nThe bus is newer than the minivan. So, the order is: ?, motorcyle, truck, hatchback, minivan, bus, station wagon.\nThe truck is newer than the limousine. So, the order is: ?, motorcyle, truck, hatchback, minivan, bus, limousine. So the answer is (D).\n\n",
+   "n_tokens": 196,
+   "hit_cap": false
+  },
+  {
+   "question": 41,
+   "gold": "(D)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "The red book is the second from the left, so the sequence is: [blank, red, blank, blank, blank, blank, blank].\nThe red book is to the left of the green book, so the sequence is: [blank, red, blank, blank, green, blank, blank].\nThe black book is the second from the right, so the sequence is: [blank, blank, blank, blank, green, black, blank].\nThe gray book is the third from the right, so the sequence is: [blank, blank, blank, gray, green, black, blank].\nThe yellow book is the third from the left, so the sequence is: [blank, red, yellow, blank, green, black, blank].\nThe white book is the fourth from the left, so the sequence is: [blank, red, yellow, white, green, black, blank]. So the answer is (E).\n\n",
+   "n_tokens": 189,
+   "hit_cap": false
+  },
+  {
+   "question": 110,
+   "gold": "(E)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The falcon is to the left of the crow. So the falcon and crow are together, somewhere in the sequence.\nThe quail is to the right of the cardinal. So the quail is after the cardinal, in the sequence.\nThe hummingbird is to the right of the quail. So the hummingbird is after the quail, in the sequence.\nThe falcon is the second from the right. So the sequence so far is: [blank, blank, hummingbird, quail, cardinal, falcon, hawk].\nThe owl is the third from the left. So the sequence so far is: [owl, blank, blank, hummingbird, quail, cardinal, falcon, hawk]. So the answer is (A).\n\n",
+   "n_tokens": 153,
+   "hit_cap": false
+  },
+  {
+   "question": 106,
+   "gold": "(B)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "The gray book is the rightmost, so it's the last.\nThe purple book is to the left of the green book, so the purple book is the second from the right.\nThe green book is to the left of the yellow book, so the yellow book is the third from the right.\nThe brown book is the second from the left, so the brown book is the fourth from the right.\nThe blue book is to the right of the brown book, so the blue book is the fifth from the right.\nThe purple book is to the right of the blue book, so the orange book is the sixth from the right. So the answer is (F).\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 132,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "The robin is the second from the right, so the sequence is: [blank, blank, robin, blank, blank, blank, blank].\nThe blue jay is to the right of the robin, so the sequence is: [blank, blank, robin, blue jay, blank, blank, blank].\nThe hawk is to the left of the hummingbird, so the sequence is: [hawk, blank, robin, blue jay, hummingbird, blank, blank].\nThe crow is to the right of the hummingbird, so the sequence is: [hawk, blank, robin, blue jay, hummingbird, crow, blank].\nThe raven is the second from the left, so the sequence is: [raven, hawk, blank, robin, blue jay, hummingbird, crow]. So the answer is (A).\n\n",
+   "n_tokens": 172,
+   "hit_cap": false
+  },
+  {
+   "question": 141,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The purple book is the third from the left. So the sequence so far is: [blank, blank, purple, blank, blank, blank, blank].\nThe yellow book is to the right of the purple book. So the sequence so far is: [blank, blank, purple, yellow, blank, blank, blank].\nThe blue book is to the right of the red book. So the sequence so far is: [blank, blank, purple, yellow, blue, red, blank].\nThe blue book is to the left of the gray book. So the sequence so far is: [blank, blue, purple, yellow, blank, red, gray].\nThe red book is the third from the right. So the sequence so far is: [blank, blank, blank, yellow, blue, red, gray].\nThe white book is to the right of the orange book. So the sequence so far is: [blank, blank, blank, yellow, blue, red, white, orange, gray].\nThe yellow book is the rightmost. So the answer is (A).\n\n",
+   "n_tokens": 219,
+   "hit_cap": false
+  },
+  {
+   "question": 59,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "The red book is to the right of the white book, so the order is: [white book, red book, ?].\nThe gray book is to the left of the orange book, so the order is: [gray book, orange book, ?].\nThe gray book is to the right of the blue book, so the order is: [blue book, gray book, orange book, ?].\nThe red book is the second from the right, so the order is: [?, ?, red book].\nThe black book is the fourth from the left, so the order is: [?, ?, ?, black book].\nNow, we have the order: [blue book, gray book, orange book, ?, ?, red book]. Since the red book is the second from the right, the last two books are the red book and the white book. So the answer is (D).\n\n",
+   "n_tokens": 177,
+   "hit_cap": false
+  },
+  {
+   "question": 147,
+   "gold": "(F)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The station wagon is the oldest.\nThe sedan is the third-oldest, so it's not the newest or the second-newest.\nThe tractor is newer than the motorcyle, so the motorcyle is older than the tractor.\nThe bus is older than the motorcyle, so the bus is older than the tractor.\nThe bus is newer than the hatchback, so the hatchback is older than the bus.\nThe minivan is the newest, so it's the last.\nSo, the order is: station wagon, ?, ?, ?, ?, ?, minivan.\nThe sedan is the third-oldest, so it's not the newest or the second-newest. So the answer is (A).\n\n",
+   "n_tokens": 145,
+   "hit_cap": false
+  },
+  {
+   "question": 65,
+   "gold": "(G)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The pears are the second-cheapest, so they are the first two in the list.\nThe peaches are more expensive than the cantaloupes, so the cantaloupes are the third.\nThe peaches are less expensive than the mangoes, so the mangoes are the fourth.\nThe cantaloupes are more expensive than the kiwis, so the kiwis are the fifth.\nThe oranges are the fourth-most expensive, so they are the sixth.\nThe watermelons are the second-most expensive, so they are the seventh. So the answer is (A).\n\n",
+   "n_tokens": 119,
+   "hit_cap": false
+  },
+  {
+   "question": 62,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The purple book is the leftmost.\nThe green book is to the left of the orange book.\nThe orange book is to the left of the gray book.\nSo, the order is: purple, green, orange, gray.\nThe black book is the third from the left, so it's the third in the sequence.\nThe green book is the third from the right, so it's the third from the end.\nSo, the order is: purple, green, orange, gray, black, ?, ?.\nThe brown book is to the right of the yellow book. So, the brown book is the last.\nSo, the order is: purple, green, orange, gray, black, yellow, brown. So the answer is (G).\n\n",
+   "n_tokens": 151,
+   "hit_cap": false
+  },
+  {
+   "question": 203,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "The cardinal is the second from the right, so the cardinal is the 5th.\nThe quail is the third from the right, so the quail is the 6th.\nThe crow is to the right of the cardinal, so the crow is the 7th.\nThe falcon is to the left of the robin, so the robin is the 4th.\nThe hummingbird is to the left of the falcon, so the hummingbird is the 3rd.\nThe owl is the second from the left, so the owl is the 2nd.\nSo the order is: owl, hummingbird, falcon, robin, cardinal, quail, crow. So the answer is (G).\n\n",
+   "n_tokens": 146,
+   "hit_cap": false
+  },
+  {
+   "question": 145,
+   "gold": "(B)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The pears are less expensive than the oranges, so the pears are the first two in the list.\nThe mangoes are less expensive than the kiwis, so the mangoes are the third.\nThe plums are the second-most expensive, so they are the fourth.\nThe loquats are more expensive than the apples, so the loquats are the fifth.\nThe kiwis are less expensive than the apples, so the kiwis are the sixth.\nThe loquats are the fourth-most expensive, so the order is: pears, oranges, mangoes, plums, apples, kiwis, loquats. So the answer is (A).\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 67,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "Ana finished first.\nAmy finished second-to-last, so Amy is either 6th or 7th.\nAmy finished below Joe, so Amy is 6th.\nDan finished above Mya, so Dan is either 2nd or 3rd.\nEli finished third, so Dan is 2nd.\nMya finished fourth, so the order is: Ana, Dan, Mya, ?, ?, Amy, Joe. So the answer is (C).\n\n",
+   "n_tokens": 94,
+   "hit_cap": false
+  },
+  {
+   "question": 4,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The pears are the third-cheapest, so they are either 2nd, 3rd, or 4th in the list.\nThe peaches are the second-cheapest, so they are either 1st or 2nd in the list.\nThe pears are more expensive than the plums, so the plums are the cheapest.\nThe oranges are less expensive than the kiwis, so the oranges are the second-cheapest.\nThe mangoes are the third-most expensive, so they are either 3rd, 4th, or 5th in the list.\nThe kiwis are the second-most expensive, so they are either 2nd or 3rd in the list.\nSo, the order is: peaches, plums, oranges, pears, ?, ?, ?.\nThe mangoes are the third-most expensive, so they are the 4th.\nThe kiwis are the second-most expensive, so they are the 3rd.\nSo, the order is: peaches, plums, oranges, pears, kiwis, mangoes, ?. So the answer is (F).\n\n",
+   "n_tokens": 230,
+   "hit_cap": false
+  },
+  {
+   "question": 210,
+   "gold": "(C)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The pears are less expensive than the oranges, so the pears are the first two in the list.\nThe mangoes are less expensive than the kiwis, so the mangoes are the third.\nThe plums are the second-most expensive, so they are the fourth.\nThe loquats are more expensive than the apples, so the loquats are the fifth.\nThe kiwis are less expensive than the apples, so the kiwis are the sixth.\nThe loquats are the fourth-most expensive, so the order is: pears, oranges, mangoes, plums, apples, kiwis, loquats. So the answer is (G).\n\n",
+   "n_tokens": 136,
+   "hit_cap": false
+  },
+  {
+   "question": 88,
+   "gold": "(E)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "The green book is to the left of the purple book, so the purple book is to the right of the green book.\nThe white book is to the right of the orange book, so the orange book is to the left of the white book.\nThe green book is to the right of the brown book, so the brown book is to the left of the green book.\nThe yellow book is to the right of the white book, so the white book is to the left of the yellow book.\nThe red book is to the right of the yellow book, so the yellow book is to the left of the red book.\nThe brown book is to the right of the red book, so the red book is to the left of the brown book.\nSo, the order is: orange, white, yellow, red, brown, green, purple. So the answer is (A).\n\n",
+   "n_tokens": 177,
+   "hit_cap": false
+  },
+  {
+   "question": 75,
+   "gold": "(C)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The hummingbird is the second from the left.\nThe raven is the fourth from the left.\nThe raven is to the right of the hawk.\nSo, the order is: [hummingbird, blank, hawk, raven, blank, blank, ?].\nThe owl is to the right of the crow.\nSo, the order is: [hummingbird, blank, hawk, raven, crow, owl, ?].\nThe falcon is the rightmost.\nSo, the order is: [hummingbird, blank, hawk, raven, crow, owl, falcon].\nThe quail is the second from the right.\nSo, the order is: [hummingbird, blank, hawk, raven, crow, owl, quail, falcon]. So the answer is (G).\n\n",
+   "n_tokens": 167,
+   "hit_cap": false
+  },
+  {
+   "question": 26,
+   "gold": "(F)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "The motorcyle is older than the tractor, so the motorcyle is the oldest.\nThe hatchback is older than the limousine, so the hatchback is the second-oldest.\nThe hatchback is newer than the truck, so the truck is the third-oldest.\nThe truck is newer than the tractor, so the tractor is the fourth.\nThe minivan is the second-newest, so the minivan is the fifth.\nThe sedan is the third-newest, so the sedan is the sixth.\nThe limousine is the newest, so the limousine is the seventh. So the answer is (G).\n\n",
+   "n_tokens": 131,
+   "hit_cap": false
+  },
+  {
+   "question": 48,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "Eve finished above Amy, so Eve is either 1st or 2nd. Dan finished second, so Eve must be 1st. Amy finished third, so Amy is 3rd. Ana finished third-to-last, so Ana is 5th. Mel finished last, so Mel is 7th. Ada finished below Ana, so Ada is 6th. Now, we have the order: 1st - Eve, 2nd - Dan, 3rd - Amy, 4th - ?, 5th - Ana, 6th - Ada, 7th - Mel. Since Dan finished second, Dan cannot be 4th. So the answer is (F).\n\n",
+   "n_tokens": 144,
+   "hit_cap": false
+  },
+  {
+   "question": 82,
+   "gold": "(E)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "1. The watermelons are less expensive than the plums.\n2. The watermelons are more expensive than the oranges.\n3. The kiwis are less expensive than the oranges.\n4. The apples are more expensive than the loquats.\n5. The plums are less expensive than the mangoes.\n6. The mangoes are the third-most expensive.\nFrom statement 2, we know that the watermelons are more expensive than the oranges.\nFrom statement 3, we know that the kiwis are less expensive than the oranges.\nSo, the order is: kiwis, oranges, watermelons.\nFrom statement 5, we know that the plums are less expensive than the mangoes.\nFrom statement 6, we know that the mangoes are the third-most expensive.\nSo, the order is: kiwis, oranges, watermelons, plums, mangoes.\nFrom statement 1, we know that the watermelons are less expensive than the plums.\nSo, the order is: kiwis, oranges, watermelons, loquats, plums, mangoes.\nFrom statement 4, we know that the apples are more expensive than the loquats.\nSo, the order is: kiwis, oranges, watermelons, loquats, plums, mangoes, apples. So the answer is (F).\n\n",
+   "n_tokens": 283,
+   "hit_cap": false
+  },
+  {
+   "question": 112,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "Rob finished third, so he is not last.\nDan finished second-to-last, so he is not last.\nAmy finished above Dan, so Amy is not last.\nEve finished above Amy, so Eve is not last.\nMel finished below Rob, so Mel is not third.\nMel finished above Dan, so Mel is not second-to-last.\nJoe finished fourth, so he is not last, second-to-last, or third.\nSo, the order is: ?, ?, ?, Joe, ?, ?, ?. Since Dan finished second-to-last, Dan is 6th. Since Amy finished above Dan, Amy is 5th. Since Eve finished above Amy, Eve is 4th. Since Mel finished above Dan, Mel is 3rd. Since Rob finished third, Rob is 3rd. So the answer is (F).\n\n",
+   "n_tokens": 167,
+   "hit_cap": false
+  },
+  {
+   "question": 236,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "The bus is the newest, so it's the last.\nThe truck is the third-newest, so it's the second-to-last.\nThe motorcyle is the fourth-newest, so it's the third-to-last.\nThe tractor is older than the limousine, so the tractor is the second-oldest.\nThe limousine is older than the minivan, so the minivan is the youngest.\nThe convertible is older than the tractor, so the convertible is the third-oldest.\nSo the order is: bus, motorcyle, truck, convertible, tractor, limousine, minivan. So the answer is (F).\n\n",
+   "n_tokens": 134,
+   "hit_cap": false
+  },
+  {
+   "question": 202,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "The cardinal is the leftmost.\nThe hummingbird is the fourth from the left.\nSo, the sequence so far is: [cardinal, blank, blank, blank, hummingbird, blank, blank].\nThe raven is to the left of the robin. So, the sequence is: [cardinal, raven, robin, blank, hummingbird, blank, blank].\nThe blue jay is the third from the right. So, the sequence is: [cardinal, raven, robin, blank, hummingbird, blue jay, quail].\nThe quail is to the right of the crow. So, the sequence is: [cardinal, raven, robin, crow, hummingbird, blue jay, quail]. So the answer is (B).\n\n",
+   "n_tokens": 160,
+   "hit_cap": false
+  }
+ ]
+}

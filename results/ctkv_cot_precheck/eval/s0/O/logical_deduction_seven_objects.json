@@ -1,0 +1,1817 @@
+{
+ "task": "logical_deduction_seven_objects",
+ "seed": 0,
+ "arm": "O",
+ "n": 200,
+ "accuracy": 0.46,
+ "no_answer": 0.035,
+ "hit_cap": 6,
+ "mean_tokens": 252.88,
+ "prefix_tokens": 642,
+ "n_demos": 3,
+ "segmentation_mismatches_in_first_20": 0,
+ "prefix_sha256": "f9071012b10dc7a6547645bc37f191421a0d0adbeec84cfe43a6215928012159",
+ "seconds": 130.6783753298223,
+ "rows": [
+  {
+   "question": 5,
+   "gold": "(B)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) Ada finished above Mya: \"(above) ? Ada ? Mya ? (below)\".\n(2) Eli finished below Joe: \"(above) ? Joe ? Eli ? (below)\".\n(3) Eli finished above Eve: \"(above) ? Eli ? Eve ? (below)\".\n(4) Ada finished second-to-last: \"(above) ? ? Ada ? Mya ? (below)\".\n(5) Mel finished third: \"(above) ? ? Mel ? ? ? (below)\".\n(6) Rob finished fourth: \"(above) ? ? ? Rob ? ? ? (below)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(above) ? Eli ? Eve ? Ada ? Mya ? Mel ? Rob (below)\".\nAccording to this ordering, the person who finished third-to-last is Mel.\nMel finished third-to-last. So the answer is (C).\n\n",
+   "n_tokens": 204,
+   "hit_cap": false
+  },
+  {
+   "question": 42,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) The loquats are less expensive than the oranges: \"loquats ? oranges ? ? ? ? ?\".\n(2) The oranges are the third-most expensive: \"loquats ? oranges ? ? oranges ? ? ?\".\n(3) The apples are the cheapest: \"apples ? ? ? ? ? ? ?\".\n(4) The kiwis are more expensive than the pears: \"apples ? ? pears ? ? ? ?\".\n(5) The mangoes are more expensive than the watermelons: \"apples ? ? pears ? watermelons ? ? ?\".\n(6) The loquats are more expensive than the kiwis: \"apples ? loquats ? pears ? watermelons ? ? ?\".\n(7) Combining all the information, we get the following ordering: \"apples loquats kiwis pears oranges watermelons mangoes\".\nAccording to this ordering, the cheapest fruit is the apple.\nThe apples are the cheapest. So the answer is (E).\n\n",
+   "n_tokens": 216,
+   "hit_cap": false
+  },
+  {
+   "question": 19,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The green book is to the left of the gray book: \"(left) ? green ? gray ? (right)\".\n(2) The gray book is the third from the right: \"(left) ? ? ? gray ? ? ? (right)\".\n(3) The white book is the rightmost: \"(left) ? ? ? ? ? ? white (right)\".\n(4) The orange book is the second from the left: \"(left) ? orange ? ? ? ? ? ? (right)\".\n(5) The black book is to the right of the yellow book: \"(left) ? ? yellow black ? ? ? ? (right)\".\n(6) The black book is the third from the left: \"(left) ? ? black ? ? ? ? ? (right)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(left) orange green black yellow ? ? ? white (right)\".\nAccording to this ordering, the third book from the left is the black book.\nThe black book is the third from the left. So the answer is (A).\n\n",
+   "n_tokens": 243,
+   "hit_cap": false
+  },
+  {
+   "question": 8,
+   "gold": "(C)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The convertible is the second-oldest: \"(oldest) ? ? convertible ? ? ? ? (newest)\".\n(2) The tractor is the fourth-newest: \"(oldest) ? ? ? tractor ? ? ? (newest)\".\n(3) The minivan is older than the truck: \"(oldest) ? ? minivan truck ? ? ? (newest)\".\n(4) The truck is older than the limousine: \"(oldest) ? truck limousine ? ? ? ? (newest)\".\n(5) The hatchback is the third-oldest: \"(oldest) ? hatchback ? convertible ? ? ? ? (newest)\".\n(6) The bus is newer than the limousine: \"(oldest) ? ? ? ? limousine bus ? ? (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) hatchback convertible minivan truck limousine bus (newest)\".\nAccording to this ordering, the oldest vehicle is the hatchback.\nThe hatchback is the oldest. So the answer is (E).\n\n",
+   "n_tokens": 239,
+   "hit_cap": false
+  },
+  {
+   "question": 139,
+   "gold": "(E)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) Eli finished first: \"(first) ? Eli ? ? ? ? ? (last)\".\n(2) Joe finished second-to-last: \"(first) ? ? Joe ? ? ? (last)\".\n(3) Mya finished below Joe: \"(first) ? ? Joe Mya ? ? ? (last)\".\n(4) Mel finished second: \"(first) ? Mel ? Joe Mya ? ? ? (last)\".\n(5) Rob finished third-to-last: \"(first) ? Mel ? Joe Mya Rob ? ? (last)\".\n(6) Ana finished third: \"(first) ? Mel Ana Joe Mya Rob ? ? (last)\".\n(7) Combining all the information, we get the following ordering: \"(first) Eli Mel Ana Joe Mya Rob ? (last)\".\nAccording to this ordering, the person who finished last (the one at the bottom of this list) is Rob.\nRob finished last. So the answer is (B).\n\n",
+   "n_tokens": 202,
+   "hit_cap": false
+  },
+  {
+   "question": 7,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) The peaches are the cheapest: \"peaches ? ? ? ? ? ? ?\".\n(2) The apples are the second-cheapest: \"peaches ? apples ? ? ? ? ?\".\n(3) The loquats are the third-cheapest: \"peaches apples loquats ? ? ? ?\".\n(4) The plums are the fourth-most expensive: \"peaches apples loquats ? plums ? ? ?\".\n(5) The kiwis are more expensive than the mangoes: \"peaches apples loquats ? plums ? kiwis mangoes ? ?\".\n(6) The oranges are less expensive than the mangoes: \"peaches apples loquats ? plums ? kiwis ? oranges mangoes ?\".\n(7) Combining all the information, we get the following ordering: \"peaches apples loquats ? plums kiwis oranges mangoes ?\".\nAccording to this ordering, the third-cheapest fruit is the loquat.\nThe loquats are the third-cheapest. So the answer is (B).\n\n",
+   "n_tokens": 222,
+   "hit_cap": false
+  },
+  {
+   "question": 235,
+   "gold": "(A)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) Ada finished above Mel: \"(above) ? Ada ? Mel ? (below)\".\n(2) Dan finished above Ada: \"(above) ? Dan ? Ada ? (below)\".\n(3) Amy finished last: \"(above) ? ? ? ? ? ? Amy (below)\".\n(4) Ana finished third-to-last: \"(above) ? ? Ana ? ? ? Amy (below)\".\n(5) Dan finished below Eli: \"(above) ? ? ? ? Eli ? ? Amy (below)\".\n(6) Eve finished third: \"(above) ? ? Eve ? Ana ? ? Amy (below)\".\n(7) Combining all the information, we get the following ordering: \"(above) Dan Ada Eve Ana ? ? ? Amy (below)\".\nAccording to this ordering, the person who finished first (the one at the top of this list) is Dan.\nDan finished first. So the answer is (G).\n\n",
+   "n_tokens": 193,
+   "hit_cap": false
+  },
+  {
+   "question": 104,
+   "gold": "(C)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) The raven is to the left of the quail: \"(left) ? raven ? quail ? (right)\".\n(2) The blue jay is the second from the left: \"(left) ? ? blue jay ? ? ? ? ? (right)\".\n(3) The robin is the third from the left: \"(left) ? ? blue jay ? robin ? ? ? ? (right)\".\n(4) The robin is to the right of the hummingbird: \"(left) ? ? blue jay ? robin ? hummingbird ? ? ? (right)\".\n(5) The falcon is to the right of the quail: \"(left) ? raven quail ? falcon ? ? ? ? ? (right)\".\n(6) The cardinal is the third from the right: \"(left) ? ? ? ? ? ? cardinal (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) raven blue jay robin hummingbird quail falcon cardinal (right)\".\nAccording to this ordering, the third from the left is the blue jay.\nThe blue jay is the third from the left. So the answer is (B).\n\n",
+   "n_tokens": 254,
+   "hit_cap": false
+  },
+  {
+   "question": 135,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The plums are the cheapest: \"(cheapest) ? plums ? ? ? ? ? (most expensive)\".\n(2) The watermelons are the third-most expensive: \"(cheapest) ? ? ? watermelons ? ? ? (most expensive)\".\n(3) The apples are more expensive than the oranges: \"(cheapest) ? ? ? ? apples oranges ? ? (most expensive)\".\n(4) The kiwis are the most expensive: \"(cheapest) ? ? ? ? ? ? kiwis (most expensive)\".\n(5) The apples are less expensive than the peaches: \"(cheapest) ? ? ? ? apples ? peaches (most expensive)\".\n(6) The loquats are the third-cheapest: \"(cheapest) loquats ? ? ? ? ? ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"(cheapest) loquats plums ? watermelons apples oranges peaches (most expensive)\".\nAccording to this ordering, the most expensive fruit is the kiwi.\nThe kiwis are the most expensive. So the answer is (D).\n\n",
+   "n_tokens": 242,
+   "hit_cap": false
+  },
+  {
+   "question": 28,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The minivan is the oldest: \"minivan ? ? ? ? ? ? ?\".\n(2) The truck is older than the station wagon: \"minivan ? truck ? station wagon ? ? ? ?\".\n(3) The truck is newer than the limousine: \"minivan ? limousine truck ? station wagon ? ? ? ?\".\n(4) The bus is newer than the convertible: \"minivan ? limousine truck ? station wagon ? convertible bus ? ? ?\".\n(5) The bus is older than the tractor: \"minivan ? limousine truck ? station wagon ? convertible bus tractor ? ? ?\".\n(6) The limousine is newer than the tractor: \"minivan ? limousine truck ? station wagon ? convertible bus tractor ? ? ?\".\n(7) Combining all the statements, we get the following ordering: \"minivan truck limousine station wagon convertible bus tractor ?\".\nAccording to this ordering, the second-oldest vehicle is the truck.\nThe truck is the second-oldest. So the answer is (G).\n\n",
+   "n_tokens": 226,
+   "hit_cap": false
+  },
+  {
+   "question": 21,
+   "gold": "(C)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The cardinal is the second from the right: \"(left) ? ? cardinal ? ? ? ? (right)\".\n(2) The hawk is the rightmost: \"(left) ? ? ? ? ? ? hawk (right)\".\n(3) The owl is to the left of the hummingbird: \"(left) ? ? owl ? ? ? ? (right)\".\n(4) The robin is to the left of the quail: \"(left) ? ? ? robin quail ? ? ? (right)\".\n(5) The owl is to the right of the crow: \"(left) ? ? ? ? ? crow owl ? ? ? (right)\".\n(6) The robin is the fourth from the left: \"(left) ? ? robin ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? robin ? ? crow owl ? ? ? hawk (right)\".\nAccording to this ordering, the third from the right is the crow.\nThe crow is the third from the right. So the answer is (E).\n\n",
+   "n_tokens": 227,
+   "hit_cap": false
+  },
+  {
+   "question": 242,
+   "gold": "(F)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The green book is to the left of the purple book: \"(left) ? green ? purple ? (right)\".\n(2) The white book is to the right of the orange book: \"(left) ? orange ? white ? (right)\".\n(3) The green book is to the right of the brown book: \"(left) ? brown ? green ? (right)\".\n(4) The yellow book is to the right of the white book: \"(left) ? white ? yellow ? (right)\".\n(5) The red book is to the right of the yellow book: \"(left) ? yellow ? red ? (right)\".\n(6) The brown book is to the right of the red book: \"(left) ? red ? brown ? (right)\".\n(7) Combining all the statements, we get the following ordering: \"(left) orange white yellow red brown green purple (right)\".\nAccording to this ordering, the third book from the right is the yellow book.\nThe yellow book is the third from the right. So the answer is (G).\n\n",
+   "n_tokens": 224,
+   "hit_cap": false
+  },
+  {
+   "question": 186,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) Joe finished above Ana: \"(above) ? Joe ? Ana ? (below)\".\n(2) Ana finished second-to-last: \"(above) ? ? Ana ? ? ? (below)\".\n(3) Mya finished fourth: \"(above) ? ? Mya ? ? ? (below)\".\n(4) Dan finished third: \"(above) ? ? Mya Dan ? ? ? (below)\".\n(5) Ada finished second: \"(above) ? ? Mya Dan Ada ? ? ? (below)\".\n(6) Eli finished third-to-last: \"(above) ? ? ? Eli ? ? ? (below)\".\n(7) Combining (1)-(6) we get the following ordering: \"(above) Joe ? Mya Dan Ada ? Eli Ana (below)\".\nAccording to this ordering, the person who finished second-to-last (the one at the bottom of this list) is Ana.\nAna finished second-to-last. So the answer is (G).\n\n",
+   "n_tokens": 202,
+   "hit_cap": false
+  },
+  {
+   "question": 157,
+   "gold": "(C)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) Ada finished below Amy: \"(above) ? Amy ? Ada ? (below)\".\n(2) Joe finished below Dan: \"(above) ? Dan ? Joe ? (below)\".\n(3) Dan finished below Ada: \"(above) ? Ada ? Dan ? (below)\".\n(4) Combining (1), (2), and (3) we get the following ordering: \"(above) Amy Ada Dan Joe ? ? ? (below)\".\n(5) Mel finished third-to-last: \"Amy ? ? Mel ? ? ? (below)\".\n(6) Amy finished third: \"Amy ? ? Mel ? ? ? (below)\".\n(7) Combining (4), (5), and (6) we get the following ordering: \"Amy Mel ? ? ? ? ? (below)\".\n(8) Rob finished below Mya: \"Amy Mel ? ? Rob Mya ? ? (below)\".\n(9) Combining (7) and (8) we get the following ordering: \"Amy Mel ? ? Rob Mya ? ? (below)\".\n(10) Since Amy finished third, the person who finished fourth is the one after Amy. From the ordering, we can see that it is Mel.\nMel finished fourth. So the answer is (G).\n\n",
+   "n_tokens": 265,
+   "hit_cap": false
+  },
+  {
+   "question": 46,
+   "gold": "(D)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) Ana finished last: \"(first) ? ? ? ? ? ? Ana\".\n(2) Mya finished above Rob: \"(first) ? ? Mya Rob ? ? ?\".\n(3) Dan finished above Mya: \"(first) ? ? Mya Dan ? ? ?\".\n(4) Rob finished fourth: \"(first) ? ? ? Rob ? ? ?\".\n(5) Eli finished second: \"(first) ? Eli ? ? ? ? ?\".\n(6) Mel finished above Ada: \"(first) ? Mel ? ? ? ? Ada ?\".\n(7) Combining all the information, we get the following ordering: \"(first) Mel Eli ? ? Rob ? Mya Dan Ana\".\nAccording to this ordering, the person who finished first is Mel.\nMel finished first. So the answer is (A).\n\n",
+   "n_tokens": 169,
+   "hit_cap": false
+  },
+  {
+   "question": 140,
+   "gold": "(E)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The hummingbird is to the left of the owl: \"(left) ? hummingbird ? owl ? (right)\".\n(2) The robin is the rightmost: \"(left) ? ? ? ? ? ? robin (right)\".\n(3) The blue jay is to the left of the hawk: \"(left) ? blue jay ? hawk ? ? ? ? (right)\".\n(4) The blue jay is the third from the left: \"(left) ? ? blue jay ? hawk ? ? ? (right)\".\n(5) The falcon is the fourth from the left: \"(left) ? ? blue jay falcon hawk ? ? ? (right)\".\n(6) The cardinal is the second from the right: \"(left) ? ? ? ? ? cardinal ? robin (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? ? blue jay falcon hawk owl ? cardinal robin (right)\".\nAccording to this ordering, the second from the left is the blue jay.\nThe blue jay is the second from the left. So the answer is (G).\n\n",
+   "n_tokens": 240,
+   "hit_cap": false
+  },
+  {
+   "question": 229,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) The purple book is the leftmost: \"(left) ? purple ? ? ? ? ? ? (right)\".\n(2) The brown book is to the right of the yellow book: \"(left) ? purple ? yellow ? ? ? ? ? (right)\".\n(3) The green book is to the left of the orange book: \"(left) ? purple ? ? green orange ? ? ? (right)\".\n(4) The orange book is to the left of the gray book: \"(left) ? purple ? ? green orange gray ? ? ? (right)\".\n(5) The black book is the third from the left: \"(left) ? purple ? black ? ? ? ? ? ? (right)\".\n(6) The green book is the third from the right: \"(left) ? ? ? ? ? ? green ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) purple black ? ? green orange gray yellow (right)\".\nAccording to this ordering, the third from the left is the black book.\nThe black book is the third from the left. So the answer is (E).\n\n",
+   "n_tokens": 241,
+   "hit_cap": false
+  },
+  {
+   "question": 23,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) The oranges are more expensive than the peaches: \"peaches ? oranges ? ? ? ? ?\".\n(2) The peaches are the second-most expensive: \"peaches ? ? ? ? ? ?\".\n(3) The cantaloupes are the fourth-most expensive: \"peaches ? ? cantaloupes ? ? ? ?\".\n(4) The pears are less expensive than the cantaloupes: \"peaches ? ? pears cantaloupes ? ? ?\".\n(5) The mangoes are the cheapest: \"mangoes ? ? ? ? ? ?\".\n(6) The kiwis are the third-cheapest: \"mangoes kiwis ? ? ? ? ?\".\n(7) Combining all the information, we get the following ordering: \"mangoes kiwis peaches pears cantaloupes oranges watermelons\".\nAccording to this ordering, the fourth-most expensive fruit is the cantaloupes.\nThe cantaloupes are the fourth-most expensive. So the answer is (E).\n\n",
+   "n_tokens": 219,
+   "hit_cap": false
+  },
+  {
+   "question": 208,
+   "gold": "(E)",
+   "answer": null,
+   "correct": false,
+   "text": "(1) Eve finished above Amy: \"(above) ? Eve ? Amy ? (below)\".\n(2) Dan finished second: \"(above) ? ? Dan ? ? ? ? (below)\".\n(3) Amy finished third: \"(above) ? ? ? Amy ? ? ? ? (below)\".\n(4) Ana finished third-to-last: \"(above) ? ? ? ? Ana ? ? ? ? (below)\".\n(5) Ada finished below Ana: \"(above) ? ? ? ? Ana Ada ? ? ? ? (below)\".\n(6) Mel finished last: \"(above) ? ? ? ? ? ? ? Mel ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
+   "n_tokens": 768,
+   "hit_cap": true
+  },
+  {
+   "question": 94,
+   "gold": "(D)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) Rob finished second: \"Rob ? ? ? ? ? ?\".\n(2) Rob finished above Eve: \"Rob ? ? Eve ? ? ?\".\n(3) Joe finished above Ada: \"Rob ? Ada ? ? ? ?\".\n(4) Joe finished below Eve: \"Rob ? Ada ? ? Eve ? ?\".\n(5) Ada finished above Ana: \"Rob ? Ada Ana ? ? ?\".\n(6) Eli finished third-to-last: \"Rob ? ? ? Eli ? ?\".\n(7) Combining (1) to (6) we get the following ordering: \"Rob Ada Ana ? ? Eve ?\".\nSince Rob finished second, the person who finished first is the one to the left of Rob. Since Joe finished above Ada, the person who finished first is not Joe. Since Ada finished above Ana, the person who finished first is not Ana. Therefore, the person who finished first is Amy. So the answer is (B).\n\n",
+   "n_tokens": 196,
+   "hit_cap": false
+  },
+  {
+   "question": 103,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The red book is the leftmost: \"(left) ? red ? ? ? ? ? (right)\".\n(2) The brown book is the third from the left: \"(left) ? red ? brown ? ? ? ? (right)\".\n(3) The purple book is the fourth from the left: \"(left) ? red ? brown ? purple ? ? ? (right)\".\n(4) The green book is to the left of the blue book: \"(left) ? red ? brown ? purple ? green blue ? (right)\".\n(5) The gray book is the third from the right: \"(left) ? red ? brown ? purple ? green blue ? gray orange (right)\".\n(6) Combining (1) to (5) we get the following ordering: \"(left) red brown purple green blue gray orange (right)\".\nAccording to this ordering, the second book from the left is the brown book.\nThe brown book is the second from the left. So the answer is (G).\n\n",
+   "n_tokens": 211,
+   "hit_cap": false
+  },
+  {
+   "question": 54,
+   "gold": "(B)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "(1) Ada finished above Mel: \"(above) ? Ada ? Mel ? (below)\".\n(2) Dan finished above Ada: \"(above) ? Dan ? Ada ? (below)\".\n(3) Amy finished last: \"(above) ? ? ? ? ? ? Amy (below)\".\n(4) Ana finished third-to-last: \"(above) ? ? Ana ? ? ? Amy (below)\".\n(5) Dan finished below Eli: \"(above) ? Eli ? Dan ? ? ? Amy (below)\".\n(6) Eve finished third: \"(above) ? ? Eve ? Ana ? ? Amy (below)\".\n(7) Combining all the information, we get the following ordering: \"(above) ? ? Eve Ana ? Dan Eli ? Amy (below)\".\nAccording to this ordering, the fourth position is occupied by Ana.\nAna finished fourth. So the answer is (D).\n\n",
+   "n_tokens": 184,
+   "hit_cap": false
+  },
+  {
+   "question": 74,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The station wagon is the fourth-newest: \"(newest) ? ? ? station wagon ? ? ? (oldest)\".\n(2) The motorcyle is newer than the truck: \"(newest) ? ? ? ? motorcyle truck ? ? ? (oldest)\".\n(3) The station wagon is older than the hatchback: \"(newest) ? ? station wagon hatchback ? ? ? (oldest)\".\n(4) The minivan is newer than the hatchback: \"(newest) ? ? ? minivan hatchback ? ? ? (oldest)\".\n(5) The bus is newer than the minivan: \"(newest) ? ? ? ? bus minivan ? ? ? (oldest)\".\n(6) The truck is newer than the limousine: \"(newest) ? ? ? ? ? truck limousine (oldest)\".\n(7) Combining all the statements, we get the following ordering: \"(newest) bus minivan motorcyle hatchback station wagon truck limousine (oldest)\".\nAccording to this ordering, the newest vehicle is the bus.\nThe bus is the newest. So the answer is (A).\n\n",
+   "n_tokens": 250,
+   "hit_cap": false
+  },
+  {
+   "question": 2,
+   "gold": "(A)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The blue jay is the leftmost: \"(left) ? blue jay ? ? ? ? ? ? (right)\".\n(2) The owl is the third from the left: \"(left) ? ? ? owl ? ? ? ? (right)\".\n(3) The cardinal is the fourth from the left: \"(left) ? ? ? owl ? ? cardinal ? ? (right)\".\n(4) The robin is to the left of the cardinal: \"(left) ? ? ? owl robin cardinal ? ? (right)\".\n(5) The hummingbird is to the left of the quail: \"(left) ? ? ? owl robin ? quail ? ? (right)\".\n(6) The raven is the third from the right: \"(left) ? ? ? owl robin ? ? ? raven (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) blue jay owl robin ? ? ? quail raven (right)\".\nAccording to this ordering, the second from the right is the raven.\nThe raven is the second from the right. So the answer is (E).\n\n",
+   "n_tokens": 240,
+   "hit_cap": false
+  },
+  {
+   "question": 230,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The peaches are the cheapest: \"peaches ? ? ? ? ? ? ?\".\n(2) The apples are the second-cheapest: \"peaches ? apples ? ? ? ? ?\".\n(3) The loquats are the third-cheapest: \"peaches apples loquats ? ? ? ?\".\n(4) The plums are the fourth-most expensive: \"peaches apples loquats ? ? ? plums\".\n(5) The kiwis are more expensive than the mangoes: \"peaches apples loquats ? mangoes kiwis ? ?\".\n(6) The oranges are less expensive than the mangoes: \"peaches apples loquats ? oranges mangoes ? ?\".\n(7) Combining all the information, we get the following ordering: \"peaches apples loquats oranges mangoes kiwis plums\".\nAccording to this ordering, the fourth-most expensive fruit is the plums.\nThe plums are the fourth-most expensive. So the answer is (F).\n\n",
+   "n_tokens": 210,
+   "hit_cap": false
+  },
+  {
+   "question": 215,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The sedan is the oldest: \"sedan ? ? ? ? ? ? ?\".\n(2) The truck is the fourth-newest: \"sedan ? ? ? truck ? ? ?\".\n(3) The station wagon is newer than the truck: \"sedan ? ? station wagon truck ? ? ?\".\n(4) The station wagon is older than the tractor: \"sedan ? station wagon ? tractor ? ? ?\".\n(5) The bus is newer than the hatchback: \"sedan ? ? ? truck ? bus hatchback ?\".\n(6) The convertible is the second-newest: \"sedan ? station wagon truck ? convertible ? ? ?\".\n(7) Combining all the information, we get the following ordering: \"sedan station wagon truck convertible ? ? bus hatchback\".\nAccording to this ordering, the second-newest vehicle is the convertible.\nThe convertible is the second-newest. So the answer is (D).\n\n",
+   "n_tokens": 196,
+   "hit_cap": false
+  },
+  {
+   "question": 172,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) Amy finished above Dan: \"(above) ? Amy ? Dan ? (below)\".\n(2) Rob finished third: \"(above) ? ? Rob ? ? ? ? (below)\".\n(3) Mel finished below Rob: \"(above) ? ? Rob Mel ? ? ? ? (below)\".\n(4) Dan finished second-to-last: \"(above) ? ? ? Dan ? ? ? ? (below)\".\n(5) Eve finished above Amy: \"(above) ? Eve ? Amy ? ? ? ? (below)\".\n(6) Mel finished above Dan: \"(above) ? ? Mel Dan ? ? ? ? (below)\".\n(7) Joe finished fourth: \"(above) ? ? ? Joe ? ? ? ? (below)\".\n(8) Combining all the information, we get the following ordering: \"(above) Eve Amy Mel Rob Joe Dan Mya (below)\".\nAccording to this ordering, the person who finished fourth is Joe.\nJoe finished fourth. So the answer is (A).\n\n",
+   "n_tokens": 210,
+   "hit_cap": false
+  },
+  {
+   "question": 45,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) The black book is the second from the left: \"(left) ? black ? ? ? ? ? (right)\".\n(2) The purple book is the third from the left: \"(left) ? ? purple ? ? ? ? (right)\".\n(3) Combining (1) and (2) we get the following ordering: \"(left) ? purple black ? ? ? ? ? (right)\".\n(4) The black book is to the right of the brown book: \"(left) ? brown black ? ? ? ? ? (right)\".\n(5) Combining (3) and (4) we get the following ordering: \"(left) brown purple black ? ? ? ? ? (right)\".\n(6) The white book is to the right of the orange book: \"(left) brown purple black ? ? white orange ? (right)\".\n(7) The orange book is the second from the right: \"(left) brown purple black ? ? ? orange ? (right)\".\n(8) Combining (5) and (6) we get the following ordering: \"(left) brown purple black ? ? ? orange white (right)\".\n(9) The yellow book is the third from the right: \"(left) brown purple black ? ? ? ? yellow (right)\".\n(10) Combining (8) and (9) we get the following ordering: \"(left) brown purple black ? ? ? orange yellow (right)\".\n(11) The blue book is the only book left: \"(left) brown purple black ? blue orange yellow (right)\".\nAccording to this ordering, the leftmost book is the brown book.\nThe brown book is the leftmost. So the answer is (B).\n\n",
+   "n_tokens": 357,
+   "hit_cap": false
+  },
+  {
+   "question": 164,
+   "gold": "(A)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The minivan is the oldest: \"minivan ? ? ? ? ? ? ?\".\n(2) The motorcyle is older than the truck: \"minivan ? ? motorcyle truck ? ? ? ?\".\n(3) The motorcyle is newer than the hatchback: \"minivan ? ? motorcyle hatchback ? ? ? ?\".\n(4) The station wagon is older than the hatchback: \"minivan ? station wagon ? hatchback ? ? ? ?\".\n(5) The bus is the second-newest: \"minivan ? ? bus ? motorcyle ? ? ? ?\".\n(6) The limousine is older than the station wagon: \"minivan ? limousine station wagon ? hatchback ? ? ? ?\".\n(7) Combining all the information, we get the following ordering: \"minivan limousine station wagon motorcyle bus hatchback truck ?\".\nAccording to this ordering, the third-oldest vehicle is the bus.\nThe bus is the third-oldest. So the answer is (G).\n\n",
+   "n_tokens": 224,
+   "hit_cap": false
+  },
+  {
+   "question": 107,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) The robin is the second from the left: \"(left) ? robin ? ? ? ? ? (right)\".\n(2) The raven is the fourth from the left: \"(left) ? ? robin ? raven ? ? ? (right)\".\n(3) The cardinal is to the left of the raven: \"(left) ? ? robin cardinal raven ? ? ? (right)\".\n(4) The falcon is to the left of the robin: \"(left) ? falcon robin cardinal raven ? ? ? (right)\".\n(5) The hawk is the second from the right: \"(left) ? ? ? ? ? ? hawk (right)\".\n(6) Combining (1), (2), (3), (4), and (5) we get the following ordering: \"(left) falcon robin cardinal raven blue jay crow hawk (right)\".\nAccording to this ordering, the second from the left is the robin.\nThe robin is the second from the left. So the answer is (C).\n\n",
+   "n_tokens": 217,
+   "hit_cap": false
+  },
+  {
+   "question": 155,
+   "gold": "(E)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) The truck is the oldest: \"(oldest) ? truck ? ? ? ? ? (newest)\".\n(2) The tractor is older than the minivan: \"(oldest) ? truck ? tractor ? minivan ? ? ? (newest)\".\n(3) The minivan is the third-newest: \"(oldest) ? truck ? tractor ? ? minivan ? ? (newest)\".\n(4) The limousine is the fourth-newest: \"(oldest) ? truck ? tractor ? ? limousine ? ? (newest)\".\n(5) The station wagon is newer than the hatchback: \"(oldest) ? truck ? tractor ? ? limousine ? station wagon hatchback (newest)\".\n(6) The bus is the second-oldest: \"(oldest) ? bus ? truck ? tractor ? ? limousine ? station wagon hatchback (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) bus truck tractor ? limousine ? station wagon hatchback (newest)\".\nAccording to this ordering, the third-oldest vehicle is the limousine.\nThe limousine is the third-oldest. So the answer is (A).\n\n",
+   "n_tokens": 264,
+   "hit_cap": false
+  },
+  {
+   "question": 80,
+   "gold": "(A)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) Amy finished third: \"(1st) ? ? Amy ? ? ? (last)\".\n(2) Joe finished last: \"(1st) ? ? ? ? ? Amy (last)\".\n(3) Mya finished above Dan: \"(1st) ? Mya Dan ? ? ? (last)\".\n(4) Eve finished fourth: \"(1st) ? ? Eve ? Amy ? ? (last)\".\n(5) Amy finished above Rob: \"(1st) ? ? ? Amy Rob ? ? (last)\".\n(6) Ada finished third-to-last: \"(1st) ? ? ? ? Ada Amy (last)\".\n(7) Combining all the information, we get the following ordering: \"(1st) ? Mya Eve Amy Rob Ada Joe (last)\".\nAccording to this ordering, the second place is taken by Eve.\nEve finished second. So the answer is (B).\n\n",
+   "n_tokens": 190,
+   "hit_cap": false
+  },
+  {
+   "question": 6,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) Eve finished first: \"(first) Eve ? ? ? ? ? ? (last)\".\n(2) Joe finished third: \"(first) Eve ? ? Joe ? ? ? (last)\".\n(3) Dan finished last: \"(first) Eve ? ? ? ? ? Dan (last)\".\n(4) Mel finished below Rob: \"(first) Eve ? ? ? Rob ? ? ? (last)\".\n(5) Ada finished above Joe: \"(first) Eve ? Ada Joe ? ? ? ? (last)\".\n(6) Rob finished third-to-last: \"(first) Eve ? ? ? Rob ? ? Dan (last)\".\n(7) Combining all the information, we get the following ordering: \"(first) Eve Ada Joe ? Rob ? ? Dan (last)\".\nAccording to this ordering, the person who finished last (the one at the bottom of this list) is Dan.\nDan finished last. So the answer is (E).\n\n",
+   "n_tokens": 197,
+   "hit_cap": false
+  },
+  {
+   "question": 27,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) Ada finished above Rob: \"(above) ? Ada ? Rob ? (below)\".\n(2) Eve finished below Rob: \"(above) ? Rob ? Eve ? (below)\".\n(3) Mel finished above Eli: \"(above) ? Mel ? Eli ? (below)\".\n(4) Ada finished below Dan: \"(above) ? Dan ? Ada ? (below)\".\n(5) Ana finished third: \"1st ? ? Ana ? 4th ? 5th ? 6th ? 7th\".\n(6) Eli finished second: \"1st ? Eli ? 3rd ? 4th ? 5th ? 6th ? 7th\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"1st Eli Ana 2nd ? 3rd ? 4th ? 5th ? 6th ? 7th\".\nFrom (5) and (6) we know that the 2nd and 3rd positions are occupied by Eli and Ana, respectively. From (1) and (4) we know that Ada is below Dan. So, the 4th position is occupied by Dan. From (2) we know that Eve is below Rob, so Eve is in the 5th position. From (3) we know that Mel is above Eli, so Mel is in the 6th position. Finally, Rob is in the 7th position.\nAccording to this ordering, the person who finished fourth is Dan.\nDan finished fourth. So the answer is (C).\n\n",
+   "n_tokens": 338,
+   "hit_cap": false
+  },
+  {
+   "question": 204,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The truck is the oldest: \"(oldest) ? truck ? ? ? ? ? (newest)\".\n(2) The tractor is older than the minivan: \"(oldest) ? truck ? tractor ? minivan ? ? ? (newest)\".\n(3) The minivan is the third-newest: \"(oldest) ? truck ? tractor ? ? minivan ? ? (newest)\".\n(4) The limousine is the fourth-newest: \"(oldest) ? truck ? tractor ? ? limousine ? ? (newest)\".\n(5) The station wagon is newer than the hatchback: \"(oldest) ? truck ? tractor ? ? limousine ? station wagon hatchback (newest)\".\n(6) The bus is the second-oldest: \"(oldest) ? bus ? truck ? tractor ? ? limousine ? station wagon hatchback (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) bus truck tractor limousine ? minivan station wagon hatchback (newest)\".\nAccording to this ordering, the fourth-newest vehicle is the limousine.\nThe limousine is the fourth-newest. So the answer is (A).\n\n",
+   "n_tokens": 263,
+   "hit_cap": false
+  },
+  {
+   "question": 33,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) Eli finished below Amy: \"(above) ? Amy ? Eli ? (below)\".\n(2) Ada finished third: \"Ada ? ? ? ? ? ?\".\n(3) Amy finished below Rob: \"(above) ? Rob ? Amy ? (below)\".\n(4) Rob finished second: \" ? Rob ? ? ? ? ?\".\n(5) Dan finished last: \" ? ? ? ? ? ? Dan\".\n(6) Ana finished fourth: \" ? ? Ana ? ? ? ?\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"Ada ? Rob Amy ? Ana ? ? ? Dan\".\nAccording to this ordering, the third person is Ada.\nAda finished third. So the answer is (A).\n\n",
+   "n_tokens": 168,
+   "hit_cap": false
+  },
+  {
+   "question": 191,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) The plums are the cheapest: \"(cheapest) ? plums ? ? ? ? ? (most expensive)\".\n(2) The watermelons are the third-most expensive: \"(cheapest) ? ? ? watermelons ? ? (most expensive)\".\n(3) The apples are more expensive than the oranges: \"(cheapest) ? ? oranges ? ? ? (most expensive)\".\n(4) The kiwis are the most expensive: \"(cheapest) ? ? ? ? ? kiwis (most expensive)\".\n(5) The apples are less expensive than the peaches: \"(cheapest) ? ? ? ? peaches kiwis (most expensive)\".\n(6) The loquats are the third-cheapest: \"(cheapest) loquats ? ? ? ? ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"(cheapest) loquats plums oranges watermelons apples peaches kiwis (most expensive)\".\nAccording to this ordering, the fourth-most expensive fruit is the apples.\nThe apples are the fourth-most expensive. So the answer is (E).\n\n",
+   "n_tokens": 238,
+   "hit_cap": false
+  },
+  {
+   "question": 223,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) The cardinal is the second from the right: \"(left) ? ? cardinal ? ? ? ? (right)\".\n(2) The hawk is the rightmost: \"(left) ? ? ? ? ? ? hawk (right)\".\n(3) The owl is to the left of the hummingbird: \"(left) ? ? owl ? ? ? ? (right)\".\n(4) The robin is to the left of the quail: \"(left) ? ? ? robin quail ? ? ? (right)\".\n(5) The owl is to the right of the crow: \"(left) ? ? crow owl ? ? ? ? (right)\".\n(6) The robin is the fourth from the left: \"(left) ? ? ? robin ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? ? crow owl robin quail ? cardinal hawk (right)\".\nAccording to this ordering, the second from the right is the cardinal.\nThe cardinal is the second from the right. So the answer is (G).\n\n",
+   "n_tokens": 225,
+   "hit_cap": false
+  },
+  {
+   "question": 20,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The owl is the second from the right: \"(left) ? ? owl ? ? ? ? (right)\".\n(2) The cardinal is the fourth from the left: \"(left) ? ? ? cardinal ? ? ? ? (right)\".\n(3) The falcon is to the left of the blue jay: \"(left) ? ? falcon blue jay ? ? ? ? (right)\".\n(4) The quail is to the left of the falcon: \"(left) ? ? quail falcon blue jay ? ? ? ? (right)\".\n(5) The raven is the second from the left: \"(left) raven ? ? ? ? ? ? ? (right)\".\n(6) The robin is to the left of the quail: \"(left) robin quail falcon blue jay ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) robin quail falcon blue jay ? raven owl ? (right)\".\nAccording to this ordering, the second from the right is the owl.\nThe owl is the second from the right. So the answer is (D).\n\n",
+   "n_tokens": 249,
+   "hit_cap": false
+  },
+  {
+   "question": 113,
+   "gold": "(B)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The cardinal is the second from the right: \"(left) ? ? ? ? ? ? cardinal (right)\".\n(2) The hawk is the rightmost: \"(left) ? ? ? ? ? ? hawk (right)\".\n(3) The owl is to the left of the hummingbird: \"(left) ? ? owl ? ? ? ? (right)\".\n(4) The robin is to the left of the quail: \"(left) ? ? ? robin quail ? ? ? (right)\".\n(5) The owl is to the right of the crow: \"(left) ? ? crow owl ? ? ? ? (right)\".\n(6) The robin is the fourth from the left: \"(left) ? ? ? robin ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? ? crow owl robin quail ? ? hawk (right)\".\nAccording to this ordering, the third from the left is the quail.\nThe quail is the third from the left. So the answer is (C).\n\n",
+   "n_tokens": 227,
+   "hit_cap": false
+  },
+  {
+   "question": 212,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) Mya finished above Eli: \"(above) ? Mya ? Eli ? (below)\".\n(2) Eve finished below Rob: \"(above) ? Rob ? Eve ? (below)\".\n(3) Amy finished second: \"(above) ? ? Amy ? ? ? ? (below)\".\n(4) Rob finished below Dan: \"(above) ? Dan ? Rob ? ? ? ? (below)\".\n(5) Dan finished fourth: \"(above) ? ? ? Dan ? ? ? ? (below)\".\n(6) Ana finished second-to-last: \"(above) ? ? ? ? Ana ? ? ? (below)\".\n(7) Combining all the information, we get the following ordering: \"(above) Mya Amy Dan ? Ana ? Rob Eve (below)\".\nAccording to this ordering, the person who finished first (the one at the top of this list) is Mya.\nMya finished first. So the answer is (G).\n\n",
+   "n_tokens": 199,
+   "hit_cap": false
+  },
+  {
+   "question": 79,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) The orange book is the leftmost: \"(left) ? orange ? ? ? ? ? (right)\".\n(2) The black book is the third from the right: \"(left) ? ? ? ? ? black ? (right)\".\n(3) The blue book is to the right of the black book: \"(left) ? ? ? ? black blue ? (right)\".\n(4) The red book is to the left of the green book: \"(left) ? ? ? red green ? (right)\".\n(5) The red book is to the right of the yellow book: \"(left) ? ? yellow red ? ? ? (right)\".\n(6) The white book is the second from the right: \"(left) ? ? ? ? ? white ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) orange ? ? black blue ? yellow red green (right)\".\nAccording to this ordering, the leftmost book is the orange book.\nThe orange book is the leftmost. So the answer is (B).\n\n",
+   "n_tokens": 225,
+   "hit_cap": false
+  },
+  {
+   "question": 121,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) Ada finished below Amy: \"(above) ? Amy ? Ada ? (below)\".\n(2) Joe finished below Dan: \"(above) ? Dan ? Joe ? (below)\".\n(3) Dan finished below Ada: \"(above) ? Ada ? Dan ? (below)\".\n(4) Combining (1), (2), and (3) we get the following ordering: \"(above) Amy Ada Dan ? ? ? (below)\".\n(5) Mel finished third-to-last: \"Amy Ada Dan ? Mel ? ? (below)\".\n(6) Amy finished third: \"Amy Ada Dan Amy ? Mel ? ? (below)\".\n(7) Rob finished below Mya: \"(above) ? Mya ? Rob ? (below)\".\n(8) Combining (4), (5), (6), and (7) we get the following ordering: \"Amy Ada Dan Amy Mel ? Mya Rob (below)\".\nAccording to this ordering, the person who finished third-to-last is Mel.\nMel finished third-to-last. So the answer is (G).\n\n",
+   "n_tokens": 223,
+   "hit_cap": false
+  },
+  {
+   "question": 175,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) The robin is to the left of the owl: \"(left) ? robin ? owl ? (right)\".\n(2) The crow is the rightmost: \"(left) ? ? ? ? ? ? crow (right)\".\n(3) The hummingbird is the fourth from the left: \"(left) ? ? ? hummingbird ? ? ? (right)\".\n(4) The owl is the third from the right: \"(left) ? ? ? ? ? owl ? ? (right)\".\n(5) The blue jay is to the left of the robin: \"(left) ? blue jay robin ? owl ? (right)\".\n(6) The raven is the second from the left: \"(left) raven ? blue jay robin ? owl ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) raven blue jay robin owl ? ? ? crow (right)\".\nAccording to this ordering, the fourth from the left is the hummingbird.\nThe hummingbird is the fourth from the left. So the answer is (G).\n\n",
+   "n_tokens": 231,
+   "hit_cap": false
+  },
+  {
+   "question": 22,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The falcon is to the left of the crow: \"(left) ? falcon ? crow ? (right)\".\n(2) The quail is to the right of the cardinal: \"(left) ? ? quail ? (right)\".\n(3) The hummingbird is to the right of the quail: \"(left) ? ? quail hummingbird ? (right)\".\n(4) The falcon is the second from the right: \"(left) ? ? ? falcon ? (right)\".\n(5) The hummingbird is to the left of the hawk: \"(left) ? ? ? ? hawk (right)\".\n(6) The owl is the third from the left: \"(left) owl ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) owl falcon ? ? quail hummingbird cardinal crow hawk (right)\".\nAccording to this ordering, the third from the left is the owl.\nThe owl is the third from the left. So the answer is (A).\n\n",
+   "n_tokens": 223,
+   "hit_cap": false
+  },
+  {
+   "question": 61,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The green book is to the left of the white book: \"(left) ? green ? white ? (right)\".\n(2) The red book is to the left of the purple book: \"(left) ? red ? purple ? (right)\".\n(3) The red book is to the right of the orange book: \"(left) ? orange ? red ? purple ? (right)\".\n(4) The gray book is the second from the left: \"(left) ? gray ? ? ? ? ? (right)\".\n(5) The purple book is to the left of the green book: \"(left) ? purple ? green ? white ? (right)\".\n(6) The blue book is the fourth from the left: \"(left) ? ? ? blue ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) gray purple orange red green white blue (right)\".\nAccording to this ordering, the fourth book from the left is the blue book.\nThe blue book is the fourth from the left. So the answer is (F).\n\n",
+   "n_tokens": 228,
+   "hit_cap": false
+  },
+  {
+   "question": 57,
+   "gold": "(F)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "(1) The cardinal is the second from the left: \"(left) ? ? ? ? ? ? (right)\".\n(2) The quail is the third from the left: \"(left) ? ? quail ? ? ? ? (right)\".\n(3) The cardinal is to the right of the crow: \"(left) ? ? crow ? ? ? ? (right)\".\n(4) The owl is the third from the right: \"(left) ? ? ? ? ? ? owl (right)\".\n(5) The owl is to the right of the robin: \"(left) ? ? ? ? robin owl (right)\".\n(6) The hummingbird is to the right of the blue jay: \"(left) ? ? blue jay ? ? ? ? (right)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(left) ? ? crow quail blue jay robin owl cardinal (right)\".\nAccording to this ordering, the fourth from the left is the blue jay.\nThe blue jay is the fourth from the left. So the answer is (D).\n\n",
+   "n_tokens": 246,
+   "hit_cap": false
+  },
+  {
+   "question": 182,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) Eli finished first: \"(first) ? Eli ? ? ? ? ? (last)\".\n(2) Joe finished second-to-last: \"(first) ? ? ? ? ? Joe (last)\".\n(3) Mya finished below Joe: \"(first) ? ? ? Mya ? Joe (last)\".\n(4) Mel finished second: \"(first) ? Mel ? ? ? ? Joe (last)\".\n(5) Rob finished third-to-last: \"(first) ? Mel ? ? Rob ? Joe (last)\".\n(6) Ana finished third: \"(first) ? Mel Ana ? ? Rob ? Joe (last)\".\n(7) Combining all the information, we get the following ordering: \"(first) Eli Mel Ana ? ? Rob Joe (last)\".\nAccording to this ordering, the fourth person is Ana.\nAna finished fourth. So the answer is (A).\n\n",
+   "n_tokens": 183,
+   "hit_cap": false
+  },
+  {
+   "question": 30,
+   "gold": "(C)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The minivan is the oldest: \"minivan ? ? ? ? ? ? ?\".\n(2) The motorcyle is older than the truck: \"minivan ? ? motorcyle truck ? ? ? ?\".\n(3) The motorcyle is newer than the hatchback: \"minivan ? ? motorcyle ? hatchback ? ? ?\".\n(4) The station wagon is older than the hatchback: \"minivan ? station wagon ? motorcyle hatchback ? ? ?\".\n(5) The bus is the second-newest: \"minivan ? ? motorcyle bus ? hatchback ? ?\".\n(6) The limousine is older than the station wagon: \"minivan ? limousine station wagon ? motorcyle hatchback ? ?\".\n(7) Combining all the information, we get the following ordering: \"minivan limousine station wagon motorcyle bus hatchback truck\".\nAccording to this ordering, the newest vehicle is the bus.\nThe bus is the second-newest, so the newest vehicle is the one after the bus, which is the hatchback.\nThe answer is (G).",
+   "n_tokens": 238,
+   "hit_cap": false
+  },
+  {
+   "question": 93,
+   "gold": "(G)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) The purple book is to the left of the yellow book: \"(left) ? purple ? yellow ? (right)\".\n(2) The green book is to the left of the white book: \"(left) ? green ? white ? (right)\".\n(3) The white book is the fourth from the left: \"(left) ? ? ? white ? ? ? (right)\".\n(4) The brown book is to the right of the yellow book: \"(left) ? ? ? ? yellow brown (right)\".\n(5) The green book is to the right of the orange book: \"(left) ? ? green orange ? ? ? (right)\".\n(6) The black book is the second from the left: \"(left) black ? ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) black green orange white ? yellow brown (right)\".\nAccording to this ordering, the second from the right is the brown book.\nThe brown book is the second from the right. So the answer is (B).\n\n",
+   "n_tokens": 226,
+   "hit_cap": false
+  },
+  {
+   "question": 158,
+   "gold": "(B)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) The robin is to the left of the owl: \"(left) ? robin ? owl ? (right)\".\n(2) The crow is the rightmost: \"(left) ? ? ? ? ? ? crow (right)\".\n(3) The hummingbird is the fourth from the left: \"(left) ? ? ? hummingbird ? ? ? (right)\".\n(4) The owl is the third from the right: \"(left) ? ? ? ? ? owl ? ? (right)\".\n(5) The blue jay is to the left of the robin: \"(left) ? blue jay robin ? owl ? (right)\".\n(6) The raven is the second from the left: \"(left) raven ? ? ? hummingbird ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) raven blue jay robin owl ? ? ? crow (right)\".\nAccording to this ordering, the second from the right is the owl.\nThe owl is the second from the right. So the answer is (F).\n\n",
+   "n_tokens": 227,
+   "hit_cap": false
+  },
+  {
+   "question": 247,
+   "gold": "(A)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The black book is the second from the right: \"(left) ? ? ? ? ? black (right)\".\n(2) The red book is to the left of the green book: \"(left) ? ? ? red ? green (right)\".\n(3) The red book is the second from the left: \"(left) ? ? red ? ? ? (right)\".\n(4) The gray book is the third from the right: \"(left) ? ? ? ? gray black (right)\".\n(5) The yellow book is the third from the left: \"(left) ? yellow ? red ? ? ? (right)\".\n(6) The white book is the fourth from the left: \"(left) ? ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) yellow red ? ? ? ? ? (right)\".\nAccording to this ordering, the fourth book from the left is the yellow book.\nThe yellow book is the fourth from the left. So the answer is (C).\n\n",
+   "n_tokens": 221,
+   "hit_cap": false
+  },
+  {
+   "question": 71,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) The white book is the leftmost: \"(left) ? white ? ? ? ? ? (right)\".\n(2) The red book is to the right of the blue book: \"(left) ? ? blue red ? ? ? (right)\".\n(3) The orange book is the second from the right: \"(left) ? ? ? ? ? orange (right)\".\n(4) The gray book is the fourth from the left: \"(left) ? ? gray ? ? ? ? (right)\".\n(5) The black book is the rightmost: \"(left) ? ? ? ? ? ? black (right)\".\n(6) The gray book is to the right of the red book: \"(left) ? ? red gray ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) white ? ? blue red gray ? orange black (right)\".\nFrom this ordering, we can deduce that the third from the right is the orange book.\nThe orange book is the third from the right. So the answer is (A).\n\n",
+   "n_tokens": 228,
+   "hit_cap": false
+  },
+  {
+   "question": 50,
+   "gold": "(F)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) The plums are more expensive than the mangoes: \"(cheapest) ? mangoes ? plums ? (most expensive)\".\n(2) The loquats are the second-cheapest: \"(cheapest) ? loquats ? mangoes ? (most expensive)\".\n(3) The mangoes are the fourth-most expensive: \"(cheapest) ? loquats ? ? ? mangoes ? (most expensive)\".\n(4) The plums are less expensive than the peaches: \"(cheapest) ? loquats ? ? ? mangoes ? peaches ? (most expensive)\".\n(5) The peaches are less expensive than the cantaloupes: \"(cheapest) ? loquats ? ? ? mangoes ? peaches ? cantaloupes ? (most expensive)\".\n(6) The watermelons are more expensive than the loquats: \"(cheapest) ? loquats ? ? ? mangoes ? peaches ? cantaloupes ? watermelons ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"(cheapest) loquats mangoes ? ? peaches cantaloupes watermelons (most expensive)\".\nAccording to this ordering, the third-cheapest fruit is the mangoes.\nThe mangoes are the third-cheapest. So the answer is (A).\n\n",
+   "n_tokens": 288,
+   "hit_cap": false
+  },
+  {
+   "question": 166,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) The loquats are less expensive than the oranges: \"(less) ? loquats ? oranges ? (more)\".\n(2) The oranges are the third-most expensive: \"(most) ? ? oranges ? ? ? (least)\".\n(3) The apples are the cheapest: \"(least) ? apples ? ? ? ? ? (most)\".\n(4) The kiwis are more expensive than the pears: \"(less) ? pears ? kiwis ? (more)\".\n(5) The mangoes are more expensive than the watermelons: \"(less) ? watermelons ? mangoes ? (more)\".\n(6) The loquats are more expensive than the kiwis: \"(less) ? kiwis ? loquats ? (more)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(least) apples loquats pears kiwis watermelons oranges mangoes (most)\".\nAccording to this ordering, the third-most expensive fruit is the oranges.\nThe oranges are the third-most expensive. So the answer is (C).\n\n",
+   "n_tokens": 243,
+   "hit_cap": false
+  },
+  {
+   "question": 116,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The minivan is newer than the limousine: \"(older) ? limousine ? minivan ? (newer)\".\n(2) The tractor is the second-newest: \"(older) ? limousine ? tractor ? minivan ? (newer)\".\n(3) The truck is older than the sedan: \"(older) ? truck ? sedan ? (newer)\".\n(4) The minivan is older than the truck: \"(older) ? minivan ? truck ? (newer)\".\n(5) The hatchback is newer than the tractor: \"(older) ? tractor ? hatchback ? (newer)\".\n(6) The motorcyle is the fourth-newest: \"(older) ? limousine ? tractor ? motorcyle ? minivan ? truck ? (newer)\".\n(7) Combining all the statements, we get the following ordering: \"(older) limousine tractor motorcyle minivan truck sedan hatchback (newer)\".\nAccording to this ordering, the fourth-newest vehicle is the motorcyle.\nThe motorcyle is the fourth-newest. So the answer is (D).\n\n",
+   "n_tokens": 241,
+   "hit_cap": false
+  },
+  {
+   "question": 92,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The yellow book is the rightmost: \"(left) ? ? ? ? ? ? yellow (right)\".\n(2) The blue book is to the left of the orange book: \"(left) ? ? blue orange ? ? ? yellow (right)\".\n(3) The green book is to the right of the white book: \"(left) ? ? ? white green ? ? yellow (right)\".\n(4) The blue book is to the right of the green book: \"(left) ? ? blue green ? ? ? yellow (right)\".\n(5) The black book is the fourth from the left: \"(left) ? ? ? black ? ? ? yellow (right)\".\n(6) The brown book is the third from the right: \"(left) ? ? ? ? ? brown yellow (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? ? black ? ? brown green blue orange yellow (right)\".\nAccording to this ordering, the rightmost book is the yellow book.\nThe yellow book is the rightmost. So the answer is (D).\n\n",
+   "n_tokens": 231,
+   "hit_cap": false
+  },
+  {
+   "question": 58,
+   "gold": "(D)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The oranges are the second-cheapest: \"cheapest ? oranges ? ? ? ? ? most expensive\".\n(2) The mangoes are the third-cheapest: \"cheapest ? ? oranges ? ? ? ? most expensive\".\n(3) Combining (1) and (2) we get the following ordering: \"cheapest ? loquats oranges mangoes ? ? ? most expensive\".\n(4) The mangoes are the third-cheapest: \"cheapest ? loquats oranges mangoes ? ? ? most expensive\".\n(5) The watermelons are the second-most expensive: \"? ? ? ? watermelons ? ? most expensive\".\n(6) The loquats are the third-most expensive: \"cheapest ? loquats oranges mangoes ? ? ? most expensive\".\n(7) Combining (4), (5), and (6) we get the following ordering: \"cheapest loquats oranges mangoes ? watermelons ? ? most expensive\".\n(8) The apples are less expensive than the pears: \"cheapest loquats oranges mangoes ? watermelons apples pears most expensive\".\n(9) The mangoes are more expensive than the cantaloupes: \"cheapest loquats oranges mangoes cantaloupes watermelons apples pears most expensive\".\n(10) Combining (8) and (9) we get the following ordering: \"cheapest loquats oranges mangoes cantaloupes watermelons apples pears most expensive\".\nAccording to this ordering, the fourth-most expensive fruit is the watermelons.\nThe watermelons are the fourth-most expensive. So the answer is (C).\n\n",
+   "n_tokens": 347,
+   "hit_cap": false
+  },
+  {
+   "question": 244,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) The mangoes are the cheapest: \"cheapest ? mangoes ? ? ? ? ? (most expensive)\".\n(2) The kiwis are the third-cheapest: \"cheapest ? mangoes ? kiwis ? ? ? ? (most expensive)\".\n(3) The peaches are the second-most expensive: \"cheapest ? mangoes ? kiwis ? ? peaches ? (most expensive)\".\n(4) The pears are less expensive than the cantaloupes: \"cheapest ? mangoes ? kiwis ? pears ? cantaloupes ? (most expensive)\".\n(5) The cantaloupes are the fourth-most expensive: \"cheapest ? mangoes ? kiwis ? pears ? cantaloupes ? oranges ? (most expensive)\".\n(6) The oranges are more expensive than the peaches: \"cheapest ? mangoes ? kiwis ? pears ? cantaloupes ? oranges ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"cheapest mangoes kiwis pears cantaloupes peaches oranges watermelons (most expensive)\".\nAccording to this ordering, the third-cheapest fruit is the kiwis.\nThe kiwis are the third-cheapest. So the answer is (C).\n\n",
+   "n_tokens": 273,
+   "hit_cap": false
+  },
+  {
+   "question": 199,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The black book is the second from the left: \"(left) ? black ? ? ? ? ? (right)\".\n(2) The white book is to the right of the orange book: \"(left) ? ? orange white ? ? ? (right)\".\n(3) The black book is to the right of the brown book: \"(left) ? brown black ? ? ? ? ? (right)\".\n(4) The yellow book is the third from the right: \"(left) ? ? ? ? ? yellow (right)\".\n(5) The purple book is the third from the left: \"(left) purple ? ? ? ? ? ? (right)\".\n(6) The orange book is the second from the right: \"(left) ? ? orange ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) purple brown black orange white ? yellow (right)\".\nAccording to this ordering, the second from the right book is the orange book.\nThe orange book is the second from the right. So the answer is (D).\n\n",
+   "n_tokens": 227,
+   "hit_cap": false
+  },
+  {
+   "question": 240,
+   "gold": "(E)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The minivan is the oldest: \"(oldest) ? minivan ? ? ? ? ? (newest)\".\n(2) The truck is older than the station wagon: \"(oldest) ? minivan ? truck ? station wagon ? ? ? (newest)\".\n(3) The truck is newer than the limousine: \"(oldest) ? minivan ? limousine truck ? station wagon ? ? ? (newest)\".\n(4) The bus is newer than the convertible: \"(oldest) ? minivan ? limousine truck ? station wagon ? bus ? ? (newest)\".\n(5) The bus is older than the tractor: \"(oldest) ? minivan ? limousine truck ? station wagon ? bus tractor ? (newest)\".\n(6) The limousine is newer than the tractor: \"(oldest) ? minivan ? limousine truck ? station wagon ? bus tractor ? (newest)\".\n(7) Combining all the statements, we get the following ordering: \"(oldest) minivan truck limousine station wagon bus tractor convertible (newest)\".\nAccording to this ordering, the third-oldest vehicle is the truck.\nThe truck is the third-oldest. So the answer is (G).\n\n",
+   "n_tokens": 268,
+   "hit_cap": false
+  },
+  {
+   "question": 218,
+   "gold": "(D)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) The motorcyle is older than the tractor: \"(older) ? motorcyle ? tractor ? (newer)\".\n(2) The hatchback is older than the limousine: \"(older) ? hatchback ? limousine ? (newer)\".\n(3) The hatchback is newer than the truck: \"(older) ? truck ? hatchback ? (newer)\".\n(4) The truck is newer than the tractor: \"(older) ? tractor ? truck ? (newer)\".\n(5) The minivan is the second-newest: \"(newest) ? ? minivan ? ? ? ? (oldest)\".\n(6) The sedan is the third-newest: \"(newest) ? ? ? sedan ? ? ? ? (oldest)\".\n(7) Combining (1) to (6) we get the following ordering: \"(newest) ? sedan ? minivan ? hatchback ? truck ? tractor ? motorcyle (oldest)\".\nAccording to this ordering, the newest vehicle is the sedan.\nThe sedan is the newest. So the answer is (A).\n\n",
+   "n_tokens": 233,
+   "hit_cap": false
+  },
+  {
+   "question": 207,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The watermelons are the second-most expensive: \"(cheapest) ? ? watermelons ? ? ? (most expensive)\".\n(2) The loquats are the third-cheapest: \"(cheapest) ? loquats ? ? ? ? (most expensive)\".\n(3) The plums are the cheapest: \"(cheapest) plums ? ? ? ? ? (most expensive)\".\n(4) The loquats are less expensive than the kiwis: \"(cheapest) plums loquats ? ? ? ? (most expensive)\".\n(5) The apples are more expensive than the loquats: \"(cheapest) plums loquats apples ? ? ? (most expensive)\".\n(6) The apples are less expensive than the cantaloupes: \"(cheapest) plums loquats apples cantaloupes ? ? (most expensive)\".\n(7) The watermelons are more expensive than the cantaloupes: \"(cheapest) plums loquats apples cantaloupes watermelons ? (most expensive)\".\n(8) Combining (1), (2), (3), (4), (5), (6), and (7) we get the following ordering: \"(cheapest) plums loquats apples cantaloupes watermelons kiwis (most expensive)\".\nAccording to this ordering, the order of the fruits from cheapest to most expensive is: plums, loquats, apples, cantaloupes, watermelons, kiwis, and pears. So the answer is (A).\n\n",
+   "n_tokens": 333,
+   "hit_cap": false
+  },
+  {
+   "question": 233,
+   "gold": "(C)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The station wagon is the oldest: \"(oldest) ? station wagon ? ? ? ? ? (newest)\".\n(2) The sedan is the third-oldest: \"(oldest) ? ? sedan ? ? ? ? (newest)\".\n(3) The tractor is newer than the motorcyle: \"(oldest) ? ? ? tractor motorcyle ? ? ? (newest)\".\n(4) The bus is older than the motorcyle: \"(oldest) ? ? bus ? tractor motorcyle ? ? ? (newest)\".\n(5) The bus is newer than the hatchback: \"(oldest) ? ? bus ? tractor motorcyle ? hatchback ? ? (newest)\".\n(6) The minivan is the newest: \"(oldest) ? ? ? ? ? ? minivan (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) station wagon ? ? bus tractor motorcyle hatchback ? minivan (newest)\".\nAccording to this ordering, the fourth-newest vehicle is the hatchback.\nThe hatchback is the fourth-newest. So the answer is (E).\n\n",
+   "n_tokens": 250,
+   "hit_cap": false
+  },
+  {
+   "question": 184,
+   "gold": "(D)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The watermelons are the second-most expensive: \"(cheapest) ? ? watermelons ? ? ? (most expensive)\".\n(2) The loquats are the third-cheapest: \"(cheapest) ? loquats ? ? ? ? (most expensive)\".\n(3) The plums are the cheapest: \"(cheapest) plums ? ? ? ? ? (most expensive)\".\n(4) The loquats are less expensive than the kiwis: \"(cheapest) plums loquats ? ? ? ? (most expensive)\".\n(5) The apples are more expensive than the loquats: \"(cheapest) plums loquats apples ? ? ? (most expensive)\".\n(6) The apples are less expensive than the cantaloupes: \"(cheapest) plums loquats apples cantaloupes ? ? (most expensive)\".\n(7) The watermelons are more expensive than the cantaloupes: \"(cheapest) plums loquats apples cantaloupes watermelons ? (most expensive)\".\n(8) Combining (1), (3), (4), (5), (6), and (7) we get the following ordering: \"(cheapest) plums loquats apples cantaloupes watermelons kiwis (most expensive)\".\nAccording to this ordering, the second-cheapest fruit is the loquats.\nThe loquats are the second-cheapest. So the answer is (G).\n\n",
+   "n_tokens": 314,
+   "hit_cap": false
+  },
+  {
+   "question": 36,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The owl is the second from the right: \"(left) ? ? owl ? ? ? ? (right)\".\n(2) The cardinal is the fourth from the left: \"(left) ? ? ? cardinal ? ? ? ? (right)\".\n(3) The falcon is to the left of the blue jay: \"(left) ? ? falcon blue jay ? ? ? ? (right)\".\n(4) The quail is to the left of the falcon: \"(left) ? ? quail falcon blue jay ? ? ? ? (right)\".\n(5) The raven is the second from the left: \"(left) raven ? ? ? ? ? ? ? (right)\".\n(6) The robin is to the left of the quail: \"(left) robin ? quail falcon blue jay ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) robin quail falcon blue jay ? ? owl raven (right)\".\nAccording to this ordering, the third from the left is the quail.\nThe quail is the third from the left. So the answer is (F).\n\n",
+   "n_tokens": 252,
+   "hit_cap": false
+  },
+  {
+   "question": 246,
+   "gold": "(D)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) The cardinal is the second from the right: \"(left) ? ? ? ? ? ? cardinal (right)\".\n(2) The hawk is the rightmost: \"(left) ? ? ? ? ? ? hawk (right)\".\n(3) The owl is to the left of the hummingbird: \"(left) ? ? owl ? ? ? ? (right)\".\n(4) The robin is to the left of the quail: \"(left) ? ? ? robin quail ? ? ? (right)\".\n(5) The owl is to the right of the crow: \"(left) ? ? crow owl ? ? ? ? (right)\".\n(6) The robin is the fourth from the left: \"(left) ? ? ? robin ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? ? crow owl hummingbird robin quail ? hawk (right)\".\nAccording to this ordering, the second from the left is the robin.\nThe robin is the second from the left. So the answer is (F).\n\n",
+   "n_tokens": 226,
+   "hit_cap": false
+  },
+  {
+   "question": 118,
+   "gold": "(G)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The robin is the second from the left: \"(left) ? robin ? ? ? ? ? (right)\".\n(2) The raven is the fourth from the left: \"(left) ? ? robin ? ? ? ? (right)\".\n(3) The cardinal is to the left of the raven: \"(left) ? ? robin ? cardinal ? ? ? (right)\".\n(4) The falcon is to the left of the robin: \"(left) ? ? falcon robin ? ? ? ? (right)\".\n(5) The hawk is the second from the right: \"(left) ? ? ? ? ? ? hawk (right)\".\n(6) Combining (1), (2), (3), (4), and (5) we get the following ordering: \"(left) falcon cardinal robin ? ? ? hawk (right)\".\n(7) The crow is to the right of the blue jay: \"(left) ? ? ? ? blue jay ? ? hawk (right)\".\n(8) Combining (6) and (7) we get the following ordering: \"(left) falcon cardinal robin ? ? blue jay ? hawk (right)\".\nAccording to this ordering, the fourth from the left is the robin.\nThe robin is the fourth from the left. So the answer is (C).\n\n",
+   "n_tokens": 278,
+   "hit_cap": false
+  },
+  {
+   "question": 237,
+   "gold": "(A)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "(1) The minivan is older than the tractor: \"(older) ? minivan ? tractor ? (newer)\".\n(2) The hatchback is older than the sedan: \"(older) ? hatchback ? sedan ? (newer)\".\n(3) The truck is the third-newest: \"(newest) ? ? ? ? ? ? (oldest)\".\n(4) The hatchback is the second-newest: \"(newest) ? hatchback ? ? ? ? ? (oldest)\".\n(5) The tractor is older than the limousine: \"(older) ? tractor ? limousine ? (newer)\".\n(6) The motorcyle is newer than the limousine: \"(older) ? ? ? limousine motorcyle (newer)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(newest) motorcyle limousine hatchback sedan tractor minivan (oldest)\".\nAccording to this ordering, the third-oldest vehicle is the tractor.\nThe tractor is the third-oldest. So the answer is (D).\n\n",
+   "n_tokens": 249,
+   "hit_cap": false
+  },
+  {
+   "question": 129,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The loquats are less expensive than the peaches: \"loquats ? peaches ? ? ? ? ? ?\".\n(2) The pears are the third-cheapest: \"loquats ? pears ? ? ? ? ? ?\".\n(3) The oranges are less expensive than the cantaloupes: \"loquats ? oranges ? cantaloupes ? ? ? ? ?\".\n(4) The loquats are more expensive than the watermelons: \"watermelons ? loquats ? ? ? ? ? ?\".\n(5) The peaches are less expensive than the oranges: \"loquats ? peaches ? oranges ? ? ? ? ?\".\n(6) The kiwis are the second-most expensive: \"loquats ? ? kiwis ? ? ? ? ?\".\n(7) Combining all the information, we get the following ordering: \"watermelons loquats peaches oranges pears cantaloupes kiwis\".\nAccording to this ordering, the second-most expensive fruit is the kiwis.\nThe kiwis are the second-most expensive. So the answer is (A).\n\n",
+   "n_tokens": 237,
+   "hit_cap": false
+  },
+  {
+   "question": 115,
+   "gold": "(E)",
+   "answer": null,
+   "correct": false,
+   "text": "(1) The black book is the second from the right: \"(left) ? ? black ? ? ? ? (right)\".\n(2) The red book is to the left of the green book: \"(left) ? ? red green ? ? ? ? (right)\".\n(3) The red book is the second from the left: \"(left) ? red ? ? ? ? ? ? (right)\".\n(4) The gray book is the third from the right: \"(left) ? ? ? gray ? ? ? ? (right)\".\n(5) The yellow book is the third from the left: \"(left) ? ? ? ? yellow ? ? ? (right)\".\n(6) The white book is the fourth from the left: \"(left) ? ? ? ? ? white ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? red ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
+   "n_tokens": 768,
+   "hit_cap": true
+  },
+  {
+   "question": 192,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) Joe finished above Ana: \"(above) ? Joe ? Ana ? (below)\".\n(2) Ana finished second-to-last: \"(above) ? ? Ana ? ? ? (below)\".\n(3) Mya finished fourth: \"(above) ? ? Mya ? ? ? (below)\".\n(4) Dan finished third: \"(above) ? ? ? Dan ? ? ? (below)\".\n(5) Ada finished second: \"(above) ? ? ? ? Ada ? ? ? (below)\".\n(6) Eli finished third-to-last: \"(above) ? ? ? ? ? Eli ? ? ? (below)\".\n(7) Combining all the information, we get the following ordering: \"(above) Joe ? ? Mya Dan Ada ? ? ? (below)\".\nAccording to this ordering, the fourth position is occupied by Mya.\nMya finished fourth. So the answer is (E).\n\n",
+   "n_tokens": 190,
+   "hit_cap": false
+  },
+  {
+   "question": 148,
+   "gold": "(E)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The watermelons are the cheapest: \"cheapest ? watermelons ? ? ? ? ? most expensive\".\n(2) The peaches are more expensive than the mangoes: \"cheapest ? mangoes ? peaches ? ? ? ? most expensive\".\n(3) The cantaloupes are the second-most expensive: \"cheapest ? ? cantaloupes ? ? ? ? most expensive\".\n(4) The oranges are more expensive than the cantaloupes: \"cheapest ? ? cantaloupes oranges ? ? ? ? most expensive\".\n(5) The peaches are less expensive than the plums: \"cheapest ? ? ? ? ? plums most expensive\".\n(6) The kiwis are the third-cheapest: \"cheapest ? kiwis ? ? ? ? ? most expensive\".\n(7) Combining all the information, we get the following ordering: \"cheapest watermelons kiwis mangoes peaches cantaloupes oranges plums most expensive\".\nAccording to this ordering, the most expensive fruit is the plum.\nThe plum is the most expensive. So the answer is (G).\n\n",
+   "n_tokens": 235,
+   "hit_cap": false
+  },
+  {
+   "question": 162,
+   "gold": "(F)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The station wagon is the fourth-newest: \"(oldest) ? ? ? station wagon ? ? ? (newest)\".\n(2) The hatchback is older than the bus: \"(oldest) ? ? hatchback bus ? ? ? (newest)\".\n(3) The hatchback is the second-newest: \"(oldest) ? hatchback ? ? station wagon ? ? ? (newest)\".\n(4) The minivan is newer than the limousine: \"(oldest) ? ? ? station wagon ? limousine minivan (newest)\".\n(5) The convertible is older than the limousine: \"(oldest) ? convertible ? ? station wagon ? limousine minivan (newest)\".\n(6) The tractor is the second-oldest: \"(oldest) tractor ? ? ? station wagon ? ? ? (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) tractor convertible ? hatchback station wagon limousine minivan (newest)\".\nAccording to this ordering, the second-oldest vehicle is the hatchback.\nThe hatchback is the second-oldest. So the answer is (C).\n\n",
+   "n_tokens": 256,
+   "hit_cap": false
+  },
+  {
+   "question": 201,
+   "gold": "(B)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The limousine is the newest: \"(newest) ? limousine ? ? ? ? ? (oldest)\".\n(2) The bus is the third-newest: \"(newest) ? limousine ? bus ? ? ? ? (oldest)\".\n(3) The bus is older than the convertible: \"(newest) ? limousine ? bus ? ? convertible ? ? (oldest)\".\n(4) The sedan is the third-oldest: \"(newest) ? limousine ? bus ? ? ? sedan ? (oldest)\".\n(5) The station wagon is older than the truck: \"(newest) ? limousine ? bus ? ? ? sedan ? truck (oldest)\".\n(6) The hatchback is the oldest: \"(newest) ? limousine ? bus ? ? ? sedan truck hatchback (oldest)\".\n(7) Combining all the information, we get the following ordering: \"(newest) limousine bus convertible sedan truck station wagon hatchback (oldest)\".\nAccording to this ordering, the fourth-newest vehicle is the sedan.\nThe sedan is the fourth-newest. So the answer is (C).\n\n",
+   "n_tokens": 251,
+   "hit_cap": false
+  },
+  {
+   "question": 211,
+   "gold": "(C)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The plums are the cheapest: \"plums ? ? ? ? ? ? ?\".\n(2) The loquats are less expensive than the kiwis: \"plums ? ? loquats kiwis ? ? ?\".\n(3) The loquats are the fourth-most expensive: \"plums ? ? loquats ? ? kiwis ? ?\".\n(4) The peaches are less expensive than the oranges: \"plums ? ? loquats ? peaches oranges ? ?\".\n(5) The peaches are more expensive than the kiwis: \"plums ? ? loquats kiwis peaches ? ? ?\".\n(6) The apples are the second-cheapest: \"plums apples ? ? ? ? ? ?\".\n(7) Combining all the information, we get the following ordering: \"plums apples loquats ? peaches kiwis oranges ? ?\".\nAccording to this ordering, the fourth-most expensive fruit is the peaches.\nThe peaches are the fourth-most expensive. So the answer is (G).\n\n",
+   "n_tokens": 220,
+   "hit_cap": false
+  },
+  {
+   "question": 14,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The owl is the second from the right: \"(left) ? ? owl ? ? ? ? (right)\".\n(2) The cardinal is the fourth from the left: \"(left) ? ? ? cardinal ? ? ? ? (right)\".\n(3) The falcon is to the left of the blue jay: \"(left) ? ? falcon blue jay ? ? ? ? (right)\".\n(4) The quail is to the left of the falcon: \"(left) ? ? quail falcon blue jay ? ? ? ? (right)\".\n(5) The raven is the second from the left: \"(left) raven ? ? ? ? ? ? ? (right)\".\n(6) The robin is to the left of the quail: \"(left) robin quail falcon blue jay ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) robin quail falcon blue jay ? raven owl ? (right)\".\nAccording to this ordering, the second from the left is the raven.\nThe raven is the second from the left. So the answer is (A).\n\n",
+   "n_tokens": 251,
+   "hit_cap": false
+  },
+  {
+   "question": 70,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) The hummingbird is to the left of the falcon: \"(left) ? hummingbird ? falcon ? (right)\".\n(2) The owl is the second from the left: \"(left) ? ? owl ? ? ? ? (right)\".\n(3) The robin is to the left of the hummingbird: \"(left) ? robin ? hummingbird ? falcon ? (right)\".\n(4) The robin is to the right of the owl: \"(left) ? ? owl robin ? ? ? ? (right)\".\n(5) The quail is to the right of the falcon: \"(left) ? ? ? falcon quail ? ? ? (right)\".\n(6) The blue jay is the third from the right: \"(left) ? ? ? ? ? ? blue jay (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) robin owl hummingbird falcon quail ? ? blue jay (right)\".\nAccording to this ordering, the second from the left is the owl.\nThe owl is the second from the left. So the answer is (B).\n\n",
+   "n_tokens": 240,
+   "hit_cap": false
+  },
+  {
+   "question": 177,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The hummingbird is to the left of the falcon: \"(left) ? hummingbird ? falcon ? (right)\".\n(2) The crow is to the right of the cardinal: \"(left) ? ? ? ? ? ? crow (right)\".\n(3) The cardinal is the second from the right: \"(left) ? ? ? ? ? cardinal ? (right)\".\n(4) The quail is the third from the right: \"(left) ? ? ? quail ? ? ? (right)\".\n(5) The falcon is to the left of the robin: \"(left) ? ? ? ? ? robin ? (right)\".\n(6) The owl is the second from the left: \"(left) owl ? ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) owl ? ? quail ? ? cardinal ? falcon robin crow (right)\".\nAccording to this ordering, the second from the right is the cardinal.\nThe cardinal is the second from the right. So the answer is (F).\n\n",
+   "n_tokens": 229,
+   "hit_cap": false
+  },
+  {
+   "question": 173,
+   "gold": "(E)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) Ana finished first: \"(first) Ana ? ? ? ? ? ? (last)\".\n(2) Eli finished third: \"(first) Ana ? Eli ? ? ? ? (last)\".\n(3) Mya finished fourth: \"(first) Ana Eli ? Mya ? ? ? (last)\".\n(4) Amy finished second-to-last: \"(first) Ana Eli ? Mya ? ? Amy (last)\".\n(5) Amy finished below Joe: \"(first) Ana Eli ? Mya ? ? Amy Joe (last)\".\n(6) Combining (1) to (5) we get the following ordering: \"(first) Ana Eli Mya ? ? Amy Joe (last)\".\nAccording to this ordering, the person who finished last (the one at the bottom of this list) is Joe.\nJoe finished last. So the answer is (G).\n\n",
+   "n_tokens": 180,
+   "hit_cap": false
+  },
+  {
+   "question": 96,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) The watermelons are the second-most expensive: \"(cheapest) ? ? watermelons ? ? ? (most expensive)\".\n(2) The loquats are the third-cheapest: \"(cheapest) ? loquats ? ? ? ? ? (most expensive)\".\n(3) The plums are the cheapest: \"(cheapest) ? ? ? ? ? ? (most expensive)\".\n(4) Combining (2) and (3) we get the following ordering: \"(cheapest) plums loquats ? ? ? ? (most expensive)\".\n(5) The loquats are less expensive than the kiwis: \"(cheapest) plums loquats ? ? kiwis ? (most expensive)\".\n(6) The apples are more expensive than the loquats: \"(cheapest) plums loquats apples ? kiwis ? (most expensive)\".\n(7) The apples are less expensive than the cantaloupes: \"(cheapest) plums loquats apples ? cantaloupes kiwis ? (most expensive)\".\n(8) Combining (1), (5), (6), and (7) we get the following ordering: \"(cheapest) plums loquats apples cantaloupes kiwis watermelons (most expensive)\".\nAccording to this ordering, the third-cheapest fruit is the loquats.\nThe loquats are the third-cheapest. So the answer is (G).\n\n",
+   "n_tokens": 308,
+   "hit_cap": false
+  },
+  {
+   "question": 238,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The brown book is the rightmost: \"(left) ? ? ? ? ? ? brown (right)\".\n(2) The black book is to the right of the white book: \"(left) ? ? white ? ? ? ? (right)\".\n(3) The gray book is the third from the left: \"(left) ? ? gray ? ? ? ? (right)\".\n(4) The orange book is to the right of the gray book: \"(left) ? ? gray orange ? ? ? ? (right)\".\n(5) The orange book is to the left of the green book: \"(left) ? ? gray orange green ? ? ? ? (right)\".\n(6) The blue book is the third from the right: \"(left) ? ? ? ? ? blue brown (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? gray orange green white ? ? blue brown (right)\".\nAccording to this ordering, the third from the right is the blue book.\nThe blue book is the third from the right. So the answer is (F).\n\n",
+   "n_tokens": 232,
+   "hit_cap": false
+  },
+  {
+   "question": 183,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) Eli finished below Amy: \"(above) ? Amy ? Eli ? (below)\".\n(2) Ada finished third: \"(above) ? ? Ada ? ? ? ? (below)\".\n(3) Amy finished below Rob: \"(above) ? Rob ? Amy ? ? ? ? (below)\".\n(4) Dan finished last: \"(above) ? ? ? ? ? ? Dan (below)\".\n(5) Rob finished second: \"(above) ? Rob ? ? ? ? ? ? (below)\".\n(6) Ana finished fourth: \"(above) ? ? Ana ? ? ? ? ? (below)\".\n(7) Combining all the information, we get the following ordering: \"(above) ? Rob Ana Ada Amy ? ? Dan (below)\".\nAccording to this ordering, the fourth position is held by Ana.\nAna finished fourth. So the answer is (B).\n\n",
+   "n_tokens": 183,
+   "hit_cap": false
+  },
+  {
+   "question": 194,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) The blue jay is to the left of the falcon: \"(left) ? blue jay ? falcon ? (right)\".\n(2) The blue jay is the second from the right: \"(left) ? ? blue jay falcon ? ? ? ? (right)\".\n(3) The raven is to the left of the robin: \"(left) ? ? ? raven robin ? ? ? ? (right)\".\n(4) The owl is the third from the right: \"(left) ? ? ? ? owl ? ? ? ? (right)\".\n(5) The hummingbird is to the left of the quail: \"(left) ? ? ? ? ? hummingbird quail ? ? ? ? (right)\".\n(6) The raven is the third from the left: \"(left) ? ? raven ? ? ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? ? raven owl hummingbird quail blue jay falcon (right)\".\nAccording to this ordering, the second from the right is the blue jay.\nThe blue jay is the second from the right. So the answer is (G).\n\n",
+   "n_tokens": 258,
+   "hit_cap": false
+  },
+  {
+   "question": 122,
+   "gold": "(C)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) The pears are the third-cheapest: \"(cheapest) ? ? pears ? ? ? (most expensive)\".\n(2) The kiwis are the second-most expensive: \"(cheapest) ? ? ? kiwis ? ? (most expensive)\".\n(3) The pears are more expensive than the plums: \"(cheapest) ? plums pears ? ? ? (most expensive)\".\n(4) The oranges are less expensive than the kiwis: \"(cheapest) ? ? oranges kiwis ? ? (most expensive)\".\n(5) The mangoes are the third-most expensive: \"(cheapest) ? ? ? mangoes ? ? (most expensive)\".\n(6) The peaches are the second-cheapest: \"(cheapest) peaches ? pears ? ? ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"(cheapest) peaches plums pears oranges kiwis mangoes (most expensive)\".\nAccording to this ordering, the third-cheapest fruit is the peaches, the third-most expensive fruit is the mangoes, and the second-most expensive fruit is the kiwis.\nThe answer is (F).\n\n",
+   "n_tokens": 250,
+   "hit_cap": false
+  },
+  {
+   "question": 25,
+   "gold": "(A)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) The falcon is the second from the left: \"(left) ? raven ? falcon ? ? ? ? (right)\".\n(2) The crow is the rightmost: \"(left) ? ? ? ? ? ? crow (right)\".\n(3) The hummingbird is to the right of the blue jay: \"(left) ? ? ? blue jay ? hummingbird ? ? (right)\".\n(4) The hawk is to the right of the hummingbird: \"(left) ? ? ? blue jay ? hummingbird hawk ? ? (right)\".\n(5) The blue jay is to the right of the owl: \"(left) ? ? owl blue jay ? hummingbird hawk ? ? (right)\".\n(6) The raven is to the left of the falcon: \"(left) raven ? falcon ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) raven falcon owl blue jay hummingbird hawk ? crow (right)\".\nAccording to this ordering, the fourth from the left is the owl.\nThe owl is the fourth from the left. So the answer is (B).\n\n",
+   "n_tokens": 252,
+   "hit_cap": false
+  },
+  {
+   "question": 108,
+   "gold": "(C)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) Joe finished first: \"(first) ? Joe ? ? ? ? ? (last)\".\n(2) Mel finished second-to-last: \"(first) ? ? ? ? ? Mel (last)\".\n(3) Rob finished above Eve: \"(first) ? ? ? Rob Eve ? ? (last)\".\n(4) Mel finished above Eli: \"(first) ? ? Mel Eli ? ? ? (last)\".\n(5) Rob finished below Ada: \"(first) ? ? Rob ? Ada ? ? (last)\".\n(6) Eve finished fourth: \"(first) ? ? Eve ? ? ? ? (last)\".\n(7) Combining all the information, we get the following ordering: \"(first) Joe ? ? Eve ? Rob ? Mel ? (last)\".\nAccording to this ordering, the second place is occupied by the person who finished between Joe and Eve, which is Rob.\nRob finished second. So the answer is (F).\n\n",
+   "n_tokens": 196,
+   "hit_cap": false
+  },
+  {
+   "question": 222,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) The motorcyle is older than the tractor: \"(older) ? motorcyle ? tractor ? (newer)\".\n(2) The hatchback is older than the limousine: \"(older) ? hatchback ? limousine ? (newer)\".\n(3) The hatchback is newer than the truck: \"(older) ? truck ? hatchback ? (newer)\".\n(4) The truck is newer than the tractor: \"(older) ? tractor ? truck ? (newer)\".\n(5) The minivan is the second-newest: \"(older) ? ? minivan ? (newer)\".\n(6) The sedan is the third-newest: \"(older) ? ? ? sedan ? (newer)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(older) motorcyle hatchback truck tractor ? ? sedan ? (newer)\".\nAccording to this ordering, the oldest vehicle is the motorcyle.\nThe motorcyle is the oldest. So the answer is (C).\n\n",
+   "n_tokens": 235,
+   "hit_cap": false
+  },
+  {
+   "question": 245,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) Rob finished first: \"(first) ? Rob ? ? ? ? ? (last)\".\n(2) Eve finished last: \"(first) ? ? ? ? ? ? Eve (last)\".\n(3) Dan finished above Ada: \"(first) ? ? ? Dan Ada ? ? (last)\".\n(4) Mel finished above Mya: \"(first) ? ? Mel Mya ? ? ? (last)\".\n(5) Joe finished second-to-last: \"(first) ? ? ? ? Joe Eve (last)\".\n(6) Mya finished third: \"(first) ? Mel Mya ? ? ? ? (last)\".\n(7) Combining (1) to (6) we get the following ordering: \"(first) Rob Mel Mya ? ? ? Eve (last)\".\nAccording to this ordering, the person who finished second-to-last is Joe.\nJoe finished second-to-last. So the answer is (A).\n\n",
+   "n_tokens": 194,
+   "hit_cap": false
+  },
+  {
+   "question": 95,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The watermelons are less expensive than the plums: \"(less) watermelons ? plums ? (more)\".\n(2) The watermelons are more expensive than the oranges: \"(less) ? watermelons oranges ? (more)\".\n(3) The kiwis are less expensive than the oranges: \"(less) kiwis ? oranges ? (more)\".\n(4) The apples are more expensive than the loquats: \"(less) loquats ? apples ? (more)\".\n(5) The plums are less expensive than the mangoes: \"(less) plums ? mangoes ? (more)\".\n(6) The mangoes are the third-most expensive: \"(less) ? ? mangoes ? ? ? (more)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(less) loquats ? kiwis oranges watermelons plums mangoes apples (more)\".\nAccording to this ordering, the most expensive fruit is the apple.\nThe apples are the most expensive. So the answer is (A).\n\n",
+   "n_tokens": 240,
+   "hit_cap": false
+  },
+  {
+   "question": 225,
+   "gold": "(F)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The gray book is to the left of the purple book: \"(left) ? gray ? purple ? (right)\".\n(2) The white book is to the right of the brown book: \"(left) ? brown ? white ? (right)\".\n(3) The black book is the third from the right: \"(left) ? ? ? ? ? black (right)\".\n(4) The purple book is to the left of the white book: \"(left) ? purple ? white ? (right)\".\n(5) The white book is the second from the right: \"(left) ? ? white ? ? black (right)\".\n(6) The gray book is the third from the left: \"(left) ? ? gray ? ? ? (right)\".\n(7) The brown book is to the right of the green book: \"(left) ? ? ? green ? brown ? (right)\".\n(8) Combining (1), (2), (4), (5), (6), and (7) we get the following ordering: \"(left) gray ? brown green ? purple white black (right)\".\nAccording to this ordering, the third from the right is the white book.\nThe white book is the third from the right. So the answer is (C).\n\n",
+   "n_tokens": 265,
+   "hit_cap": false
+  },
+  {
+   "question": 9,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) The purple book is the rightmost: \"(left) ? ? ? ? ? ? purple (right)\".\n(2) The yellow book is the leftmost: \"(left) yellow ? ? ? ? ? ? (right)\".\n(3) The orange book is the second from the right: \"(left) ? ? ? ? ? orange purple (right)\".\n(4) The brown book is to the left of the green book: \"(left) ? brown green ? ? ? ? (right)\".\n(5) The brown book is to the right of the black book: \"(left) ? black brown ? ? ? ? (right)\".\n(6) The white book is the fourth from the left: \"(left) ? ? white ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) yellow black brown green white ? ? purple (right)\".\nAccording to this ordering, the leftmost book is the yellow book.\nThe yellow book is the leftmost. So the answer is (B).\n\n",
+   "n_tokens": 221,
+   "hit_cap": false
+  },
+  {
+   "question": 216,
+   "gold": "(D)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) The falcon is to the left of the crow: \"(left) ? falcon ? crow ? (right)\".\n(2) The quail is to the right of the cardinal: \"(left) ? ? quail ? ? (right)\".\n(3) The hummingbird is to the right of the quail: \"(left) ? ? quail hummingbird ? (right)\".\n(4) The falcon is the second from the right: \"(left) ? ? ? falcon ? ? (right)\".\n(5) The hummingbird is to the left of the hawk: \"(left) ? ? ? ? hummingbird hawk (right)\".\n(6) The owl is the third from the left: \"(left) owl ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) owl ? ? cardinal quail hummingbird falcon hawk (right)\".\nAccording to this ordering, the leftmost bird is the owl.\nThe owl is the leftmost. So the answer is (A).\n\n",
+   "n_tokens": 223,
+   "hit_cap": false
+  },
+  {
+   "question": 213,
+   "gold": "(F)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The pears are the second-cheapest: \"(cheapest) ? ? pears ? ? ? (most expensive)\".\n(2) The peaches are more expensive than the cantaloupes: \"(cheapest) ? cantaloupes peaches ? ? ? (most expensive)\".\n(3) The peaches are less expensive than the mangoes: \"(cheapest) ? cantaloupes peaches mangoes ? ? ? (most expensive)\".\n(4) The cantaloupes are more expensive than the kiwis: \"(cheapest) ? kiwis cantaloupes peaches mangoes ? ? ? (most expensive)\".\n(5) The oranges are the fourth-most expensive: \"(cheapest) ? ? ? oranges ? ? (most expensive)\".\n(6) The watermelons are the second-most expensive: \"(cheapest) ? watermelons ? ? ? oranges ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"(cheapest) kiwis cantaloupes peaches mangoes watermelons oranges (most expensive)\".\nAccording to this ordering, the second-cheapest fruit is the kiwis.\nThe kiwis are the second-cheapest. So the answer is (E).\n\n",
+   "n_tokens": 263,
+   "hit_cap": false
+  },
+  {
+   "question": 136,
+   "gold": "(B)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) Rob finished second: \"(first) ? ? Rob ? ? ? (last)\".\n(2) Rob finished above Eve: \"(first) ? ? Rob Eve ? ? ? (last)\".\n(3) Joe finished above Ada: \"(first) ? Joe Ada ? ? ? ? (last)\".\n(4) Joe finished below Eve: \"(first) ? ? Eve Joe ? ? ? (last)\".\n(5) Ada finished above Ana: \"(first) ? ? ? Ana ? ? ? (last)\".\n(6) Eli finished third-to-last: \"(first) ? ? ? ? Eli ? ? (last)\".\n(7) Combining all the information, we get the following ordering: \"(first) ? Joe Ada ? Eve Rob ? Eli Ana (last)\".\nAccording to this ordering, the person who finished first is Joe.\nJoe finished first. So the answer is (E).\n\n",
+   "n_tokens": 186,
+   "hit_cap": false
+  },
+  {
+   "question": 35,
+   "gold": "(A)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The green book is to the left of the white book: \"(left) ? green ? white ? (right)\".\n(2) The red book is to the left of the purple book: \"(left) ? red ? purple ? (right)\".\n(3) The red book is to the right of the orange book: \"(left) ? orange ? red ? (right)\".\n(4) The gray book is the second from the left: \"(left) ? gray ? ? ? ? ? (right)\".\n(5) The purple book is to the left of the green book: \"(left) ? purple ? green ? white ? ? ? (right)\".\n(6) The blue book is the fourth from the left: \"(left) ? gray ? ? blue ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) gray purple green white blue orange red (right)\".\nAccording to this ordering, the third book from the left is the green book.\nThe green book is the third from the left. So the answer is (C).\n\n",
+   "n_tokens": 229,
+   "hit_cap": false
+  },
+  {
+   "question": 87,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The minivan is the oldest: \"minivan ? ? ? ? ? ? ?\".\n(2) The motorcyle is older than the truck: \"minivan ? ? motorcyle truck ? ? ? ?\".\n(3) The station wagon is older than the hatchback: \"minivan ? station wagon ? hatchback ? ? ? ?\".\n(4) The motorcyle is newer than the hatchback: \"minivan ? station wagon motorcyle hatchback ? ? ? ?\".\n(5) The bus is the second-newest: \"minivan ? station wagon ? motorcyle hatchback bus ? ? ?\".\n(6) The limousine is older than the station wagon: \"minivan ? limousine station wagon ? motorcyle hatchback bus ? ? ?\".\n(7) Combining all the information, we get the following ordering: \"minivan limousine station wagon motorcyle hatchback bus truck ?\".\nAccording to this ordering, the second-newest vehicle is the bus, and the oldest vehicle is the minivan.\nThe minivan is the oldest. So the answer is (D).\n\n",
+   "n_tokens": 236,
+   "hit_cap": false
+  },
+  {
+   "question": 231,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The falcon is to the left of the crow: \"(left) ? falcon ? crow ? (right)\".\n(2) The quail is to the right of the cardinal: \"(left) ? ? quail ? (right)\".\n(3) The hummingbird is to the right of the quail: \"(left) ? ? quail hummingbird ? (right)\".\n(4) The falcon is the second from the right: \"(left) ? ? ? falcon ? (right)\".\n(5) The hummingbird is to the left of the hawk: \"(left) ? ? ? ? hawk (right)\".\n(6) The owl is the third from the left: \"(left) ? ? owl ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) owl ? ? quail hummingbird ? falcon hawk (right)\".\nAccording to this ordering, the second from the left is the quail.\nThe quail is the second from the left. So the answer is (F).\n\n",
+   "n_tokens": 224,
+   "hit_cap": false
+  },
+  {
+   "question": 44,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The motorcyle is older than the minivan: \"(older) ? motorcyle ? minivan ? (newer)\".\n(2) The minivan is older than the tractor: \"(older) ? minivan ? tractor ? (newer)\".\n(3) The tractor is older than the sedan: \"(older) ? tractor ? sedan ? (newer)\".\n(4) The sedan is older than the truck: \"(older) ? sedan ? truck ? (newer)\".\n(5) The bus is newer than the truck: \"(older) ? truck ? bus ? (newer)\".\n(6) The station wagon is the third-newest: \"(older) ? ? ? ? ? ? (newest)\".\n(7) Combining (1) to (6) we get the following ordering: \"(older) motorcyle minivan tractor sedan ? ? bus (newest)\".\nAccording to this ordering, the oldest vehicle is the motorcyle.\nThe motorcyle is the oldest. So the answer is (A).\n\n",
+   "n_tokens": 219,
+   "hit_cap": false
+  },
+  {
+   "question": 89,
+   "gold": "(D)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The truck is the oldest: \"(oldest) ? truck ? ? ? ? ? (newest)\".\n(2) The tractor is older than the minivan: \"(oldest) ? truck tractor ? ? ? ? ? (newest)\".\n(3) The minivan is the third-newest: \"(oldest) ? truck tractor ? ? minivan ? ? (newest)\".\n(4) The limousine is the fourth-newest: \"(oldest) ? truck tractor ? ? minivan limousine ? ? (newest)\".\n(5) The station wagon is newer than the hatchback: \"(oldest) ? truck tractor ? ? minivan limousine ? station wagon hatchback (newest)\".\n(6) The bus is the second-oldest: \"(oldest) ? bus truck tractor ? ? minivan limousine ? station wagon hatchback (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) bus truck tractor minivan limousine station wagon hatchback (newest)\".\nAccording to this ordering, the newest vehicle is the hatchback.\nThe hatchback is the newest. So the answer is (G).\n\n",
+   "n_tokens": 255,
+   "hit_cap": false
+  },
+  {
+   "question": 221,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) Eve finished third: \"(1st) ? ? Eve ? ? ? ? (7th)\".\n(2) Mya finished above Joe: \"(1st) ? Mya ? ? ? ? Joe ? (7th)\".\n(3) Mel finished above Ada: \"(1st) ? Mya ? Mel ? Ada ? ? ? (7th)\".\n(4) Mya finished above Rob: \"(1st) ? Mya ? Mya ? Rob ? ? ? (7th)\".\n(5) Mel finished below Joe: \"(1st) ? Mya ? Mel ? Ada ? Joe ? ? (7th)\".\n(6) Mya finished second: \"(1st) ? Mya Eve ? ? ? ? ? (7th)\".\n(7) Ada finished second-to-last: \"(1st) ? Mya Eve ? ? Ada ? ? ? (7th)\".\n(8) Combining all the information, we get the following ordering: \"(1st) Mya Eve Rob Ada ? ? Joe (7th)\".\nAccording to this ordering, the person who finished second is Mya.\nMya finished second. So the answer is (B).\n\n",
+   "n_tokens": 246,
+   "hit_cap": false
+  },
+  {
+   "question": 12,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) Eve finished above Amy: \"(above) ? Eve ? Amy ? (below)\".\n(2) Dan finished second: \"(above) ? ? Dan ? ? ? ? (below)\".\n(3) Ana finished third-to-last: \"(above) ? ? ? Ana ? ? ? ? (below)\".\n(4) Ada finished below Ana: \"(above) ? ? ? Ana Ada ? ? ? (below)\".\n(5) Mel finished last: \"(above) ? ? ? ? ? ? Mel (below)\".\n(6) Amy finished third: \"(above) ? ? Amy ? ? ? ? (below)\".\n(7) Combining (1)-(6) we get the following ordering: \"(above) Eve ? Dan ? Ana Ada ? Amy ? ? Mel (below)\".\nAccording to this ordering, the person who finished last (the one at the bottom of this list) is Mel.\nMel finished last. So the answer is (D).\n\n",
+   "n_tokens": 198,
+   "hit_cap": false
+  },
+  {
+   "question": 163,
+   "gold": "(E)",
+   "answer": null,
+   "correct": false,
+   "text": "(1) The quail is to the left of the hummingbird: \"(left) ? quail ? hummingbird ? (right)\".\n(2) The raven is to the right of the hummingbird: \"(left) ? quail ? hummingbird raven ? (right)\".\n(3) The cardinal is the second from the left: \"(left) ? quail cardinal ? hummingbird raven ? (right)\".\n(4) The owl is to the left of the cardinal: \"(left) ? quail owl cardinal ? hummingbird raven ? (right)\".\n(5) The raven is the third from the right: \"(left) ? ? ? ? raven ? ? ? (right)\".\n(6) The falcon is the rightmost: \"(left) ? ? ? ? ? ? falcon (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) quail owl cardinal hummingbird ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
+   "n_tokens": 768,
+   "hit_cap": true
+  },
+  {
+   "question": 16,
+   "gold": "(B)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "(1) The watermelons are the second-most expensive: \"(cheapest) ? ? watermelons ? ? ? (most expensive)\".\n(2) The loquats are the third-cheapest: \"(cheapest) ? loquats ? ? ? ? ? (most expensive)\".\n(3) The plums are the cheapest: \"(cheapest) plums ? ? ? ? ? ? (most expensive)\".\n(4) The loquats are less expensive than the kiwis: \"(cheapest) plums loquats ? ? ? ? ? (most expensive)\".\n(5) The apples are more expensive than the loquats: \"(cheapest) plums loquats apples ? ? ? ? (most expensive)\".\n(6) The apples are less expensive than the cantaloupes: \"(cheapest) plums loquats apples ? cantaloupes ? ? (most expensive)\".\n(7) The watermelons are more expensive than the cantaloupes: \"(cheapest) plums loquats apples cantaloupes watermelons ? ? (most expensive)\".\n(8) Combining all the information, we get the following ordering: \"(cheapest) plums loquats apples cantaloupes watermelons kiwis pears (most expensive)\".\nAccording to this ordering, the most expensive fruit is the pears.\nThe pears are the most expensive. So the answer is (D).\n\n",
+   "n_tokens": 303,
+   "hit_cap": false
+  },
+  {
+   "question": 99,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The motorcyle is older than the minivan: \"(older) ? motorcyle ? minivan ? (newer)\".\n(2) The minivan is older than the tractor: \"(older) ? minivan ? tractor ? (newer)\".\n(3) The tractor is older than the sedan: \"(older) ? tractor ? sedan ? (newer)\".\n(4) The sedan is older than the truck: \"(older) ? sedan ? truck ? (newer)\".\n(5) The bus is newer than the truck: \"(older) ? truck ? bus ? (newer)\".\n(6) The station wagon is the third-newest: \"(older) ? ? ? ? ? ? (newest)\".\n(7) Combining (1) to (6) we get the following ordering: \"(older) motorcyle minivan tractor sedan ? ? bus (newest)\".\nAccording to this ordering, the third-oldest vehicle is the tractor.\nThe tractor is the third-oldest. So the answer is (D).\n\n",
+   "n_tokens": 221,
+   "hit_cap": false
+  },
+  {
+   "question": 161,
+   "gold": "(A)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) Eve finished third: \"Eve ? ? ? ? ? ?\".\n(2) Mya finished above Joe: \"Mya ? Joe ? ? ? ? ?\".\n(3) Mel finished above Ada: \"Mya ? Ada ? ? ? ? ?\".\n(4) Mel finished below Joe: \"Mya ? ? Joe ? ? ? ?\".\n(5) Mya finished above Rob: \"Mya ? ? Rob ? ? ? ?\".\n(6) Mya finished second: \"Mya ? ? ? ? ? ?\".\n(7) Ada finished second-to-last: \"Mya ? ? ? Ada ? ? ?\".\n(8) Combining (1)-(7) we get the following ordering: \"Eve Mya ? ? Ada ? ? Joe\".\n(9) Since Mya finished second, the person who finished third is the one after Mya. So, the answer is (B).\n\n",
+   "n_tokens": 190,
+   "hit_cap": false
+  },
+  {
+   "question": 76,
+   "gold": "(A)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The purple book is the leftmost: \"(left) ? purple ? ? ? ? ? (right)\".\n(2) The brown book is to the right of the yellow book: \"(left) ? purple ? yellow ? ? ? ? (right)\".\n(3) The green book is to the left of the orange book: \"(left) ? purple ? ? green orange ? ? (right)\".\n(4) The orange book is to the left of the gray book: \"(left) ? purple ? ? green orange gray ? (right)\".\n(5) The black book is the third from the left: \"(left) ? purple black ? ? green orange gray ? (right)\".\n(6) The green book is the third from the right: \"(left) ? purple ? ? green ? orange gray (right)\".\n(7) Combining (1) to (6) we get the following ordering: \"(left) purple black yellow green orange gray (right)\".\nAccording to this ordering, the fourth book from the left is the orange book.\nThe orange book is the fourth from the left. So the answer is (C).\n\n",
+   "n_tokens": 236,
+   "hit_cap": false
+  },
+  {
+   "question": 55,
+   "gold": "(E)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) The cardinal is the leftmost: \"(left) ? cardinal ? ? ? ? ? (right)\".\n(2) The hummingbird is the fourth from the left: \"(left) ? cardinal ? ? ? hummingbird ? ? (right)\".\n(3) The hummingbird is to the left of the crow: \"(left) ? cardinal ? ? hummingbird crow ? ? (right)\".\n(4) The quail is to the right of the crow: \"(left) ? cardinal ? ? hummingbird crow quail ? (right)\".\n(5) The raven is to the left of the robin: \"(left) ? cardinal raven robin ? ? ? ? (right)\".\n(6) The blue jay is the third from the right: \"(left) ? ? ? ? ? blue jay ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) cardinal raven robin hummingbird crow quail blue jay (right)\".\nAccording to this ordering, the rightmost bird is the blue jay.\nThe blue jay is the rightmost. So the answer is (F).\n\n",
+   "n_tokens": 239,
+   "hit_cap": false
+  },
+  {
+   "question": 91,
+   "gold": "(F)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The raven is to the left of the quail: \"(left) ? raven ? quail ? (right)\".\n(2) The blue jay is the second from the left: \"(left) ? ? blue jay ? ? ? ? ? (right)\".\n(3) The robin is the third from the left: \"(left) ? ? ? robin ? ? ? ? ? (right)\".\n(4) The falcon is to the right of the quail: \"(left) ? ? ? ? quail ? falcon ? ? ? ? (right)\".\n(5) The robin is to the right of the hummingbird: \"(left) ? ? ? ? ? hummingbird robin ? ? ? ? (right)\".\n(6) The cardinal is the third from the right: \"(left) ? ? ? ? ? ? ? cardinal (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) raven blue jay ? robin hummingbird quail falcon cardinal (right)\".\nAccording to this ordering, the leftmost bird is the raven.\nThe raven is the leftmost. So the answer is (G).\n\n",
+   "n_tokens": 248,
+   "hit_cap": false
+  },
+  {
+   "question": 205,
+   "gold": "(D)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The hummingbird is to the left of the falcon: \"(left) ? hummingbird ? falcon ? (right)\".\n(2) The crow is to the right of the cardinal: \"(left) ? ? ? cardinal ? crow (right)\".\n(3) The cardinal is the second from the right: \"(left) ? ? cardinal ? crow (right)\".\n(4) The quail is the third from the right: \"(left) ? ? quail cardinal ? crow (right)\".\n(5) The falcon is to the left of the robin: \"(left) ? ? ? robin ? (right)\".\n(6) The owl is the second from the left: \"(left) owl ? ? ? robin ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) owl hummingbird quail cardinal robin falcon crow (right)\".\nAccording to this ordering, the third from the left is the quail.\nThe quail is the third from the left. So the answer is (C).\n\n",
+   "n_tokens": 221,
+   "hit_cap": false
+  },
+  {
+   "question": 149,
+   "gold": "(F)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The red book is to the right of the white book: \"(left) ? white ? red ? (right)\".\n(2) The gray book is to the left of the orange book: \"(left) ? gray ? orange ? (right)\".\n(3) The gray book is to the right of the blue book: \"(left) ? blue ? gray ? (right)\".\n(4) The red book is the second from the right: \"(left) ? ? ? red ? ? ? (right)\".\n(5) The black book is the fourth from the left: \"(left) ? ? black ? ? ? ? (right)\".\n(6) The orange book is to the left of the white book: \"(left) ? orange ? white ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) blue gray orange white black ? ? red (right)\".\nAccording to this ordering, the third book from the left is the gray book.\nThe gray book is the third from the left. So the answer is (E).\n\n",
+   "n_tokens": 225,
+   "hit_cap": false
+  },
+  {
+   "question": 217,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) The truck is the oldest: \"(oldest) ? truck ? ? ? ? ? (newest)\".\n(2) The tractor is the newest: \"(oldest) ? ? ? ? ? ? (newest) tractor\".\n(3) The sedan is older than the station wagon: \"(oldest) ? sedan ? station wagon ? ? ? ? (newest)\".\n(4) The station wagon is the third-newest: \"(oldest) ? ? sedan station wagon ? ? ? (newest) tractor\".\n(5) The bus is older than the convertible: \"(oldest) ? ? ? bus ? convertible ? ? (newest)\".\n(6) The sedan is newer than the convertible: \"(oldest) ? ? sedan bus ? convertible ? ? (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) truck sedan bus station wagon ? convertible ? (newest) tractor\".\nAccording to this ordering, the oldest vehicle is the truck.\nThe truck is the oldest. So the answer is (B).\n\n",
+   "n_tokens": 224,
+   "hit_cap": false
+  },
+  {
+   "question": 130,
+   "gold": "(C)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) Eve finished third: \"(1st) ? ? Eve ? ? ? (7th)\".\n(2) Mya finished above Joe: \"(1st) ? Mya ? ? ? ? Joe (7th)\".\n(3) Mel finished above Ada: \"(1st) ? Mya ? Mel ? Ada ? ? (7th)\".\n(4) Mya finished above Rob: \"(1st) Mya ? Mya ? Mel ? Ada ? ? (7th)\".\n(5) Mel finished below Joe: \"(1st) Mya ? Mya ? Mel ? Ada ? Joe (7th)\".\n(6) Mya finished second: \"(1st) Mya Eve ? Mel ? Ada ? ? (7th)\".\n(7) Ada finished second-to-last: \"(1st) Mya Eve ? Mel Ada ? ? Joe (7th)\".\n(8) Combining all the information, we get the following ordering: \"(1st) Mya Eve Mel Ada ? ? Joe (7th)\".\nAccording to this ordering, the person who finished last (the one at the bottom of this list) is Joe.\nJoe finished last. So the answer is (G).\n\n",
+   "n_tokens": 250,
+   "hit_cap": false
+  },
+  {
+   "question": 189,
+   "gold": "(B)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "(1) The green book is to the left of the purple book: \"(left) ? green ? purple ? (right)\".\n(2) The white book is to the right of the orange book: \"(left) ? orange ? white ? (right)\".\n(3) The green book is to the right of the brown book: \"(left) ? brown ? green ? (right)\".\n(4) The yellow book is to the right of the white book: \"(left) ? white ? yellow ? (right)\".\n(5) The red book is to the right of the yellow book: \"(left) ? yellow ? red ? (right)\".\n(6) The brown book is to the right of the red book: \"(left) ? red ? brown ? (right)\".\n(7) Combining all the statements, we get the following ordering: \"(left) orange white yellow red brown green purple (right)\".\nAccording to this ordering, the fourth book from the left is the white book.\nThe white book is the fourth from the left. So the answer is (D).\n\n",
+   "n_tokens": 224,
+   "hit_cap": false
+  },
+  {
+   "question": 248,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The blue jay is to the left of the falcon: \"(left) ? blue jay ? falcon ? (right)\".\n(2) The blue jay is the second from the right: \"(left) ? ? blue jay falcon ? (right)\".\n(3) The raven is to the left of the robin: \"(left) ? raven ? robin ? (right)\".\n(4) The owl is the third from the right: \"(left) ? ? ? owl ? ? ? (right)\".\n(5) The hummingbird is to the left of the quail: \"(left) ? hummingbird ? quail ? (right)\".\n(6) The raven is the third from the left: \"(left) ? ? raven ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) hummingbird raven robin owl ? blue jay falcon (right)\".\nAccording to this ordering, the third from the right is the owl.\nThe owl is the third from the right. So the answer is (F).\n\n",
+   "n_tokens": 234,
+   "hit_cap": false
+  },
+  {
+   "question": 206,
+   "gold": "(B)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The apples are less expensive than the cantaloupes: \"cant ? apples ? (more expensive)\".\n(2) The apples are more expensive than the peaches: \"peach ? apples ? (more expensive)\".\n(3) The mangoes are the fourth-most expensive: \"mango ? ? ? ? ? ? (most expensive)\".\n(4) The peaches are more expensive than the plums: \"plum ? peach ? (more expensive)\".\n(5) The pears are the third-most expensive: \"pear ? ? ? ? ? (most expensive)\".\n(6) The loquats are the third-cheapest: \"loquat ? ? ? ? ? (cheapest)\".\n(7) Combining all the information, we can deduce the following ordering: \"loquat ? plum peach ? apple ? pear mango cant (most expensive)\".\nAccording to this ordering, the cheapest fruit is the loquat.\nThe loquats are the cheapest. So the answer is (E).\n\n",
+   "n_tokens": 212,
+   "hit_cap": false
+  },
+  {
+   "question": 241,
+   "gold": "(G)",
+   "answer": null,
+   "correct": false,
+   "text": "(1) The hawk is the second from the right: \"(left) ? ? hawk ? ? ? ? (right)\".\n(2) The robin is to the left of the raven: \"(left) ? robin ? raven ? ? ? ? (right)\".\n(3) The raven is to the left of the crow: \"(left) ? robin raven crow ? ? ? ? (right)\".\n(4) The falcon is to the left of the cardinal: \"(left) ? robin raven crow falcon cardinal ? ? ? (right)\".\n(5) The hummingbird is the second from the left: \"(left) ? ? ? ? ? ? ? (right)\".\n(6) The falcon is the third from the right: \"(left) ? ? ? falcon ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) robin raven crow falcon ? ? ? ? (right)\".\nFrom (1), we know that the hawk is the second from the right. From (6), we know that the falcon is the third from the right. Therefore, the rightmost bird is the one to the right of the falcon. From (3), we know that the crow is to the left of the falcon. Therefore, the crow cannot be the rightmost. From (4), we know that the cardinal is to the right of the falcon. Therefore, the cardinal cannot be the rightmost. From (5), we know that the hummingbird is the second from the left. Therefore, the hummingbird cannot be the rightmost. From (2), we know that the raven is to the right of the robin. Therefore, the raven cannot be the rightmost. From (1), we know that the hawk is the second from the right. Therefore, the hawk cannot be the rightmost. The only option left is (C) The falcon is the rightmost.\n\n",
+   "n_tokens": 410,
+   "hit_cap": false
+  },
+  {
+   "question": 125,
+   "gold": "(G)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) The hummingbird is to the left of the falcon: \"(left) ? hummingbird ? falcon ? (right)\".\n(2) The owl is the second from the left: \"(left) ? ? owl ? ? ? ? (right)\".\n(3) The robin is to the left of the hummingbird: \"(left) ? robin ? hummingbird ? falcon ? (right)\".\n(4) The robin is to the right of the owl: \"(left) ? owl robin ? ? ? ? ? (right)\".\n(5) The quail is to the right of the falcon: \"(left) ? ? ? falcon quail ? ? ? (right)\".\n(6) The blue jay is the third from the right: \"(left) ? ? ? ? ? ? blue jay (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) robin owl hummingbird ? falcon quail hawk blue jay (right)\".\nAccording to this ordering, the rightmost bird is the blue jay.\nThe blue jay is the rightmost. So the answer is (A).\n\n",
+   "n_tokens": 241,
+   "hit_cap": false
+  },
+  {
+   "question": 168,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The watermelons are the cheapest: \"cheapest ? watermelons ? ? ? ? ? (most expensive)\".\n(2) The peaches are more expensive than the mangoes: \"cheapest ? mangoes ? peaches ? ? ? ? (most expensive)\".\n(3) The cantaloupes are the second-most expensive: \"cheapest ? ? cantaloupes ? ? ? ? (most expensive)\".\n(4) The oranges are more expensive than the cantaloupes: \"cheapest ? ? cantaloupes oranges ? ? ? ? (most expensive)\".\n(5) The peaches are less expensive than the plums: \"cheapest ? ? ? ? peaches plums ? (most expensive)\".\n(6) The kiwis are the third-cheapest: \"cheapest ? kiwis ? ? ? ? ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"cheapest watermelons kiwis mangoes peaches cantaloupes oranges plums (most expensive)\".\nAccording to this ordering, the second-most expensive fruit is the cantaloupes.\nThe cantaloupes are the second-most expensive. So the answer is (F).\n\n",
+   "n_tokens": 259,
+   "hit_cap": false
+  },
+  {
+   "question": 72,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The truck is the oldest: \"(oldest) ? truck ? ? ? ? ? (newest)\".\n(2) The tractor is older than the minivan: \"(oldest) ? tractor ? minivan ? ? ? ? (newest)\".\n(3) The minivan is the third-newest: \"(oldest) ? tractor ? ? minivan ? ? ? (newest)\".\n(4) The limousine is the fourth-newest: \"(oldest) ? tractor ? ? minivan ? limousine ? ? (newest)\".\n(5) The station wagon is newer than the hatchback: \"(oldest) ? tractor ? ? minivan ? limousine ? hatchback station wagon (newest)\".\n(6) The bus is the second-oldest: \"(oldest) ? bus ? tractor ? ? minivan ? limousine ? hatchback station wagon (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) bus truck tractor minivan limousine hatchback station wagon (newest)\".\nAccording to this ordering, the oldest vehicle is the truck.\nThe truck is the oldest. So the answer is (F).\n\n",
+   "n_tokens": 255,
+   "hit_cap": false
+  },
+  {
+   "question": 97,
+   "gold": "(E)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) Dan finished third: \"(1st) ? ? Dan ? ? ? (last)\".\n(2) Ana finished above Ada: \"(above) ? Ana ? Ada ? (below)\".\n(3) Amy finished last: \"(1st) ? ? ? ? ? Amy (last)\".\n(4) Dan finished below Rob: \"(1st) ? ? Dan ? Rob ? ? (last)\".\n(5) Eve finished below Ada: \"(above) ? ? Eve Ada ? (below)\".\n(6) Rob finished below Joe: \"(1st) ? ? ? Rob Joe ? ? (last)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(1st) Ana Eve Ada Dan Rob Joe Amy (last)\".\nAccording to this ordering, the second person is Eve.\nEve finished second. So the answer is (B).\n\n",
+   "n_tokens": 196,
+   "hit_cap": false
+  },
+  {
+   "question": 11,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) The yellow book is the rightmost: \"(left) ? ? ? ? ? ? yellow (right)\".\n(2) The blue book is to the left of the orange book: \"(left) ? ? blue orange ? ? ? (right)\".\n(3) The green book is to the right of the white book: \"(left) ? white green ? ? ? ? (right)\".\n(4) The blue book is to the right of the green book: \"(left) ? white green blue ? ? ? (right)\".\n(5) The black book is the fourth from the left: \"(left) ? ? ? black ? ? ? (right)\".\n(6) The brown book is the third from the right: \"(left) ? ? ? ? ? brown yellow (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) white green blue orange black ? brown yellow (right)\".\nAccording to this ordering, the fourth from the left is the black book.\nThe black book is the fourth from the left. So the answer is (C).\n\n",
+   "n_tokens": 228,
+   "hit_cap": false
+  },
+  {
+   "question": 185,
+   "gold": "(A)",
+   "answer": "(F) and (A)",
+   "correct": false,
+   "text": "(1) The pears are the second-cheapest: \"cheapest ? pears ? ? ? ? ? most expensive\".\n(2) The peaches are more expensive than the cantaloupes: \"cheapest ? ? peaches cantaloupes ? ? ? most expensive\".\n(3) The peaches are less expensive than the mangoes: \"cheapest ? ? peaches mangoes ? ? ? most expensive\".\n(4) The cantaloupes are more expensive than the kiwis: \"cheapest ? ? ? cantaloupes kiwis ? ? most expensive\".\n(5) The oranges are the fourth-most expensive: \"cheapest ? ? ? ? oranges ? ? most expensive\".\n(6) The watermelons are the second-most expensive: \"cheapest ? pears ? watermelons ? ? ? most expensive\".\n(7) Combining all the information, we get the following ordering: \"cheapest pears watermelons peaches cantaloupes kiwis oranges mangoes most expensive\".\nAccording to this ordering, the second-cheapest fruit is the pears, and the second-most expensive fruit is the watermelons.\nThe answer is (F) and (A).\n\n",
+   "n_tokens": 248,
+   "hit_cap": false
+  },
+  {
+   "question": 224,
+   "gold": "(D)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) Ana finished first: \"Ana ? ? ? ? ? ? ?\".\n(2) Eli finished third: \"Ana ? ? Eli ? ? ? ?\".\n(3) Mya finished fourth: \"Ana ? ? Eli Mya ? ? ?\".\n(4) Amy finished second-to-last: \"Ana ? ? Eli ? ? ? Amy ?\".\n(5) Amy finished below Joe: \"Ana ? ? Eli ? ? Joe Amy ?\".\n(6) Combining (1) to (5) we get the following ordering: \"Ana Eli Mya ? ? Joe Amy ?\".\n(7) Since Amy finished second-to-last, the person who finished last is the one to the right of Amy. Since Amy finished below Joe, the person who finished last is Joe.\nJoe finished second-to-last. So the answer is (G).\n\n",
+   "n_tokens": 172,
+   "hit_cap": false
+  },
+  {
+   "question": 220,
+   "gold": "(G)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) The hummingbird is the second from the left: \"(left) ? ? hummingbird ? ? ? ? ? (right)\".\n(2) The raven is the fourth from the left: \"(left) ? ? ? raven ? ? ? ? ? (right)\".\n(3) The raven is to the right of the hawk: \"(left) ? ? hawk raven ? ? ? ? ? (right)\".\n(4) The owl is to the right of the crow: \"(left) ? crow owl ? ? ? ? ? ? (right)\".\n(5) The falcon is the rightmost: \"(left) ? ? ? ? ? ? falcon (right)\".\n(6) The hawk is to the right of the hummingbird: \"(left) ? ? hummingbird hawk ? ? ? ? ? (right)\".\n(7) The quail is the second from the right: \"(left) ? ? ? ? quail ? ? ? ? (right)\".\n(8) Combining all the information, we get the following ordering: \"(left) ? crow owl hawk hummingbird raven quail falcon (right)\".\nAccording to this ordering, the second from the left is the crow.\nThe crow is the second from the left. So the answer is (B).\n\n",
+   "n_tokens": 270,
+   "hit_cap": false
+  },
+  {
+   "question": 32,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) Ada finished above Mel: \"(above) ? Ada ? Mel ? (below)\".\n(2) Dan finished above Ada: \"(above) ? Dan ? Ada ? (below)\".\n(3) Amy finished last: \"(above) ? ? ? ? ? ? Amy (below)\".\n(4) Ana finished third-to-last: \"(above) ? ? Ana ? ? ? Amy (below)\".\n(5) Dan finished below Eli: \"(above) ? Eli ? Dan ? ? ? Amy (below)\".\n(6) Eve finished third: \"(above) ? ? Eve ? Ana ? ? Amy (below)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(above) Dan Ada Mel ? Eve Ana Amy (below)\".\nAccording to this ordering, the person who finished last (the one at the bottom of this list) is Amy.\nAmy finished last. So the answer is (C).\n\n",
+   "n_tokens": 207,
+   "hit_cap": false
+  },
+  {
+   "question": 78,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The hummingbird is to the left of the falcon: \"(left) ? hummingbird ? falcon ? (right)\".\n(2) The owl is the second from the left: \"(left) ? ? owl ? ? ? ? (right)\".\n(3) The robin is to the left of the hummingbird: \"(left) ? robin ? hummingbird ? falcon ? (right)\".\n(4) The quail is to the right of the falcon: \"(left) ? robin ? hummingbird falcon quail ? ? ? (right)\".\n(5) The robin is to the right of the owl: \"(left) ? robin owl ? ? ? ? ? (right)\".\n(6) The blue jay is the third from the right: \"(left) ? ? ? ? ? blue jay (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) robin owl hummingbird falcon quail ? ? blue jay (right)\".\nAccording to this ordering, the third from the right is the blue jay.\nThe blue jay is the third from the right. So the answer is (A).\n\n",
+   "n_tokens": 245,
+   "hit_cap": false
+  },
+  {
+   "question": 131,
+   "gold": "(G)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) Rob finished second: \"(first) ? ? Rob ? ? ? (last)\".\n(2) Rob finished above Eve: \"(first) ? ? Rob Eve ? ? ? (last)\".\n(3) Joe finished above Ada: \"(first) ? ? ? Ada ? ? ? (last)\".\n(4) Joe finished below Eve: \"(first) ? ? Rob Eve Joe ? ? ? (last)\".\n(5) Ada finished above Ana: \"(first) ? ? ? Ada Ana ? ? ? (last)\".\n(6) Eli finished third-to-last: \"(first) ? ? ? ? Eli ? ? ? (last)\".\n(7) Combining all the information, we get the following ordering: \"(first) ? ? Rob Eve Joe Ada Ana Eli (last)\".\nAccording to this ordering, the person who finished last (the one at the bottom of this list) is Eli.\nEli finished last. So the answer is (C).\n\n",
+   "n_tokens": 199,
+   "hit_cap": false
+  },
+  {
+   "question": 195,
+   "gold": "(C)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) The plums are the cheapest: \"cheapest ? plums ? ? ? ? ? most expensive\".\n(2) The watermelons are the third-most expensive: \"cheapest ? ? ? ? ? ? most expensive\".\n(3) The apples are more expensive than the oranges: \"cheapest ? ? oranges ? ? ? most expensive\".\n(4) The kiwis are the most expensive: \"cheapest ? ? ? ? ? kiwis most expensive\".\n(5) The apples are less expensive than the peaches: \"cheapest ? ? ? ? peaches ? most expensive\".\n(6) The loquats are the third-cheapest: \"cheapest ? loquats ? ? ? ? most expensive\".\n(7) Combining all the information, we get the following ordering: \"cheapest plums loquats oranges ? ? apples peaches most expensive\".\nAccording to this ordering, the second-cheapest fruit is the loquats.\nThe loquats are the second-cheapest. So the answer is (A).\n\n",
+   "n_tokens": 215,
+   "hit_cap": false
+  },
+  {
+   "question": 144,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) Ada finished above Mya: \"(above) ? Ada ? Mya ? (below)\".\n(2) Eli finished below Joe: \"(above) ? Joe ? Eli ? (below)\".\n(3) Eli finished above Eve: \"(above) ? Eli ? Eve ? (below)\".\n(4) Ada finished second-to-last: \"(above) ? ? Ada ? ? ? (below)\".\n(5) Mel finished third: \"(above) ? ? Mel ? ? ? (below)\".\n(6) Rob finished fourth: \"(above) ? ? ? Rob ? ? ? (below)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(above) Ada ? Mel ? Rob ? Joe ? Eli ? Eve ? Mya (below)\".\nAccording to this ordering, the person who finished last (the one at the bottom of this list) is Mya.\nMya finished last. So the answer is (E).\n\n",
+   "n_tokens": 212,
+   "hit_cap": false
+  },
+  {
+   "question": 200,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) The truck is the oldest: \"(oldest) ? truck ? ? ? ? ? (newest)\".\n(2) The tractor is the newest: \"(oldest) ? ? ? ? ? ? (newest) tractor\".\n(3) The sedan is older than the station wagon: \"(oldest) ? truck ? sedan station wagon ? ? ? (newest)\".\n(4) The station wagon is the third-newest: \"(oldest) ? truck ? sedan ? station wagon ? ? ? (newest)\".\n(5) The bus is older than the convertible: \"(oldest) ? truck ? sedan ? ? bus convertible ? (newest)\".\n(6) The sedan is newer than the convertible: \"(oldest) ? truck ? sedan ? ? bus ? convertible (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) truck sedan ? station wagon bus ? convertible (newest) tractor\".\nAccording to this ordering, the newest vehicle is the tractor.\nThe tractor is the newest. So the answer is (E).\n\n",
+   "n_tokens": 227,
+   "hit_cap": false
+  },
+  {
+   "question": 85,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) The plums are the cheapest: \"(cheapest) ? plums ? ? ? ? ? (most expensive)\".\n(2) The watermelons are the third-most expensive: \"(cheapest) ? ? ? watermelons ? ? (most expensive)\".\n(3) The apples are more expensive than the oranges: \"(cheapest) ? ? oranges ? ? ? (most expensive)\".\n(4) The kiwis are the most expensive: \"(cheapest) ? ? ? ? ? kiwis (most expensive)\".\n(5) The apples are less expensive than the peaches: \"(cheapest) ? ? ? ? peaches kiwis (most expensive)\".\n(6) The loquats are the third-cheapest: \"(cheapest) loquats ? ? ? ? ? (most expensive)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(cheapest) loquats plums oranges watermelons apples peaches kiwis (most expensive)\".\nAccording to this ordering, the second-most expensive fruit is the peaches.\nThe peaches are the second-most expensive. So the answer is (G).\n\n",
+   "n_tokens": 255,
+   "hit_cap": false
+  },
+  {
+   "question": 100,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The minivan is newer than the limousine: \"(older) ? limousine ? minivan ? (newer)\".\n(2) The tractor is the second-newest: \"(older) ? limousine ? tractor ? minivan ? (newer)\".\n(3) The truck is older than the sedan: \"(older) ? truck ? sedan ? (newer)\".\n(4) The minivan is older than the truck: \"(older) ? minivan ? truck ? (newer)\".\n(5) The hatchback is newer than the tractor: \"(older) ? tractor ? hatchback ? (newer)\".\n(6) The motorcyle is the fourth-newest: \"(older) ? limousine ? tractor ? motorcyle ? hatchback ? minivan ? (newer)\".\n(7) Combining all the statements, we get the following ordering: \"(older) limousine tractor motorcyle hatchback minivan truck sedan (newer)\".\nAccording to this ordering, the oldest vehicle is the limousine.\nThe limousine is the oldest. So the answer is (A).\n\n",
+   "n_tokens": 238,
+   "hit_cap": false
+  },
+  {
+   "question": 47,
+   "gold": "(B)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) The brown book is the rightmost: \"(left) ? ? ? ? ? ? brown (right)\".\n(2) The black book is to the right of the white book: \"(left) ? ? white ? ? ? ? (right)\".\n(3) The gray book is the third from the left: \"(left) ? ? gray ? ? ? ? (right)\".\n(4) The orange book is to the right of the gray book: \"(left) ? ? gray orange ? ? ? ? (right)\".\n(5) The orange book is to the left of the green book: \"(left) ? ? gray orange green ? ? ? (right)\".\n(6) The blue book is the third from the right: \"(left) ? ? ? ? ? blue brown (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? gray orange green white black ? blue brown (right)\".\nAccording to this ordering, the second from the right is the blue book.\nThe blue book is the second from the right. So the answer is (F).\n\n",
+   "n_tokens": 231,
+   "hit_cap": false
+  },
+  {
+   "question": 197,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) The hatchback is newer than the truck: \"(older) ? truck ? hatchback ? (newer)\".\n(2) The sedan is the third-newest: \"(older) ? ? sedan ? ? ? (newest)\".\n(3) The station wagon is the newest: \"(older) ? ? ? ? ? station wagon (newest)\".\n(4) The motorcyle is older than the truck: \"(older) ? motorcyle truck ? ? ? ? (newer)\".\n(5) The minivan is newer than the sedan: \"(older) ? ? sedan minivan ? ? ? (newer)\".\n(6) The tractor is the third-oldest: \"(oldest) ? ? ? ? ? ? (older)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) tractor ? ? motorcyle truck ? sedan minivan hatchback station wagon (newest)\".\nAccording to this ordering, the newest vehicle is the station wagon.\nThe station wagon is the newest. So the answer is (E).\n\n",
+   "n_tokens": 226,
+   "hit_cap": false
+  },
+  {
+   "question": 196,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The quail is to the left of the hummingbird: \"(left) ? quail ? hummingbird ? (right)\".\n(2) The raven is to the right of the hummingbird: \"(left) ? quail ? hummingbird raven ? (right)\".\n(3) The cardinal is the second from the left: \"(left) ? quail cardinal ? hummingbird raven ? (right)\".\n(4) The owl is to the left of the cardinal: \"(left) ? quail owl cardinal ? hummingbird raven ? (right)\".\n(5) The raven is the third from the right: \"(left) ? ? ? ? raven ? ? ? (right)\".\n(6) The falcon is the rightmost: \"(left) ? ? ? ? ? ? falcon (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) quail owl cardinal hummingbird ? ? ? falcon (right)\".\nAccording to this ordering, the rightmost bird is the falcon.\nThe falcon is the rightmost. So the answer is (D).\n\n",
+   "n_tokens": 237,
+   "hit_cap": false
+  },
+  {
+   "question": 128,
+   "gold": "(B)",
+   "answer": null,
+   "correct": false,
+   "text": "(1) The station wagon is the oldest: \"station wagon ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
+   "n_tokens": 768,
+   "hit_cap": true
+  },
+  {
+   "question": 109,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The motorcyle is older than the tractor: \"(older) ? motorcyle ? tractor ? (newer)\".\n(2) The hatchback is older than the limousine: \"(older) ? hatchback ? limousine ? (newer)\".\n(3) The hatchback is newer than the truck: \"(older) ? truck ? hatchback ? (newer)\".\n(4) The truck is newer than the tractor: \"(older) ? tractor ? truck ? (newer)\".\n(5) The minivan is the second-newest: \"(older) ? ? minivan ? (newer)\".\n(6) The sedan is the third-newest: \"(older) ? ? ? sedan ? (newer)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(older) motorcyle hatchback truck tractor ? minivan sedan (newer)\".\nAccording to this ordering, the third-newest vehicle is the sedan.\nThe sedan is the third-newest. So the answer is (A).\n\n",
+   "n_tokens": 235,
+   "hit_cap": false
+  },
+  {
+   "question": 209,
+   "gold": "(G)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "(1) Joe finished first: \"(first) ? Joe ? ? ? ? ? (last)\".\n(2) Mel finished second-to-last: \"(first) ? ? ? ? ? Mel (last)\".\n(3) Rob finished above Eve: \"(first) ? ? ? Rob Eve ? ? (last)\".\n(4) Mel finished above Eli: \"(first) ? ? Mel Eli ? ? ? (last)\".\n(5) Rob finished below Ada: \"(first) ? ? ? Rob ? Ada ? (last)\".\n(6) Eve finished fourth: \"(first) ? ? Eve ? ? ? ? (last)\".\n(7) Combining all the information, we get the following ordering: \"(first) Joe ? ? Eve ? Rob ? Mel ? (last)\".\nAccording to this ordering, the third-to-last person is Mel.\nMel finished third-to-last. So the answer is (D).\n\n",
+   "n_tokens": 187,
+   "hit_cap": false
+  },
+  {
+   "question": 193,
+   "gold": "(C)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The station wagon is the fourth-newest: \"(newest) ? ? ? station wagon ? ? ? (oldest)\".\n(2) The motorcyle is newer than the truck: \"(newest) ? ? motorcyle truck ? ? ? (oldest)\".\n(3) The station wagon is older than the hatchback: \"(newest) ? ? ? station wagon hatchback ? ? ? (oldest)\".\n(4) The minivan is newer than the hatchback: \"(newest) ? ? minivan hatchback ? ? ? (oldest)\".\n(5) The bus is newer than the minivan: \"(newest) ? bus minivan ? ? ? ? (oldest)\".\n(6) The truck is newer than the limousine: \"(newest) ? ? ? ? truck limousine (oldest)\".\n(7) Combining all the statements, we get the following ordering: \"(newest) bus minivan hatchback motorcyle station wagon truck limousine (oldest)\".\nAccording to this ordering, the third-newest vehicle is the minivan.\nThe minivan is the third-newest. So the answer is (E).\n\n",
+   "n_tokens": 251,
+   "hit_cap": false
+  },
+  {
+   "question": 24,
+   "gold": "(D)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) The raven is to the left of the quail: \"(left) ? raven ? quail ? (right)\".\n(2) The blue jay is the second from the left: \"(left) ? ? blue jay ? ? ? ? ? (right)\".\n(3) The robin is the third from the left: \"(left) ? ? ? robin ? ? ? ? ? (right)\".\n(4) The falcon is to the right of the quail: \"(left) ? ? ? ? falcon ? ? ? ? (right)\".\n(5) The robin is to the right of the hummingbird: \"(left) ? ? ? ? ? robin ? hummingbird ? ? ? (right)\".\n(6) The cardinal is the third from the right: \"(left) ? ? ? ? ? ? ? cardinal (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) raven ? blue jay ? ? robin ? hummingbird ? ? ? cardinal (right)\".\nAccording to this ordering, the rightmost bird is the cardinal.\nThe cardinal is the rightmost. So the answer is (A).\n\n",
+   "n_tokens": 245,
+   "hit_cap": false
+  },
+  {
+   "question": 84,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) Ana finished last: \"(last) ? Ana ? ? ? ? ? (first)\".\n(2) Mya finished above Rob: \"(above) ? Mya ? Rob ? ? ? ? (below)\".\n(3) Dan finished above Mya: \"(above) ? Dan ? Mya ? Rob ? ? ? ? (below)\".\n(4) Rob finished fourth: \"(above) ? ? Rob ? ? ? ? ? (below)\".\n(5) Eli finished second: \"(above) ? Eli ? ? ? ? ? ? (below)\".\n(6) Mel finished above Ada: \"(above) ? Mel ? Ada ? ? ? ? ? (below)\".\n(7) Combining all the information, we get the following ordering: \"(last) Ana Mya Dan Rob Eli Mel Ada (first)\".\nAccording to this ordering, the person who finished fourth is Rob.\nRob finished fourth. So the answer is (B).\n\n",
+   "n_tokens": 195,
+   "hit_cap": false
+  },
+  {
+   "question": 138,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) The falcon is the second from the left: \"(left) ? raven falcon ? ? ? ? ? (right)\".\n(2) The crow is the rightmost: \"(left) ? ? ? ? ? ? crow (right)\".\n(3) The hummingbird is to the right of the blue jay: \"(left) ? ? ? blue jay hummingbird ? ? ? (right)\".\n(4) The hawk is to the right of the hummingbird: \"(left) ? ? ? blue jay hummingbird hawk ? ? ? (right)\".\n(5) The blue jay is to the right of the owl: \"(left) ? owl blue jay hummingbird hawk ? ? ? (right)\".\n(6) The raven is to the left of the falcon: \"(left) raven ? falcon ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) raven owl blue jay hummingbird hawk falcon ? ? ? (right)\".\nAccording to this ordering, the third from the right is the hummingbird.\nThe answer is (G).\n\n",
+   "n_tokens": 243,
+   "hit_cap": false
+  },
+  {
+   "question": 153,
+   "gold": "(F)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "(1) Ada finished above Mel: \"(above) ? Ada ? Mel ? (below)\".\n(2) Dan finished above Ada: \"(above) ? Dan ? Ada ? (below)\".\n(3) Amy finished last: \"(above) ? ? ? ? ? ? Amy (below)\".\n(4) Ana finished third-to-last: \"(above) ? ? Ana ? ? ? Amy (below)\".\n(5) Dan finished below Eli: \"(above) ? Eli ? Dan ? ? ? Amy (below)\".\n(6) Eve finished third: \"(above) ? ? Eve ? Ana ? ? Amy (below)\".\n(7) Combining all the information, we get the following ordering: \"(above) ? ? Eve Ana Dan Eli ? ? Amy (below)\".\nAccording to this ordering, the person who finished second-to-last is Ana.\nAna finished second-to-last. So the answer is (D).\n\n",
+   "n_tokens": 188,
+   "hit_cap": false
+  },
+  {
+   "question": 18,
+   "gold": "(G)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) The station wagon is the fourth-newest: \"(oldest) ? ? ? station wagon ? ? ? (newest)\".\n(2) The minivan is the third-newest: \"(oldest) ? ? minivan station wagon ? ? ? (newest)\".\n(3) The tractor is the second-oldest: \"(oldest) tractor ? ? minivan station wagon ? ? ? (newest)\".\n(4) The convertible is older than the station wagon: \"(oldest) ? convertible ? ? minivan station wagon ? ? ? (newest)\".\n(5) The truck is newer than the bus: \"(oldest) ? ? ? ? bus truck ? ? ? (newest)\".\n(6) The hatchback is older than the convertible: \"(oldest) ? hatchback convertible ? ? minivan station wagon ? ? ? (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) tractor hatchback convertible ? minivan station wagon bus truck (newest)\".\nAccording to this ordering, the third-oldest vehicle is the hatchback.\nThe hatchback is the third-oldest. So the answer is (B).\n\n",
+   "n_tokens": 253,
+   "hit_cap": false
+  },
+  {
+   "question": 170,
+   "gold": "(A)",
+   "answer": "(A)",
+   "correct": true,
+   "text": "(1) The robin is the second from the left: \"(left) ? robin ? ? ? ? ? (right)\".\n(2) The raven is the fourth from the left: \"(left) ? ? robin ? raven ? ? ? (right)\".\n(3) The cardinal is to the left of the raven: \"(left) ? ? robin cardinal raven ? ? ? (right)\".\n(4) The falcon is to the left of the robin: \"(left) ? falcon robin cardinal raven ? ? ? (right)\".\n(5) The hawk is the second from the right: \"(left) ? ? ? ? ? ? hawk (right)\".\n(6) Combining (1), (2), (3), (4), and (5) we get the following ordering: \"(left) falcon robin cardinal raven ? ? ? hawk (right)\".\nAccording to this ordering, the third from the left is the cardinal.\nThe cardinal is the third from the left. So the answer is (A).\n\n",
+   "n_tokens": 216,
+   "hit_cap": false
+  },
+  {
+   "question": 243,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) The hummingbird is to the left of the owl: \"(left) ? hummingbird ? owl ? (right)\".\n(2) The robin is the rightmost: \"(left) ? ? ? ? ? ? robin (right)\".\n(3) The blue jay is to the left of the hawk: \"(left) ? ? blue jay ? hawk ? ? ? (right)\".\n(4) The blue jay is the third from the left: \"(left) ? ? blue jay ? ? ? ? ? (right)\".\n(5) The falcon is the fourth from the left: \"(left) ? ? blue jay ? falcon ? ? ? ? (right)\".\n(6) The cardinal is the second from the right: \"(left) ? ? ? ? ? cardinal ? robin (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? ? blue jay falcon ? ? cardinal ? robin (right)\".\nFrom this ordering, we can deduce that the fourth from the left is the falcon.\nThe falcon is the fourth from the left. So the answer is (C).\n\n",
+   "n_tokens": 243,
+   "hit_cap": false
+  },
+  {
+   "question": 60,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) Ada finished above Rob: \"(above) ? Ada ? Rob ? (below)\".\n(2) Eve finished below Rob: \"(above) ? Rob ? Eve ? (below)\".\n(3) Mel finished above Eli: \"(above) ? Mel ? Eli ? (below)\".\n(4) Ada finished below Dan: \"(above) ? Dan ? Ada ? (below)\".\n(5) Ana finished third: \" ? ? Ana ? ? ? ?\".\n(6) Eli finished second: \" ? ? Eli ? Ana ? ? ?\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"Eve Rob Ana Eli Ada Dan Mel\".\nAccording to this ordering, the person who finished third-to-last is Ada.\nAda finished third-to-last. So the answer is (G).\n\n",
+   "n_tokens": 181,
+   "hit_cap": false
+  },
+  {
+   "question": 228,
+   "gold": "(E)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The minivan is newer than the limousine: \"(older) ? limousine ? minivan ? (newer)\".\n(2) The tractor is the second-newest: \"(older) ? limousine ? tractor ? minivan ? (newer)\".\n(3) The truck is older than the sedan: \"(older) ? truck ? sedan ? (newer)\".\n(4) The minivan is older than the truck: \"(older) ? minivan ? truck ? (newer)\".\n(5) The hatchback is newer than the tractor: \"(older) ? tractor ? hatchback ? (newer)\".\n(6) The motorcyle is the fourth-newest: \"(older) ? limousine ? tractor ? motorcyle ? hatchback ? minivan ? (newer)\".\n(7) Combining all the statements, we get the following ordering: \"(older) limousine tractor motorcyle hatchback minivan truck sedan (newer)\".\nAccording to this ordering, the second-oldest vehicle is the tractor.\nThe tractor is the second-oldest. So the answer is (C).\n\n",
+   "n_tokens": 240,
+   "hit_cap": false
+  },
+  {
+   "question": 31,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) Ada finished below Amy: \"(above) ? Amy ? Ada ? (below)\".\n(2) Joe finished below Dan: \"(above) ? Dan ? Joe ? (below)\".\n(3) Dan finished below Ada: \"(above) ? Ada ? Dan ? (below)\".\n(4) Combining (1), (2), and (3) we get the following ordering: \"(above) Amy Ada Dan Joe ? ? ? (below)\".\n(5) Mel finished third-to-last: \"Amy Ada Dan ? Mel ? ? ? (below)\".\n(6) Amy finished third: \"Amy Ada Dan Amy ? ? ? (below)\".\n(7) Rob finished below Mya: \"(above) ? Mya ? Rob ? (below)\".\n(8) Combining (4), (5), (6), and (7) we get the following ordering: \"Amy Ada Dan Amy Mel Mya Rob (below)\".\nAccording to this ordering, the person who finished third is Amy.\nAmy finished third. So the answer is (D).\n\n",
+   "n_tokens": 219,
+   "hit_cap": false
+  },
+  {
+   "question": 13,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The cardinal is the leftmost: \"(left) ? cardinal ? ? ? ? ? (right)\".\n(2) The hummingbird is the fourth from the left: \"(left) ? cardinal ? ? hummingbird ? ? ? (right)\".\n(3) The hummingbird is to the left of the crow: \"(left) ? cardinal ? ? hummingbird crow ? ? ? (right)\".\n(4) The quail is to the right of the crow: \"(left) ? cardinal ? ? hummingbird crow quail ? ? ? (right)\".\n(5) The raven is to the left of the robin: \"(left) ? cardinal raven robin ? ? ? ? ? (right)\".\n(6) The blue jay is the third from the right: \"(left) ? ? ? ? ? blue jay ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) cardinal raven robin hummingbird crow quail blue jay (right)\".\nAccording to this ordering, the third from the right is the blue jay.\nThe blue jay is the third from the right. So the answer is (F).\n\n",
+   "n_tokens": 247,
+   "hit_cap": false
+  },
+  {
+   "question": 81,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The gray book is to the left of the purple book: \"(left) ? gray ? purple ? (right)\".\n(2) The white book is to the right of the brown book: \"(left) ? brown ? white ? (right)\".\n(3) The black book is the third from the right: \"(left) ? ? ? ? ? black (right)\".\n(4) The purple book is to the left of the white book: \"(left) ? purple ? white ? (right)\".\n(5) The white book is the second from the right: \"(left) ? ? white ? black (right)\".\n(6) The gray book is the third from the left: \"(left) ? ? gray ? ? ? (right)\".\n(7) The brown book is to the right of the green book: \"(left) ? ? ? green ? brown ? (right)\".\n(8) Combining all the information, we get the following ordering: \"(left) ? gray ? ? green ? brown ? white ? black (right)\".\nFrom (6), we know that the gray book is the third from the left. From (3), we know that the black book is the third from the right. From (5), we know that the white book is the second from the right. From (2), we know that the brown book is to the right of the white book. From (7), we know that the green book is to the right of the brown book. From (1), we know that the purple book is to the right of the gray book. From (4), we know that the purple book is to the left of the white book. Combining all this information, we can deduce the order of the books: \"(left) gray purple white brown green ? black (right)\".\nAccording to this ordering, the third from the left is the gray book.\nThe gray book is the third from the left. So the answer is (D).\n\n",
+   "n_tokens": 409,
+   "hit_cap": false
+  },
+  {
+   "question": 120,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The hummingbird is to the left of the crow: \"(left) ? hummingbird ? crow ? (right)\".\n(2) The cardinal is to the right of the quail: \"(left) ? ? quail cardinal ? (right)\".\n(3) The blue jay is the fourth from the left: \"(left) ? ? ? blue jay ? ? ? (right)\".\n(4) The robin is the second from the left: \"(left) ? robin ? ? ? ? ? (right)\".\n(5) The quail is to the right of the crow: \"(left) ? ? crow quail ? ? ? (right)\".\n(6) The raven is to the left of the robin: \"(left) ? raven robin ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) raven robin hummingbird blue jay ? quail cardinal (right)\".\nAccording to this ordering, the fourth from the left is the blue jay.\nThe blue jay is the fourth from the left. So the answer is (D).\n\n",
+   "n_tokens": 237,
+   "hit_cap": false
+  },
+  {
+   "question": 77,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) The purple book is the rightmost: \"(left) ? ? ? ? ? ? purple (right)\".\n(2) The yellow book is the leftmost: \"(left) yellow ? ? ? ? ? ? (right)\".\n(3) The orange book is the second from the right: \"(left) ? ? ? ? ? orange purple (right)\".\n(4) The brown book is to the left of the green book: \"(left) ? brown green ? ? ? ? (right)\".\n(5) The brown book is to the right of the black book: \"(left) ? black brown ? ? ? ? (right)\".\n(6) The white book is the fourth from the left: \"(left) yellow ? ? white ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) yellow black brown green ? ? orange purple (right)\".\nAccording to this ordering, the rightmost book is the purple book.\nThe purple book is the rightmost. So the answer is (G).\n\n",
+   "n_tokens": 222,
+   "hit_cap": false
+  },
+  {
+   "question": 226,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) Rob finished first: \"(first) ? Rob ? ? ? ? ? (last)\".\n(2) Eve finished last: \"(first) ? ? ? ? ? ? Eve (last)\".\n(3) Dan finished above Ada: \"(first) ? ? ? Dan Ada ? ? (last)\".\n(4) Mel finished above Mya: \"(first) ? ? Mel Mya ? ? ? (last)\".\n(5) Joe finished second-to-last: \"(first) ? ? ? ? Joe ? Eve (last)\".\n(6) Mya finished third: \"(first) ? ? Mel Mya ? ? ? (last)\".\n(7) Combining (1) to (6) we get the following ordering: \"(first) Rob ? Mel Mya ? Joe Ada ? Eve (last)\".\nAccording to this ordering, the second place is held by Mel.\nMel finished second. So the answer is (B).\n\n",
+   "n_tokens": 193,
+   "hit_cap": false
+  },
+  {
+   "question": 3,
+   "gold": "(A)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The hummingbird is to the left of the falcon: \"(left) ? hummingbird ? falcon ? (right)\".\n(2) The crow is to the right of the cardinal: \"(left) ? ? ? cardinal ? crow (right)\".\n(3) The cardinal is the second from the right: \"(left) ? ? ? cardinal crow (right)\".\n(4) The quail is the third from the right: \"(left) ? ? quail cardinal crow (right)\".\n(5) The falcon is to the left of the robin: \"(left) ? ? ? robin ? (right)\".\n(6) The owl is the second from the left: \"(left) owl ? ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) owl ? ? quail cardinal crow robin ? (right)\".\nFrom this ordering, we can deduce that the fourth from the left is the quail.\nThe quail is the fourth from the left. So the answer is (C).\n\n",
+   "n_tokens": 224,
+   "hit_cap": false
+  },
+  {
+   "question": 119,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) The station wagon is the fourth-newest: \"(newest) ? ? ? station wagon ? ? ? (oldest)\".\n(2) The hatchback is the second-newest: \"(newest) ? hatchback ? ? station wagon ? ? ? (oldest)\".\n(3) The hatchback is older than the bus: \"(newest) ? hatchback ? bus ? station wagon ? ? ? (oldest)\".\n(4) The minivan is newer than the limousine: \"(newest) ? ? ? station wagon ? minivan limousine ? ? (oldest)\".\n(5) The convertible is older than the limousine: \"(newest) ? ? ? station wagon ? ? limousine convertible ? ? (oldest)\".\n(6) The tractor is the second-oldest: \"(newest) ? ? tractor ? station wagon ? ? ? (oldest)\".\n(7) Combining all the information, we get the following ordering: \"(newest) ? hatchback minivan station wagon tractor limousine convertible bus (oldest)\".\nAccording to this ordering, the fourth-newest vehicle is the station wagon.\nThe station wagon is the fourth-newest. So the answer is (E).\n\n",
+   "n_tokens": 261,
+   "hit_cap": false
+  },
+  {
+   "question": 83,
+   "gold": "(A)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The truck is the oldest: \"(oldest) ? truck ? ? ? ? ? (newest)\".\n(2) The tractor is the newest: \"(oldest) ? ? ? ? ? ? tractor (newest)\".\n(3) The sedan is older than the station wagon: \"(oldest) ? truck ? sedan station wagon ? ? ? tractor (newest)\".\n(4) The station wagon is the third-newest: \"(oldest) ? truck ? sedan station wagon ? ? tractor (newest)\".\n(5) The bus is older than the convertible: \"(oldest) ? truck ? sedan station wagon bus ? ? tractor (newest)\".\n(6) The sedan is newer than the convertible: \"(oldest) ? truck ? sedan station wagon bus ? convertible ? tractor (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) truck sedan station wagon bus convertible ? ? tractor (newest)\".\nAccording to this ordering, the fourth-newest vehicle is the bus.\nThe bus is the fourth-newest. So the answer is (C).\n\n",
+   "n_tokens": 234,
+   "hit_cap": false
+  },
+  {
+   "question": 90,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) Joe finished first: \"(first) ? Joe ? ? ? ? ? (last)\".\n(2) Mel finished second-to-last: \"(first) ? ? ? ? ? Mel (last)\".\n(3) Rob finished above Eve: \"(first) ? ? ? Rob Eve ? ? (last)\".\n(4) Mel finished above Eli: \"(first) ? ? Mel Eli ? ? ? (last)\".\n(5) Rob finished below Ada: \"(first) ? ? Rob ? Ada ? ? (last)\".\n(6) Eve finished fourth: \"(first) ? ? Rob Eve ? ? ? (last)\".\n(7) Combining all the information, we get the following ordering: \"(first) Joe ? Rob Eve ? Mel Eli ? Ada ? ? (last)\".\nAccording to this ordering, the third person is Rob.\nRob finished third. So the answer is (F).\n\n",
+   "n_tokens": 185,
+   "hit_cap": false
+  },
+  {
+   "question": 101,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) The purple book is the rightmost: \"(left) ? ? ? ? ? ? purple (right)\".\n(2) The yellow book is the leftmost: \"(left) yellow ? ? ? ? ? ? (right)\".\n(3) The orange book is the second from the right: \"(left) ? ? ? ? ? orange purple (right)\".\n(4) The brown book is to the left of the green book: \"(left) ? brown ? green ? ? ? ? (right)\".\n(5) The brown book is to the right of the black book: \"(left) ? black brown ? ? ? ? ? (right)\".\n(6) The white book is the fourth from the left: \"(left) ? ? white ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) yellow black brown green ? ? orange purple (right)\".\nAccording to this ordering, the second from the left is the black book.\nThe black book is the second from the left. So the answer is (C).\n\n",
+   "n_tokens": 226,
+   "hit_cap": false
+  },
+  {
+   "question": 64,
+   "gold": "(A)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) Ada finished below Amy: \"(above) ? Amy ? Ada ? (below)\".\n(2) Joe finished below Dan: \"(above) ? Dan ? Joe ? (below)\".\n(3) Dan finished below Ada: \"(above) ? Ada ? Dan ? (below)\".\n(4) Combining (1), (2), and (3) we get the following ordering: \"(above) Amy Ada Dan Joe ? ? ? (below)\".\n(5) Mel finished third-to-last: \"Amy ? ? Mel ? ? ? (below)\".\n(6) Amy finished third: \"Amy ? ? Mel ? ? ? (below)\".\n(7) Combining (4), (5), and (6) we get the following ordering: \"Amy Mel ? ? ? ? ? (below)\".\n(8) Rob finished below Mya: \"Amy Mel ? ? Rob Mya ? ? (below)\".\n(9) Combining (7) and (8) we get the following ordering: \"Amy Mel ? ? Rob Mya ? ? (below)\".\nAccording to this ordering, the person who finished last (the one at the bottom of this list) is Mya.\nMya finished last. So the answer is (F).\n\n",
+   "n_tokens": 259,
+   "hit_cap": false
+  },
+  {
+   "question": 154,
+   "gold": "(C)",
+   "answer": null,
+   "correct": false,
+   "text": "(1) The red book is to the right of the yellow book: \"(left) ? yellow ? red ? (right)\".\n(2) The white book is the second from the right: \"(left) ? ? white ? ? ? ? (right)\".\n(3) The red book is to the left of the green book: \"(left) ? ? ? red green ? ? ? (right)\".\n(4) The blue book is to the right of the black book: \"(left) ? ? ? ? ? blue black ? ? ? (right)\".\n(5) The black book is the third from the right: \"(left) ? ? ? ? ? ? ? black ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
+   "n_tokens": 768,
+   "hit_cap": true
+  },
+  {
+   "question": 73,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) The pears are the second-cheapest: \"(cheapest) ? ? pears ? ? ? (most expensive)\".\n(2) The peaches are more expensive than the cantaloupes: \"(cheapest) ? cantaloupes peaches ? ? ? (most expensive)\".\n(3) The peaches are less expensive than the mangoes: \"(cheapest) ? cantaloupes peaches mangoes ? ? ? (most expensive)\".\n(4) The cantaloupes are more expensive than the kiwis: \"(cheapest) ? kiwis cantaloupes peaches mangoes ? ? ? (most expensive)\".\n(5) The oranges are the fourth-most expensive: \"(cheapest) ? ? oranges ? ? ? (most expensive)\".\n(6) The watermelons are the second-most expensive: \"(cheapest) ? watermelons ? oranges ? ? ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"(cheapest) kiwis cantaloupes peaches mangoes watermelons oranges (most expensive)\".\nAccording to this ordering, the cheapest fruit is the kiwi.\nThe kiwis are the cheapest. So the answer is (E).\n\n",
+   "n_tokens": 259,
+   "hit_cap": false
+  },
+  {
+   "question": 134,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) Eve finished above Amy: \"(above) ? Eve ? Amy ? (below)\".\n(2) Dan finished second: \"(above) ? ? Dan ? ? ? ? (below)\".\n(3) Ana finished third-to-last: \"(above) ? ? ? Ana ? ? ? ? (below)\".\n(4) Ada finished below Ana: \"(above) ? ? ? Ana Ada ? ? ? (below)\".\n(5) Mel finished last: \"(above) ? ? ? ? ? ? Mel (below)\".\n(6) Amy finished third: \"(above) ? ? Amy ? ? ? ? (below)\".\n(7) Combining (1)-(6) we get the following ordering: \"(above) Eve ? Dan Ana Ada Amy ? ? Mel (below)\".\nAccording to this ordering, the third position is occupied by Amy.\nAmy finished third. So the answer is (G).\n\n",
+   "n_tokens": 186,
+   "hit_cap": false
+  },
+  {
+   "question": 142,
+   "gold": "(D)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The robin is the second from the right: \"(left) ? ? robin ? ? ? ? (right)\".\n(2) The blue jay is to the right of the robin: \"(left) ? ? robin blue jay ? ? ? ? (right)\".\n(3) The crow is to the right of the hummingbird: \"(left) ? ? ? ? hummingbird crow ? ? ? (right)\".\n(4) The hawk is to the left of the hummingbird: \"(left) ? ? ? hawk hummingbird ? ? ? (right)\".\n(5) The raven is the second from the left: \"(left) ? raven ? ? ? ? ? ? (right)\".\n(6) The falcon is the third from the left: \"(left) ? ? ? falcon ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) raven ? hawk hummingbird crow blue jay robin (right)\".\nAccording to this ordering, the fourth from the left is the hawk.\nThe hawk is the fourth from the left. So the answer is (C).\n\n",
+   "n_tokens": 240,
+   "hit_cap": false
+  },
+  {
+   "question": 37,
+   "gold": "(C)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The oranges are the second-cheapest: \"cheapest ? oranges ? ? ? ? ? most expensive\".\n(2) The mangoes are the third-cheapest: \"cheapest ? ? oranges ? ? ? most expensive\".\n(3) Combining (1) and (2) we get the following ordering: \"cheapest ? loquats oranges mangoes ? ? ? most expensive\".\n(4) The mangoes are more expensive than the cantaloupes: \"cheapest ? loquats oranges mangoes cantaloupes ? ? most expensive\".\n(5) The watermelons are the second-most expensive: \"cheapest ? loquats oranges mangoes cantaloupes watermelons ? most expensive\".\n(6) The loquats are the third-most expensive: \"cheapest ? ? oranges mangoes cantaloupes watermelons most expensive\".\n(7) The apples are less expensive than the pears: \"cheapest ? loquats oranges apples pears mangoes cantaloupes watermelons most expensive\".\n(8) Combining all the information, we get the following ordering: \"cheapest loquats oranges apples pears mangoes cantaloupes watermelons most expensive\".\nAccording to this ordering, the second-cheapest fruit is the oranges.\nThe oranges are the second-cheapest. So the answer is (E).\n\n",
+   "n_tokens": 284,
+   "hit_cap": false
+  },
+  {
+   "question": 34,
+   "gold": "(G)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The pears are the third-cheapest: \"(cheapest) ? ? ? pears ? ? ? (most expensive)\".\n(2) The kiwis are the second-most expensive: \"(cheapest) ? ? kiwis ? ? ? (most expensive)\".\n(3) The pears are more expensive than the plums: \"(cheapest) ? plums pears ? ? ? (most expensive)\".\n(4) The oranges are less expensive than the kiwis: \"(cheapest) ? ? kiwis oranges ? ? ? (most expensive)\".\n(5) The mangoes are the third-most expensive: \"(cheapest) ? ? ? mangoes ? ? (most expensive)\".\n(6) The peaches are the second-cheapest: \"(cheapest) peaches ? ? ? ? ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"(cheapest) peaches plums pears oranges kiwis mangoes (most expensive)\".\nAccording to this ordering, the fourth-most expensive fruit is the mangoes.\nThe mangoes are the fourth-most expensive. So the answer is (C).\n\n",
+   "n_tokens": 240,
+   "hit_cap": false
+  },
+  {
+   "question": 133,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The blue jay is the leftmost: \"(left) ? blue jay ? ? ? ? ? ? (right)\".\n(2) The owl is the third from the left: \"(left) ? blue jay ? ? owl ? ? ? ? (right)\".\n(3) The hummingbird is to the left of the quail: \"(left) ? blue jay ? ? owl ? ? quail ? ? (right)\".\n(4) The robin is to the left of the cardinal: \"(left) ? blue jay ? ? owl ? robin ? quail ? ? (right)\".\n(5) The cardinal is the fourth from the left: \"(left) ? blue jay ? owl robin ? ? ? quail ? ? (right)\".\n(6) The raven is the third from the right: \"(left) ? blue jay ? owl robin ? ? ? quail ? raven (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) blue jay owl robin ? ? quail raven (right)\".\nAccording to this ordering, the fourth from the left is the robin.\nThe robin is the fourth from the left. So the answer is (G).\n\n",
+   "n_tokens": 259,
+   "hit_cap": false
+  },
+  {
+   "question": 29,
+   "gold": "(E)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) The blue book is to the right of the brown book: \"(left) ? brown blue ? ? ? ? ? (right)\".\n(2) The gray book is the rightmost: \"(left) ? ? ? ? ? ? gray (right)\".\n(3) The purple book is to the left of the green book: \"(left) ? ? ? purple green ? ? ? (right)\".\n(4) The green book is to the left of the yellow book: \"(left) ? ? ? purple green yellow ? ? ? (right)\".\n(5) The brown book is the second from the left: \"(left) ? brown ? ? purple green yellow ? ? ? (right)\".\n(6) The purple book is to the right of the blue book: \"(left) ? brown blue purple green yellow ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) brown blue purple green yellow ? ? gray (right)\".\nAccording to this ordering, the third from the right is the yellow book.\nThe yellow book is the third from the right. So the answer is (B).\n\n",
+   "n_tokens": 239,
+   "hit_cap": false
+  },
+  {
+   "question": 53,
+   "gold": "(D)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The hatchback is newer than the truck: \"(older) ? truck ? hatchback ? (newer)\".\n(2) The sedan is the third-newest: \"(older) ? ? sedan ? ? ? (newest)\".\n(3) The station wagon is the newest: \"(older) ? ? ? ? ? station wagon (newest)\".\n(4) The motorcyle is older than the truck: \"(older) ? motorcyle truck ? ? ? ? (newer)\".\n(5) The minivan is newer than the sedan: \"(older) ? ? sedan minivan ? ? ? (newer)\".\n(6) The tractor is the third-oldest: \"(oldest) ? ? ? ? ? ? (older)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) tractor ? ? motorcyle truck ? sedan minivan hatchback station wagon (newest)\".\nAccording to this ordering, the second-newest vehicle is the sedan.\nThe sedan is the second-newest. So the answer is (C).\n\n",
+   "n_tokens": 228,
+   "hit_cap": false
+  },
+  {
+   "question": 10,
+   "gold": "(G)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "(1) The watermelons are the cheapest: \"(cheapest) ? watermelons ? ? ? ? ? (most expensive)\".\n(2) The peaches are more expensive than the mangoes: \"(cheapest) ? mangoes ? peaches ? ? ? ? (most expensive)\".\n(3) The cantaloupes are the second-most expensive: \"(cheapest) ? watermelons ? cantaloupes ? ? ? ? (most expensive)\".\n(4) The oranges are more expensive than the cantaloupes: \"(cheapest) ? watermelons ? cantaloupes oranges ? ? ? ? (most expensive)\".\n(5) The peaches are less expensive than the plums: \"(cheapest) ? watermelons ? ? ? ? plums (most expensive)\".\n(6) The kiwis are the third-cheapest: \"(cheapest) ? watermelons kiwis ? ? ? ? ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"(cheapest) watermelons kiwis mangoes peaches cantaloupes oranges plums (most expensive)\".\nAccording to this ordering, the third-cheapest fruit is the kiwis.\nThe kiwis are the third-cheapest. So the answer is (D).\n\n",
+   "n_tokens": 272,
+   "hit_cap": false
+  },
+  {
+   "question": 17,
+   "gold": "(E)",
+   "answer": "(D)",
+   "correct": false,
+   "text": "(1) The purple book is to the left of the yellow book: \"(left) ? purple ? yellow ? (right)\".\n(2) The green book is to the left of the white book: \"(left) ? green ? white ? (right)\".\n(3) The white book is the fourth from the left: \"(left) ? ? ? white ? ? ? (right)\".\n(4) The brown book is to the right of the yellow book: \"(left) ? ? ? ? yellow brown ? ? (right)\".\n(5) The green book is to the right of the orange book: \"(left) ? ? ? ? ? orange green ? (right)\".\n(6) The black book is the second from the left: \"(left) ? black ? ? ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) black ? green orange ? white ? ? yellow brown (right)\".\nAccording to this ordering, the leftmost book is the black book.\nThe black book is the leftmost. So the answer is (D).\n\n",
+   "n_tokens": 230,
+   "hit_cap": false
+  },
+  {
+   "question": 137,
+   "gold": "(E)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) The black book is the second from the left: \"(left) ? black ? ? ? ? ? (right)\".\n(2) The white book is to the right of the orange book: \"(left) ? ? orange white ? ? ? (right)\".\n(3) The black book is to the right of the brown book: \"(left) ? brown black ? ? ? ? ? (right)\".\n(4) The yellow book is the third from the right: \"(left) ? ? ? ? ? yellow (right)\".\n(5) The purple book is the third from the left: \"(left) purple ? ? ? ? ? ? (right)\".\n(6) The orange book is the second from the right: \"(left) ? ? orange ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) purple brown black orange white ? yellow (right)\".\nAccording to this ordering, the second from the left is the brown book.\nThe brown book is the second from the left. So the answer is (B).\n\n",
+   "n_tokens": 226,
+   "hit_cap": false
+  },
+  {
+   "question": 234,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The hatchback is newer than the truck: \"(older) ? truck ? hatchback ? (newer)\".\n(2) The sedan is the third-newest: \"(older) ? ? sedan ? ? ? (newest)\".\n(3) The station wagon is the newest: \"(older) ? ? ? ? sedan ? station wagon (newest)\".\n(4) The motorcyle is older than the truck: \"(older) ? motorcyle truck ? hatchback ? (newer)\".\n(5) The minivan is newer than the sedan: \"(older) ? ? sedan minivan ? ? station wagon (newest)\".\n(6) The tractor is the third-oldest: \"(oldest) ? ? ? ? ? ? (newest)\".\n(7) Combining (1), (4), and (6) we get the following ordering: \"(oldest) ? motorcyle truck ? ? ? hatchback ? ? ? (newest)\".\n(8) Combining (2), (3), and (5) we get the following ordering: \"(oldest) ? ? ? ? sedan minivan ? station wagon (newest)\".\n(9) Combining (7) and (8) we get the following ordering: \"(oldest) motorcyle tractor truck ? ? sedan minivan hatchback station wagon (newest)\".\nAccording to this ordering, the oldest vehicle is the tractor.\nThe tractor is the oldest. So the answer is (G).\n\n",
+   "n_tokens": 312,
+   "hit_cap": false
+  },
+  {
+   "question": 114,
+   "gold": "(G)",
+   "answer": "(A)",
+   "correct": false,
+   "text": "(1) The purple book is the third from the left: \"(left) ? purple ? ? ? ? ? (right)\".\n(2) The yellow book is to the right of the purple book: \"(left) ? purple yellow ? ? ? ? ? (right)\".\n(3) The blue book is to the right of the red book: \"(left) ? ? red blue ? ? ? ? (right)\".\n(4) The blue book is to the left of the gray book: \"(left) ? ? ? gray ? ? ? ? (right)\".\n(5) The red book is the third from the right: \"(left) ? ? ? ? ? ? red (right)\".\n(6) The white book is to the right of the orange book: \"(left) ? ? ? ? orange white ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) purple yellow ? blue gray ? orange white red (right)\".\nAccording to this ordering, the third book from the left is the yellow book.\nThe yellow book is the third from the left. So the answer is (A).\n\n",
+   "n_tokens": 238,
+   "hit_cap": false
+  },
+  {
+   "question": 111,
+   "gold": "(B)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) The hawk is the second from the right: \"(left) ? ? hawk ? ? ? ? (right)\".\n(2) The raven is the fourth from the left: \"(left) ? ? ? raven ? ? ? ? (right)\".\n(3) The robin is the second from the left: \"(left) ? robin ? ? ? ? ? ? (right)\".\n(4) The cardinal is to the left of the raven: \"(left) ? ? ? ? raven ? ? ? (right)\".\n(5) The falcon is to the left of the robin: \"(left) ? falcon robin ? ? ? ? ? ? (right)\".\n(6) The crow is to the right of the blue jay: \"(left) ? ? ? ? ? blue jay ? crow ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) falcon robin ? ? ? blue jay ? hawk ? crow (right)\".\nAccording to this ordering, the third from the right is the hawk.\nThe hawk is the third from the right. So the answer is (F).\n\n",
+   "n_tokens": 241,
+   "hit_cap": false
+  },
+  {
+   "question": 171,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) The red book is the leftmost: \"(left) ? red ? ? ? ? ? (right)\".\n(2) The brown book is the third from the left: \"(left) ? red ? brown ? ? ? ? (right)\".\n(3) The purple book is the fourth from the left: \"(left) ? red ? brown ? purple ? ? ? (right)\".\n(4) The green book is to the left of the blue book: \"(left) ? red ? brown ? purple ? green blue ? (right)\".\n(5) The gray book is the third from the right: \"(left) ? red ? brown ? purple ? green blue ? gray orange (right)\".\n(6) Combining (1) to (5) we get the following ordering: \"(left) red brown purple green blue gray orange (right)\".\nAccording to this ordering, the leftmost book is the red book.\nThe red book is the leftmost. So the answer is (C).\n\n",
+   "n_tokens": 207,
+   "hit_cap": false
+  },
+  {
+   "question": 86,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The station wagon is the fourth-newest: \"(newest) ? ? ? station wagon ? ? ? (oldest)\".\n(2) The motorcyle is newer than the truck: \"(newest) ? ? ? ? motorcyle truck ? ? ? (oldest)\".\n(3) The station wagon is older than the hatchback: \"(newest) ? ? station wagon hatchback ? ? ? (oldest)\".\n(4) The minivan is newer than the hatchback: \"(newest) ? ? hatchback minivan ? ? ? (oldest)\".\n(5) The bus is newer than the minivan: \"(newest) ? ? minivan bus ? ? ? (oldest)\".\n(6) The truck is newer than the limousine: \"(newest) ? ? ? ? truck limousine ? ? ? (oldest)\".\n(7) Combining all the statements, we get the following ordering: \"(newest) bus minivan hatchback station wagon motorcyle truck limousine (oldest)\".\nAccording to this ordering, the fourth-newest vehicle is the station wagon.\nThe station wagon is the fourth-newest. So the answer is (D).\n\n",
+   "n_tokens": 255,
+   "hit_cap": false
+  },
+  {
+   "question": 41,
+   "gold": "(D)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The black book is the second from the right: \"(left) ? ? black ? ? ? ? (right)\".\n(2) The red book is the second from the left: \"(left) ? ? ? red ? ? ? ? (right)\".\n(3) The red book is to the left of the green book: \"(left) ? ? ? red green ? ? ? ? (right)\".\n(4) The yellow book is the third from the left: \"(left) ? ? yellow ? ? ? ? ? (right)\".\n(5) The white book is the fourth from the left: \"(left) ? ? ? ? white ? ? ? ? (right)\".\n(6) The gray book is the third from the right: \"(left) ? ? ? ? ? ? gray ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) ? ? yellow ? red green ? gray ? ? (right)\".\nFrom (2) and (3), we know that the red book is the second from the left. From (4), we know that the yellow book is the third from the left. From (5), we know that the white book is the fourth from the left. From (1), we know that the black book is the second from the right. From (6), we know that the gray book is the third from the right. From (3), we know that the green book is to the right of the red book. So, the ordering is: \"(left) ? yellow red green ? gray ? ? ? (right)\".\nThe leftmost book is the one that is not yet determined. From (2) and (3), we know that the red book is the second from the left. From (4), we know that the yellow book is the third from the left. From (5), we know that the white book is the fourth from the left. So, the leftmost book is the one before the yellow book. Since the yellow book is the third from the left, the leftmost book is the second from the left. From (2), we know that the red book is the second from the left. So, the leftmost book is the red book.\nThe red book is the leftmost. So the answer is (E).\n\n",
+   "n_tokens": 481,
+   "hit_cap": false
+  },
+  {
+   "question": 110,
+   "gold": "(E)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) The falcon is to the left of the crow: \"(left) ? falcon ? crow ? (right)\".\n(2) The quail is to the right of the cardinal: \"(left) ? ? quail ? (right)\".\n(3) The hummingbird is to the right of the quail: \"(left) ? ? quail hummingbird ? (right)\".\n(4) The falcon is the second from the right: \"(left) ? ? ? falcon ? ? (right)\".\n(5) The hummingbird is to the left of the hawk: \"(left) ? ? ? ? hawk ? (right)\".\n(6) The owl is the third from the left: \"(left) ? ? owl ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) owl ? ? ? falcon ? quail hummingbird hawk (right)\".\nAccording to this ordering, the fourth from the left is the quail.\nThe quail is the fourth from the left. So the answer is (F).\n\n",
+   "n_tokens": 228,
+   "hit_cap": false
+  },
+  {
+   "question": 106,
+   "gold": "(B)",
+   "answer": "(B)",
+   "correct": true,
+   "text": "(1) The blue book is to the right of the brown book: \"(left) ? brown blue ? ? ? ? ? (right)\".\n(2) The gray book is the rightmost: \"(left) ? ? ? ? ? ? gray (right)\".\n(3) The purple book is to the left of the green book: \"(left) ? ? purple green ? ? ? ? (right)\".\n(4) The green book is to the left of the yellow book: \"(left) ? ? purple green yellow ? ? ? ? (right)\".\n(5) The brown book is the second from the left: \"(left) brown ? ? purple green yellow ? ? ? ? (right)\".\n(6) The purple book is to the right of the blue book: \"(left) brown blue purple green yellow ? ? ? ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) brown blue purple green yellow ? ? gray (right)\".\nAccording to this ordering, the second from the right book is the yellow book.\nThe yellow book is the second from the right. So the answer is (B).\n\n",
+   "n_tokens": 240,
+   "hit_cap": false
+  },
+  {
+   "question": 132,
+   "gold": "(A)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The robin is the second from the right: \"(left) ? ? robin ? ? ? ? (right)\".\n(2) The blue jay is to the right of the robin: \"(left) ? ? robin blue jay ? ? ? ? (right)\".\n(3) The crow is to the right of the hummingbird: \"(left) ? ? ? ? ? crow ? ? (right)\".\n(4) The hawk is to the left of the hummingbird: \"(left) ? ? ? hawk ? ? ? ? (right)\".\n(5) The raven is the second from the left: \"(left) ? raven ? ? ? ? ? ? (right)\".\n(6) The falcon is the third from the left: \"(left) ? ? ? ? ? ? ? (right)\".\n(7) Combining (1), (2), (3), (4), and (5) we get the following ordering: \"(left) raven ? hawk ? ? ? robin blue jay crow (right)\".\nAccording to this ordering, the third from the left is the hawk.\nThe hawk is the third from the left. So the answer is (C).\n\n",
+   "n_tokens": 248,
+   "hit_cap": false
+  },
+  {
+   "question": 141,
+   "gold": "(C)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The purple book is the third from the left: \"(left) ? purple ? ? ? ? ? (right)\".\n(2) The yellow book is to the right of the purple book: \"(left) ? purple yellow ? ? ? ? ? (right)\".\n(3) The blue book is to the right of the red book: \"(left) ? purple yellow ? red ? ? ? ? (right)\".\n(4) The blue book is to the left of the gray book: \"(left) ? purple yellow red ? blue gray ? ? ? (right)\".\n(5) The white book is to the right of the orange book: \"(left) ? purple yellow red ? blue gray ? orange white ? (right)\".\n(6) The red book is the third from the right: \"(left) ? ? ? ? ? ? red (right)\".\n(7) Combining (1) to (6) we get the following ordering: \"(left) purple yellow red blue gray orange white (right)\".\nAccording to this ordering, the rightmost book is the white book.\nThe white book is the rightmost. So the answer is (E).\n\n",
+   "n_tokens": 241,
+   "hit_cap": false
+  },
+  {
+   "question": 59,
+   "gold": "(D)",
+   "answer": "(D)",
+   "correct": true,
+   "text": "(1) The red book is to the right of the white book: \"(left) ? white ? red ? (right)\".\n(2) The gray book is to the left of the orange book: \"(left) ? gray ? orange ? (right)\".\n(3) The gray book is to the right of the blue book: \"(left) ? blue ? gray ? (right)\".\n(4) The red book is the second from the right: \"(left) ? ? ? red ? ? ? (right)\".\n(5) The black book is the fourth from the left: \"(left) ? ? black ? ? ? ? (right)\".\n(6) The orange book is to the left of the white book: \"(left) ? orange ? white ? (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) blue gray orange white ? ? red (right)\".\nFrom (5), we know that the black book is the fourth from the left. From (4), we know that the red book is the second from the right. So, the black book is the fourth from the left and the red book is the second from the right. The answer is (D).\n\n",
+   "n_tokens": 253,
+   "hit_cap": false
+  },
+  {
+   "question": 147,
+   "gold": "(F)",
+   "answer": "(E)",
+   "correct": false,
+   "text": "(1) The station wagon is the oldest: \"(oldest) ? station wagon ? ? ? ? ? (newest)\".\n(2) The sedan is the third-oldest: \"(oldest) ? ? sedan ? ? ? ? (newest)\".\n(3) The tractor is newer than the motorcyle: \"(oldest) ? ? ? tractor motorcyle ? ? ? (newest)\".\n(4) The bus is older than the motorcyle: \"(oldest) ? ? bus ? tractor motorcyle ? ? ? (newest)\".\n(5) The bus is newer than the hatchback: \"(oldest) ? ? bus tractor motorcyle ? hatchback ? ? (newest)\".\n(6) The minivan is the newest: \"(oldest) ? ? ? ? ? ? minivan (newest)\".\n(7) Combining all the information, we get the following ordering: \"(oldest) station wagon ? ? bus tractor motorcyle hatchback ? minivan (newest)\".\nAccording to this ordering, the second-newest vehicle is the hatchback.\nThe hatchback is the second-newest. So the answer is (E).\n\n",
+   "n_tokens": 249,
+   "hit_cap": false
+  },
+  {
+   "question": 65,
+   "gold": "(G)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) The pears are the second-cheapest: \"cheapest ? ? ? ? ? ? pears\".\n(2) The peaches are more expensive than the cantaloupes: \"cheapest ? ? cantaloupes peaches ? ? ?\".\n(3) The peaches are less expensive than the mangoes: \"cheapest ? ? cantaloupes peaches mangoes ? ? ?\".\n(4) The cantaloupes are more expensive than the kiwis: \"cheapest ? ? cantaloupes kiwis ? ? ?\".\n(5) The oranges are the fourth-most expensive: \"cheapest ? ? ? oranges ? ? ?\".\n(6) The watermelons are the second-most expensive: \"cheapest ? watermelons ? ? ? ? ?\".\n(7) Combining all the information, we get the following ordering: \"cheapest pears cantaloupes kiwis oranges watermelons mangoes peaches\".\nAccording to this ordering, the third-most expensive fruit is the oranges.\nThe oranges are the third-most expensive. So the answer is (B).\n\n",
+   "n_tokens": 229,
+   "hit_cap": false
+  },
+  {
+   "question": 62,
+   "gold": "(B)",
+   "answer": "(G)",
+   "correct": false,
+   "text": "(1) The purple book is the leftmost: \"(left) ? purple ? ? ? ? ? (right)\".\n(2) The brown book is to the right of the yellow book: \"(left) ? purple ? yellow ? ? ? ? (right)\".\n(3) The green book is to the left of the orange book: \"(left) ? purple ? ? green orange ? ? (right)\".\n(4) The orange book is to the left of the gray book: \"(left) ? purple ? ? green orange gray ? (right)\".\n(5) The black book is the third from the left: \"(left) ? purple black ? ? ? ? ? (right)\".\n(6) The green book is the third from the right: \"(left) ? ? ? ? green ? ? (right)\".\n(7) Combining (1) to (6) we get the following ordering: \"(left) purple black ? green orange gray yellow (right)\".\nAccording to this ordering, the rightmost book is the yellow book.\nThe yellow book is the rightmost. So the answer is (G).\n\n",
+   "n_tokens": 231,
+   "hit_cap": false
+  },
+  {
+   "question": 203,
+   "gold": "(G)",
+   "answer": "(G)",
+   "correct": true,
+   "text": "(1) The hummingbird is to the left of the falcon: \"(left) ? hummingbird ? falcon ? (right)\".\n(2) The crow is to the right of the cardinal: \"(left) ? ? ? crow (right)\".\n(3) The cardinal is the second from the right: \"(left) ? ? cardinal ? crow (right)\".\n(4) The quail is the third from the right: \"(left) ? ? quail cardinal ? crow (right)\".\n(5) The falcon is to the left of the robin: \"(left) ? ? ? robin (right)\".\n(6) The owl is the second from the left: \"(left) owl ? ? ? robin (right)\".\n(7) Combining all the information, we get the following ordering: \"(left) owl hummingbird falcon quail cardinal robin crow (right)\".\nAccording to this ordering, the rightmost bird is the crow.\nThe crow is the rightmost. So the answer is (G).\n\n",
+   "n_tokens": 212,
+   "hit_cap": false
+  },
+  {
+   "question": 145,
+   "gold": "(B)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The pears are less expensive than the oranges: \"(less) pears oranges (more)\".\n(2) The mangoes are less expensive than the kiwis: \"(less) mangoes kiwis (more)\".\n(3) The plums are the second-most expensive: \"(most) ? plums ? (least)\".\n(4) The loquats are more expensive than the apples: \"(less) apples loquats (more)\".\n(5) The kiwis are less expensive than the apples: \"(less) kiwis apples (more)\".\n(6) The loquats are the fourth-most expensive: \"(most) ? ? loquats ? ? (least)\".\n(7) Combining (1), (2), (4), and (5) we get the following ordering: \"(less) pears mangoes kiwis apples loquats oranges (more)\".\n(8) Combining (3) and (6) we get the following ordering: \"(most) ? plums ? ? loquats ? ? (least)\".\n(9) Combining (7) and (8) we get the following ordering: \"(most) oranges plums loquats apples kiwis mangoes pears (least)\".\nAccording to this ordering, the second-cheapest fruit is the pears.\nThe plums are the second-cheapest. So the answer is (C).\n\n",
+   "n_tokens": 292,
+   "hit_cap": false
+  },
+  {
+   "question": 67,
+   "gold": "(C)",
+   "answer": "(C)",
+   "correct": true,
+   "text": "(1) Ana finished first: \"Ana ? ? ? ? ? ? ?\".\n(2) Eli finished third: \"Ana ? ? Eli ? ? ? ?\".\n(3) Mya finished fourth: \"Ana ? ? Eli Mya ? ? ?\".\n(4) Amy finished second-to-last: \"Ana ? ? Eli ? ? ? Amy ?\".\n(5) Amy finished below Joe: \"Ana ? ? Eli ? ? Amy Joe ?\".\n(6) Combining (1) to (5) we get the following ordering: \"Ana Eli Mya ? ? Amy Joe ?\".\n(7) Since there are only seven golfers, the remaining two golfers are Mel and Dan. Dan finished above Mya, so Dan must be in the position before Mya. Mel must be the last one, since Amy finished second-to-last and Joe finished below Amy.\n(8) Combining (6) and (7) we get the final ordering: \"Ana Eli ? Mya Dan Amy Mel Joe\".\nAccording to this ordering, Ana finished first. So the answer is (C).\n\n",
+   "n_tokens": 223,
+   "hit_cap": false
+  },
+  {
+   "question": 4,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) The pears are the third-cheapest: \"(cheapest) ? ? ? pears ? ? ? (most expensive)\".\n(2) The kiwis are the second-most expensive: \"(cheapest) ? ? kiwis ? ? ? (most expensive)\".\n(3) The pears are more expensive than the plums: \"(cheapest) ? plums pears ? ? ? (most expensive)\".\n(4) The oranges are less expensive than the kiwis: \"(cheapest) ? ? kiwis ? oranges ? ? (most expensive)\".\n(5) The mangoes are the third-most expensive: \"(cheapest) ? ? ? ? mangoes ? ? (most expensive)\".\n(6) The peaches are the second-cheapest: \"(cheapest) peaches ? ? pears ? ? ? (most expensive)\".\n(7) Combining all the information, we get the following ordering: \"(cheapest) peaches plums pears kiwis oranges mangoes (most expensive)\".\nAccording to this ordering, the second-cheapest fruit is the peaches.\nThe peaches are the second-cheapest. So the answer is (F).\n\n",
+   "n_tokens": 243,
+   "hit_cap": false
+  },
+  {
+   "question": 210,
+   "gold": "(C)",
+   "answer": "(B)",
+   "correct": false,
+   "text": "(1) The pears are less expensive than the oranges: \"(less) pears oranges (more)\".\n(2) The mangoes are less expensive than the kiwis: \"(less) mangoes kiwis (more)\".\n(3) The plums are the second-most expensive: \"(less) ? plums ? (more)\".\n(4) The loquats are more expensive than the apples: \"(less) apples loquats (more)\".\n(5) The kiwis are less expensive than the apples: \"(less) kiwis apples (more)\".\n(6) The loquats are the fourth-most expensive: \"(less) ? loquats ? (more)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(less) pears mangoes kiwis apples loquats oranges (more)\".\nAccording to this ordering, the third-most expensive fruit is the kiwis.\nThe kiwis are the third-most expensive. So the answer is (B).\n\n",
+   "n_tokens": 223,
+   "hit_cap": false
+  },
+  {
+   "question": 88,
+   "gold": "(E)",
+   "answer": "(E)",
+   "correct": true,
+   "text": "(1) The green book is to the left of the purple book: \"(left) ? green ? purple ? (right)\".\n(2) The white book is to the right of the orange book: \"(left) ? orange ? white ? (right)\".\n(3) The green book is to the right of the brown book: \"(left) ? brown ? green ? (right)\".\n(4) The yellow book is to the right of the white book: \"(left) ? white ? yellow ? (right)\".\n(5) The red book is to the right of the yellow book: \"(left) ? yellow ? red ? (right)\".\n(6) The brown book is to the right of the red book: \"(left) ? red ? brown ? (right)\".\n(7) Combining all the statements, we get the following ordering: \"(left) orange white yellow red brown green purple (right)\".\nAccording to this ordering, the rightmost book is the purple book.\nThe purple book is the rightmost. So the answer is (E).\n\n",
+   "n_tokens": 220,
+   "hit_cap": false
+  },
+  {
+   "question": 75,
+   "gold": "(C)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) The hummingbird is the second from the left: \"(left) ? hummingbird ? ? ? ? ? (right)\".\n(2) The raven is the fourth from the left: \"(left) ? ? ? raven ? ? ? (right)\".\n(3) The raven is to the right of the hawk: \"(left) ? ? hawk raven ? ? ? (right)\".\n(4) The owl is to the right of the crow: \"(left) ? ? ? ? owl ? ? (right)\".\n(5) The falcon is the rightmost: \"(left) ? ? ? ? ? ? falcon (right)\".\n(6) The hawk is to the right of the hummingbird: \"(left) ? hummingbird hawk ? ? ? ? (right)\".\n(7) The quail is the second from the right: \"(left) ? ? ? ? ? quail falcon (right)\".\n(8) Combining all the information, we get the following ordering: \"(left) hummingbird hawk ? ? ? owl quail falcon (right)\".\nAccording to this ordering, the third from the right is the quail.\nThe quail is the third from the right. So the answer is (F).\n\n",
+   "n_tokens": 261,
+   "hit_cap": false
+  },
+  {
+   "question": 26,
+   "gold": "(F)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The motorcyle is older than the tractor: \"(older) ? motorcyle ? tractor ? (newer)\".\n(2) The hatchback is older than the limousine: \"(older) ? hatchback ? limousine ? (newer)\".\n(3) The hatchback is newer than the truck: \"(older) ? truck ? hatchback ? (newer)\".\n(4) The truck is newer than the tractor: \"(older) ? tractor ? truck ? (newer)\".\n(5) The minivan is the second-newest: \"(older) ? ? minivan ? (newer)\".\n(6) The sedan is the third-newest: \"(older) ? ? ? sedan ? (newer)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(older) motorcyle hatchback truck tractor ? ? sedan ? (newer)\".\nAccording to this ordering, the third-oldest vehicle is the motorcyle.\nThe motorcyle is the third-oldest. So the answer is (C).\n\n",
+   "n_tokens": 241,
+   "hit_cap": false
+  },
+  {
+   "question": 48,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) Eve finished above Amy: \"(above) ? Eve ? Amy ? (below)\".\n(2) Dan finished second: \"(above) ? ? Dan ? ? ? ? (below)\".\n(3) Amy finished third: \"(above) ? ? Dan Amy ? ? ? ? (below)\".\n(4) Ana finished third-to-last: \"(above) ? ? ? Ana ? ? ? ? (below)\".\n(5) Ada finished below Ana: \"(above) ? ? ? Ana Ada ? ? ? ? (below)\".\n(6) Mel finished last: \"(above) ? ? ? ? ? ? Mel (below)\".\n(7) Combining all the information, we get the following ordering: \"(above) Eve Dan Amy Ana Ada ? ? Mel (below)\".\nAccording to this ordering, the person who finished first (the one at the top of this list) is Eve.\nEve finished first. So the answer is (F).\n\n",
+   "n_tokens": 197,
+   "hit_cap": false
+  },
+  {
+   "question": 82,
+   "gold": "(E)",
+   "answer": "(F)",
+   "correct": false,
+   "text": "(1) The watermelons are less expensive than the plums: \"(cheap) ? watermelons ? plums ? (expensive)\".\n(2) The watermelons are more expensive than the oranges: \"(cheap) ? oranges ? watermelons ? (expensive)\".\n(3) The kiwis are less expensive than the oranges: \"(cheap) ? kiwis ? oranges ? (expensive)\".\n(4) The apples are more expensive than the loquats: \"(cheap) ? loquats ? apples ? (expensive)\".\n(5) The plums are less expensive than the mangoes: \"(cheap) ? plums ? mangoes ? (expensive)\".\n(6) The mangoes are the third-most expensive: \"(cheap) ? ? ? mangoes ? ? ? (expensive)\".\n(7) Combining (1), (2), (3), (4), (5), and (6) we get the following ordering: \"(cheap) loquats kiwis oranges watermelons plums mangoes (expensive)\".\nAccording to this ordering, the second-cheapest fruit is the kiwis.\nThe kiwis are the second-cheapest. So the answer is (F).\n\n",
+   "n_tokens": 255,
+   "hit_cap": false
+  },
+  {
+   "question": 112,
+   "gold": "(F)",
+   "answer": "(F)",
+   "correct": true,
+   "text": "(1) Amy finished above Dan: \"(above) ? Amy ? Dan ? (below)\".\n(2) Rob finished third: \"(above) ? ? Rob ? ? ? ? (below)\".\n(3) Mel finished below Rob: \"(above) ? ? Rob Mel ? ? ? ? (below)\".\n(4) Dan finished second-to-last: \"(above) ? ? ? ? Dan ? ? ? (below)\".\n(5) Eve finished above Amy: \"(above) ? Eve ? Amy ? ? ? ? (below)\".\n(6) Mel finished above Dan: \"(above) ? ? Mel ? Dan ? ? ? (below)\".\n(7) Joe finished fourth: \"(above) ? ? ? Joe ? ? ? ? (below)\".\n(8) Combining all the information, we get the following ordering: \"(above) Eve Amy Mel Rob Joe ? Dan ? (below)\".\nAccording to this ordering, the person who finished second-to-last (the one at the bottom of this list) is Dan.\nDan finished second-to-last. So the answer is (F).\n\n",
+   "n_tokens": 224,
+   "hit_cap": false
+  },
+  {
+   "question": 236,
+   "gold": "(F)",
+   "answer": "(C)",
+   "correct": false,
+   "text": "(1) The limousine is older than the minivan: \"(older) ? limousine ? minivan ? (newer)\".\n(2) The tractor is older than the limousine: \"(older) ? tractor ? limousine ? (newer)\".\n(3) The bus is the newest: \"(older) ? ? ? ? ? ? bus (newest)\".\n(4) The truck is the third-newest: \"(older) ? ? ? truck ? ? ? bus (newest)\".\n(5) The motorcyle is the fourth-newest: \"(older) ? ? ? ? motorcyle ? ? ? bus (newest)\".\n(6) The convertible is older than the tractor: \"(older) ? convertible ? tractor ? (newer)\".\n(7) Combining all the information, we get the following ordering: \"(older) convertible tractor limousine minivan truck motorcyle bus (newest)\".\nAccording to this ordering, the second-oldest vehicle is the limousine.\nThe limousine is the second-oldest. So the answer is (C).\n\n",
+   "n_tokens": 235,
+   "hit_cap": false
+  },
+  {
+   "question": 202,
+   "gold": "(B)",
+   "answer": null,
+   "correct": false,
+   "text": "(1) The cardinal is the leftmost: \"(left) ? cardinal ? ? ? ? ? ? (right)\".\n(2) The hummingbird is the fourth from the left: \"(left) ? cardinal ? ? ? hummingbird ? ? ? (right)\".\n(3) The raven is to the left of the robin: \"(left) ? cardinal ? raven ? robin ? ? ? ? (right)\".\n(4) The blue jay is the third from the right: \"(left) ? ? ? ? ? ? blue jay ? ? (right)\".\n(5) The quail is to the right of the crow: \"(left) ? ? ? ? crow quail ? ? ? (right)\".\n(6) Combining (1), (2), (3), and (5) we get the following ordering: \"(left) cardinal raven robin ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
+   "n_tokens": 768,
+   "hit_cap": true
+  }
+ ]
+}
