@@ -1,11 +1,11 @@
 """Stage 1 + 2 + 3 end-to-end evaluation on BBH (27 configurations) and NLP-LR (21 tasks).
 
-Guideline: docs/experiment_guideline/CTKV_Stage123_End_to_End.md. Results: results/ctkv_stage123/.
+Guideline: docs/experiment_guideline/CTKV_Stage123_End_to_End.md. Results: results/ctkv_stage123_local/.
 
-  python context-tuning/scripts/stage123/run.py plan      # selections, expected counts, manifest (no GPU)
-  python context-tuning/scripts/stage123/run.py smoke     # Boolean, Penguins, financial_phrasebank, ai2_arc at seed 1000 + checks
-  python context-tuning/scripts/stage123/run.py all       # first seed of every task on both benchmarks, then the other seeds
-  python context-tuning/scripts/stage123/run.py report
+  python context-tuning/scripts/stage123_local/run.py plan      # selections, expected counts, manifest (no GPU)
+  python context-tuning/scripts/stage123_local/run.py smoke     # Boolean, Penguins, financial_phrasebank, ai2_arc at seed 1000 + checks
+  python context-tuning/scripts/stage123_local/run.py all       # first seed of every task on both benchmarks, then the other seeds
+  python context-tuning/scripts/stage123_local/run.py report
 
 Use context-tuning/.venv/bin/python with HF_HUB_OFFLINE=1. Every trajectory is written atomically and skipped when its
 file exists, so any phase can be re-run after an interruption. One model is loaded per worker process; the workers run
@@ -46,7 +46,7 @@ def plan():
     tests = {t: sha256_file(CT / "metaicl-data/data" / t / f"{t}_16_87_test.jsonl") for t in n["tasks"]}
     write_json(OUT / "manifest.json", dict(
         guideline="docs/experiment_guideline/CTKV_Stage123_End_to_End.md", created=time.strftime("%Y-%m-%d %H:%M:%S %Z"),
-        input_commit=INPUT_COMMIT, code_commit_at_plan=git("rev-parse", "HEAD"), code_dir="context-tuning/scripts/stage123",
+        input_commit=INPUT_COMMIT, code_commit_at_plan=git("rev-parse", "HEAD"), code_dir="context-tuning/scripts/stage123_local",
         arms={a: dict(trajectory=t, endpoint=e) for a, (t, e) in ARMS.items()}, trajectories=TRAJECTORIES, contrasts=CONTRASTS,
         kept_demo_kv_fraction=BUDGET, steps={k: dict(schedule=v[0], snapshot=v[1]) for k, v in STEPS.items()},
         seeds=dict(bbh=BBH_SEEDS, bbh_boolean=BBH_BOOLEAN_SEEDS, nlplr=NLPLR_SEEDS), expected=EXPECTED,
@@ -67,7 +67,7 @@ def plan():
 def worker(bench, wave, tasks):
     write_json(OUT / "logs" / f"worker_{bench}_{wave}_{int(time.time())}.json",
                dict(bench=bench, wave=wave, started=time.strftime("%Y-%m-%d %H:%M:%S %Z"), code_commit=git("rev-parse", "HEAD"),
-                    dirty=git("status", "--short", "context-tuning/scripts/stage123")))
+                    dirty=git("status", "--short", "context-tuning/scripts/stage123_local")))
     if bench == "bbh":
         import bbh
         bbh.run(wave, tasks)

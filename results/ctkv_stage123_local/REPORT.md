@@ -1,6 +1,8 @@
 # Stage 1 + 2 + 3 end to end: five arms on BBH (27) and NLP-LR (21)
 
-Guideline: `docs/experiment_guideline/CTKV_Stage123_End_to_End.md`. Code: `context-tuning/scripts/stage123/`. Run on 2026-12-16, one RTX 5090, inputs pinned at `e540d18`, runner at `e85d105`. Everything below comes from this run; no number is taken from an earlier stage.
+Guideline: `docs/experiment_guideline/CTKV_Stage123_End_to_End.md` as of `7a243e6`. Code: `context-tuning/scripts/stage123_local/`. Run on 2026-12-16, one RTX 5090, inputs pinned at `e540d18`, runner at `e85d105`. Everything below comes from this run; no number is taken from an earlier stage.
+
+**Which implementation this is.** The guideline at `7a243e6` said to implement the matrix with the existing kit and NLP-LR functions if `context-tuning/scripts/stage123/run.py` was not yet in the repository, and this run did that. The official runner arrived afterwards in `0079098` and owns `context-tuning/scripts/stage123/` and `results/ctkv_stage123/`, so this implementation and its results were moved to the `_local` paths (they ran as `scripts/stage123/` and `results/ctkv_stage123/`; `manifest.json` and the logs record those original paths). The official runner has not been run yet, and the two have not been compared.
 
 Coverage is complete: 924 / 924 trajectories, 1,540 / 1,540 endpoints, 599,155 / 599,155 predictions, 0 failed or retried trajectories, and every task × seed unit passes the alignment checks (same question IDs and gold in all five arms, same D demonstration order with and without pruning, correct non-empty pruned length, finite losses, GPU not shared).
 

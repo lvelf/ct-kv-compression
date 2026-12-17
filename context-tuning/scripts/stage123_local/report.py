@@ -1,4 +1,4 @@
-"""Tables for the Stage 1 + 2 + 3 end-to-end run. Writes CSVs and REPORT_results.md under results/ctkv_stage123/.
+"""Tables for the Stage 1 + 2 + 3 end-to-end run. Writes CSVs and REPORT_results.md under results/ctkv_stage123_local/.
 
 Accuracy: mean over seeds per task, then tasks equal weight. Paired differences: 5,000 bootstrap draws that resample
 seeds and common question IDs inside every task, with the same indices for every arm. Time and size: median over seeds

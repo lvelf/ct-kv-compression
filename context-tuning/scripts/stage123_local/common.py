@@ -8,7 +8,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 CT = REPO / "context-tuning"
-OUT = REPO / "results" / "ctkv_stage123"
+OUT = REPO / "results" / "ctkv_stage123_local"
 INPUT_COMMIT = "e540d188b9fa2370bc9f695ecf6a049971acf357"
 
 # arm -> (trajectory, endpoint)
