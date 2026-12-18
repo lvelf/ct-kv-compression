@@ -16,6 +16,14 @@ pipeline halves the cache and reaches a ready cache 1.9× (BBH) and 4.2× (NLP-L
 unchanged on both benchmarks; on NLP-LR in the original paper's metric (macro-F1 for classification tasks) it is 1.26
 points below the baseline.
 
+> **This is the code-only branch.** It holds everything on `main` except the `results/` folder (reports, tables,
+> predictions and raw runs, about 600 MB), so that the source archive stays below 1 MB. Links into `results/` in this
+> README and in `experiments/README.md` point to files on
+> [`main`](https://github.com/lvelf/ct-kv-compression/tree/main/results). Scripts write their outputs to
+> `results/<experiment>/`. Analysis scripts read the outputs of earlier runs from there, and the BBH runner
+> (`experiments/ctkv_study/`) reads its 27 pinned task files from `results/ctkv_bbh27_head_selection/data/bbh`;
+> take these from `main` to rerun them.
+
 ## Layout
 
 ```
